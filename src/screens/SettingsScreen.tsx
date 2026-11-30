@@ -63,7 +63,7 @@ function SectionCard({ title, subtitle, children }: { title: string; subtitle?: 
     );
 }
 
-const CONTACT_URL = 'https://example.com/contact';
+const CONTACT_URL = 'https://myverein.space/contact';
 
 export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsScreenProps) {
     const { t, setLanguage, language } = useLanguage();
@@ -245,7 +245,7 @@ export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsSc
                 secureTextEntry
                 bottomInfoText={t('settings.confirmation-input-modal.bottom-info')}
                 bottomInfoLinkHypertext={t('settings.confirmation-input-modal.bottom-info-link')}
-                bottomInfoLinkTarget={"https://example.com"}
+                bottomInfoLinkTarget={"https://myverein.space"}
                 confirmText={t('settings.continue')}
                 cancelText={t('settings.cancel')}
                 onConfirm={async (password) => {
@@ -437,6 +437,9 @@ export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsSc
                     </Text>
                     <Text className="text-center text-muted-foreground dark:text-muted-foreground-dark text-xs mt-1">
                         {t('settings.app-version')}: {appVersion}
+                    </Text>
+                    <Text className="text-center text-muted-foreground dark:text-muted-foreground-dark text-xs mt-1">
+                        {t('settings.since-note')}
                     </Text>
                 </View>
         </KeyboardAwareScreen>

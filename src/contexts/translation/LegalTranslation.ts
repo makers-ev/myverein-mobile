@@ -43,7 +43,7 @@ const LegalTranslation: Translation = {
     'legal.imprint.section1.title': '1. Information pursuant to § 5 TMG',
     'legal.imprint.section1.text': 'LPJ IT-Solutions\n[Street and house number]\n[Postal code and city]',
     'legal.imprint.section2.title': '2. Contact',
-    'legal.imprint.section2.text': 'Email: [contact@example.com]',
+    'legal.imprint.section2.text': 'Email: info@myverein.space',
     'legal.imprint.section3.title': '3. Person responsible for content under § 18(2) MStV',
     'legal.imprint.section3.text': 'LPJ IT-Solutions (address as above).',
     'legal.imprint.section4.title': '4. Note',
