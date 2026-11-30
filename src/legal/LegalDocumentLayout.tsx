@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ChevronLeft } from 'lucide-react-native';
@@ -14,7 +14,19 @@ import { useThemeColors } from '@/theme/colors';
  * copy-pasted three times. `sectionCount` differs per document (Privacy and
  * ToS need more sections than the 4-section Imprint placeholder).
  */
-export default function LegalDocumentLayout({ keyPrefix, sectionCount = 4 }: { keyPrefix: string; sectionCount?: number }) {
+export default function LegalDocumentLayout({
+    keyPrefix,
+    sectionCount = 4,
+    showPlaceholderNotice = true,
+    externalLink,
+}: {
+    keyPrefix: string;
+    sectionCount?: number;
+    /** The imprint has no template notice any more; Privacy and ToS still do. */
+    showPlaceholderNotice?: boolean;
+    /** Optional button below the sections that opens a page on the website (label key `${keyPrefix}.open-website`). */
+    externalLink?: string;
+}) {
     const { t, language } = useLanguage();
     const navigation = useNavigation();
     const themeColors = useThemeColors();
@@ -48,9 +60,11 @@ export default function LegalDocumentLayout({ keyPrefix, sectionCount = 4 }: { k
                         </Text>
                     </View>
                 )}
-                <Text className="text-xs italic text-muted-foreground dark:text-muted-foreground-dark mb-6">
-                    {t(`${keyPrefix}.placeholder-notice`)}
-                </Text>
+                {showPlaceholderNotice && (
+                    <Text className="text-xs italic text-muted-foreground dark:text-muted-foreground-dark mb-6">
+                        {t(`${keyPrefix}.placeholder-notice`)}
+                    </Text>
+                )}
 
                 {Array.from({ length: sectionCount }, (_, i) => i + 1).map((num) => (
                     <View key={num} className="mb-5">
@@ -62,6 +76,15 @@ export default function LegalDocumentLayout({ keyPrefix, sectionCount = 4 }: { k
                         </Text>
                     </View>
                 ))}
+                {externalLink && (
+                    <TouchableOpacity
+                        accessibilityRole="link"
+                        onPress={() => Linking.openURL(externalLink)}
+                        className="min-h-11 justify-center"
+                    >
+                        <Text className="text-sm font-medium text-primary dark:text-primary-dark underline">{t(`${keyPrefix}.open-website`)}</Text>
+                    </TouchableOpacity>
+                )}
             </ScrollView>
         </SafeAreaView>
     );
