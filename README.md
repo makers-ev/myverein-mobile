@@ -640,6 +640,8 @@ What's still separate, and why:
 
 `npm test` runs Jest (`jest-expo` preset): 31 test files under `src/` as of this audit (not run for it, so no pass count is claimed): `useAttemptLockout` (fake timers), `AuthProvider` (mocked `authClient`, `signIn`/`signOut`/2FA transitions), the translation registry/`FormsTranslation`/`LanguageContext`/`systemLanguage`, the Wave 8 form logic (`formSchema`, `serialQueue`, `applicationReview`, `applicationStatus`, `customFields`, `exitForm`, `FormRenderer`, `ApplicationReviewSheet`, `useFormSubmission`, `useClubForm`, `useClubApplications`, `useMyApplications`, `useExitRequests`, `useExitForm`, `useMemberCustomFields`) and the Wave 7 helpers (`media`, `mediaKey`, `memberPhoto`, `wifiQr`, `meetingAttendance`, `resolutionCorrection`, `useLocations`, `standorte/keys` + `parse`, `apiErrorMessage`, `withScheme`) — no device or simulator required. `.github/workflows/ci.yml` runs lint, `tsc --noEmit`, and the test suite on every push and pull request; it does not build or bundle the app (that needs EAS and a device/simulator, out of scope for this template's CI).
 
+**Jenkins release build.** The `Jenkinsfile` builds the signed release APK and AAB in a podman container from the branch `ci-build-apk-aab` (promoted from `staging` by pull request; do not delete that branch). The Gradle call skips `lintVitalRelease`: Expo writes the iOS-only keys of `locales/*.json` (`NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`) into `values-b+xx/strings.xml`, and Android lint then fails with `ExtraTranslation` because there is no default-locale entry. The keys are harmless on Android.
+
 ## How this fits into the template suite
 
 ```mermaid
