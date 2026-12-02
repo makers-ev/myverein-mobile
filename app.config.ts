@@ -3,7 +3,8 @@ import type { ExpoConfig } from 'expo/config';
 const config = {
   name: 'MyVerein',
   slug: 'myverein',
-  scheme: 'myverein://',
+  // Scheme name only, no "://": the Better Auth expo client sends the Origin header as `${scheme}://`, so "myverein://" became "myverein://://" (rejected as an invalid origin).
+  scheme: 'myverein',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
