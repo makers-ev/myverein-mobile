@@ -29,6 +29,21 @@ const config = {
     favicon: './assets/favicon.png',
   },
   plugins: [
+    // Without this plugin Expo falls back to its own generic template splash. The background colors are the
+    // `background` token of the default palette (src/theme/palettes.ts, light and dark), so the transition into the app has no color flash.
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+        backgroundColor: '#f7f5f0',
+        dark: {
+          image: './assets/splash-icon.png',
+          backgroundColor: '#0e1013',
+        },
+      },
+    ],
     'expo-secure-store',
     'expo-web-browser',
     'expo-localization',
