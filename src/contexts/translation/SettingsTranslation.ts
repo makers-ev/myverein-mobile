@@ -88,6 +88,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Imprint',
     'settings.legal.contact': 'Contact',
     'settings.app-version': 'App version',
+    'settings.since-note': 'Since 2026',
   },
   de: {
     // SettingsScreen translations
@@ -170,6 +171,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Impressum',
     'settings.legal.contact': 'Kontakt',
     'settings.app-version': 'App-Version',
+    'settings.since-note': 'Since 2026',
   },
   fr: {
     'settings.title': 'Paramètres',
@@ -246,6 +248,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Mentions légales',
     'settings.legal.contact': 'Contact',
     'settings.app-version': "Version de l'application",
+    'settings.since-note': 'Since 2026',
   },
   es: {
     'settings.title': 'Ajustes',
@@ -322,6 +325,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Aviso legal',
     'settings.legal.contact': 'Contacto',
     'settings.app-version': 'Versión de la app',
+    'settings.since-note': 'Since 2026',
   },
   pt: {
     'settings.title': 'Configurações',
@@ -398,6 +402,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Informações Legais',
     'settings.legal.contact': 'Contato',
     'settings.app-version': 'Versão do app',
+    'settings.since-note': 'Since 2026',
   },
   it: {
     'settings.title': 'Impostazioni',
@@ -474,6 +479,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Note legali',
     'settings.legal.contact': 'Contatti',
     'settings.app-version': 'Versione app',
+    'settings.since-note': 'Since 2026',
   },
   nl: {
     'settings.title': 'Instellingen',
@@ -550,6 +556,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Colofon',
     'settings.legal.contact': 'Contact',
     'settings.app-version': 'App-versie',
+    'settings.since-note': 'Since 2026',
   },
   pl: {
     'settings.title': 'Ustawienia',
@@ -626,6 +633,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Nota prawna',
     'settings.legal.contact': 'Kontakt',
     'settings.app-version': 'Wersja aplikacji',
+    'settings.since-note': 'Since 2026',
   },
   ru: {
     'settings.title': 'Настройки',
@@ -702,6 +710,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': 'Правовая информация',
     'settings.legal.contact': 'Контакты',
     'settings.app-version': 'Версия приложения',
+    'settings.since-note': 'Since 2026',
   },
   ja: {
     'settings.title': '設定',
@@ -778,6 +787,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': '特定商取引法に基づく表記',
     'settings.legal.contact': 'お問い合わせ',
     'settings.app-version': 'アプリのバージョン',
+    'settings.since-note': 'Since 2026',
   },
   'zh-Hans': {
     'settings.title': '设置',
@@ -854,6 +864,7 @@ const SettingsTranslation: Translation = {
     'settings.legal.imprint': '法律声明',
     'settings.legal.contact': '联系我们',
     'settings.app-version': '应用版本',
+    'settings.since-note': 'Since 2026',
   },
 };
 
