@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, TextInput, Linking, Alert, ActivityIndicator } from 'react-native';
+import PasswordInput from '@/components/PasswordInput';
 import { useNavigation } from '@react-navigation/native';
 import { colorScheme, useColorScheme } from 'nativewind';
 import Constants from 'expo-constants';
@@ -538,12 +539,18 @@ function SecuritySection({
     const [showPasswordForm, setShowPasswordForm] = useState(false);
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
+    const [confirmNewPassword, setConfirmNewPassword] = useState('');
+    const passwordMismatch = confirmNewPassword !== '' && newPassword !== confirmNewPassword;
     const [passwordError, setPasswordError] = useState<string | null>(null);
     const [passwordSubmitting, setPasswordSubmitting] = useState(false);
 
     const handleChangePassword = async () => {
-        setPasswordSubmitting(true);
         setPasswordError(null);
+        if (newPassword !== confirmNewPassword) {
+            setPasswordError(t('signup.password-mismatch'));
+            return;
+        }
+        setPasswordSubmitting(true);
         const result = await changePassword(currentPassword, newPassword);
         setPasswordSubmitting(false);
         if (!result.success) {
@@ -552,6 +559,7 @@ function SecuritySection({
         }
         setCurrentPassword('');
         setNewPassword('');
+        setConfirmNewPassword('');
         setShowPasswordForm(false);
         onSaved(t('settings.password-changed'));
     };
@@ -626,26 +634,34 @@ function SecuritySection({
                     </TouchableOpacity>
                 ) : (
                     <View className="mt-2">
-                        <TextInput
-                            className="bg-card dark:bg-card-dark rounded-control p-3 text-foreground dark:text-foreground-dark border border-border-control dark:border-border-control-dark mb-2"
+                        <PasswordInput
+                            containerClassName="mb-2"
                             placeholder={t('settings.current-password')}
-                            secureTextEntry
+                            accessibilityLabel={t('settings.current-password')}
                             value={currentPassword}
                             onChangeText={setCurrentPassword}
                         />
-                        <TextInput
-                            className="bg-card dark:bg-card-dark rounded-control p-3 text-foreground dark:text-foreground-dark border border-border-control dark:border-border-control-dark mb-2"
+                        <PasswordInput
+                            containerClassName="mb-2"
                             placeholder={t('settings.new-password')}
-                            secureTextEntry
+                            accessibilityLabel={t('settings.new-password')}
                             value={newPassword}
                             onChangeText={setNewPassword}
                         />
+                        <PasswordInput
+                            containerClassName="mb-2"
+                            placeholder={t('signup.confirm-password')}
+                            accessibilityLabel={t('signup.confirm-password')}
+                            value={confirmNewPassword}
+                            onChangeText={setConfirmNewPassword}
+                        />
+                        {passwordMismatch && <Text className="text-destructive dark:text-destructive-dark text-sm mb-2">{t('signup.password-mismatch')}</Text>}
                         {passwordError && <Text className="text-destructive dark:text-destructive-dark text-sm mb-2">{passwordError}</Text>}
                         <View className="flex-row" style={{ gap: 8 }}>
                             <TouchableOpacity accessibilityRole="button"
                                 className={`bg-primary dark:bg-primary-dark rounded-control px-3 py-2 ${passwordSubmitting ? 'opacity-70' : ''}`}
                                 onPress={handleChangePassword}
-                                disabled={passwordSubmitting || !currentPassword || newPassword.length < 8}
+                                disabled={passwordSubmitting || !currentPassword || newPassword.length < 8 || newPassword !== confirmNewPassword}
                             >
                                 {passwordSubmitting ? (
                                     <ActivityIndicator color={themeColors.primaryForeground} />
@@ -662,6 +678,7 @@ function SecuritySection({
                                     setPasswordError(null);
                                     setCurrentPassword('');
                                     setNewPassword('');
+                                    setConfirmNewPassword('');
                                 }}
                             >
                                 <Text className="text-foreground dark:text-foreground-dark">{t('settings.cancel')}</Text>
@@ -696,10 +713,10 @@ function SecuritySection({
                         <Text className="text-xs text-muted-foreground dark:text-muted-foreground-dark mb-2">
                             {t('settings.2fa-password-prompt')}
                         </Text>
-                        <TextInput
-                            className="bg-card dark:bg-card-dark rounded-control p-3 text-foreground dark:text-foreground-dark border border-border-control dark:border-border-control-dark mb-2"
+                        <PasswordInput
+                            containerClassName="mb-2"
                             placeholder={t('settings.current-password')}
-                            secureTextEntry
+                            accessibilityLabel={t('settings.current-password')}
                             value={twoFactorPassword}
                             onChangeText={setTwoFactorPassword}
                         />

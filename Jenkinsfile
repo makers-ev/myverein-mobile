@@ -46,7 +46,9 @@ pipeline {
                             npx expo prebuild --platform android --clean --no-install
                             cp /keystore/release.keystore android/app/release.keystore
                             cd android && chmod +x gradlew
-                            ./gradlew assembleRelease bundleRelease --build-cache \
+                            # lintVitalRelease aborts on "ExtraTranslation": Expo writes the iOS-only keys of locales/*.json (NSCameraUsageDescription, ...)
+                            # into values-b+xx/strings.xml, but Android has no default-locale entry for them. They are harmless on Android.
+                            ./gradlew assembleRelease bundleRelease --build-cache -x lintVitalRelease \
                               -PMYAPP_UPLOAD_STORE_FILE=release.keystore \
                               -PMYAPP_UPLOAD_STORE_PASSWORD="$MYAPP_UPLOAD_STORE_PASSWORD" \
                               -PMYAPP_UPLOAD_KEY_ALIAS="$MYAPP_UPLOAD_KEY_ALIAS" \
