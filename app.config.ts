@@ -3,7 +3,6 @@ import type { ExpoConfig } from 'expo/config';
 const config = {
   name: 'MyVerein',
   slug: 'myverein',
-  // Scheme name only, no "://": the Better Auth expo client sends the Origin header as `${scheme}://`, so "myverein://" became "myverein://://" (rejected as an invalid origin).
   scheme: 'myverein',
   version: '0.1.0',
   orientation: 'portrait',
@@ -66,6 +65,11 @@ const config = {
         recordAudioAndroid: false,
       },
     ],
+    // Re-injects the release signingConfig into android/app/build.gradle on every
+    // prebuild (same reason as expo-build-properties above: android/ is regenerated
+    // from scratch each build). See plugins/withAndroidReleaseSigning.js.
+    './plugins/withAndroidReleaseSigning',
+    './plugins/withOptionalHardwareFeatures',
   ],
   locales: {
     de: './locales/de.json',
