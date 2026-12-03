@@ -66,6 +66,8 @@ const config = {
         recordAudioAndroid: false,
       },
     ],
+    // Signs the release build with the upload keystore (the generated template would use the debug key); see plugins/withAndroidReleaseSigning.js.
+    './plugins/withAndroidReleaseSigning',
   ],
   locales: {
     de: './locales/de.json',

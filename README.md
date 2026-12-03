@@ -642,6 +642,8 @@ What's still separate, and why:
 
 **Jenkins release build.** The `Jenkinsfile` builds the signed release APK and AAB in a podman container from the branch `ci-build-apk-aab` (promoted from `staging` by pull request; do not delete that branch). The Gradle call skips `lintVitalRelease`: Expo writes the iOS-only keys of `locales/*.json` (`NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`) into `values-b+xx/strings.xml`, and Android lint then fails with `ExtraTranslation` because there is no default-locale entry. The keys are harmless on Android.
 
+**Release signing.** `expo prebuild --clean` regenerates `android/` from a template whose release buildType is signed with the debug key; Google Play then rejects the upload ("signed in debug mode"). `plugins/withAndroidReleaseSigning.js` (registered in `app.config.ts`) injects a `release` signingConfig that reads `MYAPP_UPLOAD_STORE_FILE`, `MYAPP_UPLOAD_STORE_PASSWORD`, `MYAPP_UPLOAD_KEY_ALIAS` and `MYAPP_UPLOAD_KEY_PASSWORD` (the Jenkins credentials the `Jenkinsfile` passes as `-P` properties) and signs the release build with it. Without those properties a local build falls back to the debug key; with `CI=true` the build fails instead of silently signing with it.
+
 ## How this fits into the template suite
 
 ```mermaid
