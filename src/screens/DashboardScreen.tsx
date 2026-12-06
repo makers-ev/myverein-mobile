@@ -255,7 +255,7 @@ export default function DashboardScreen({ navigation }: Props) {
       <>
         <FadeIn>{heroNode}</FadeIn>
 
-        {today?.setup ? <SetupChecklist setup={today.setup} clubId={activeClub.clubId} /> : null}
+        {can('club_info:write') ? <SetupChecklist key={activeClub.clubId} clubId={activeClub.clubId} legacySetup={today?.setup ?? null} /> : null}
 
         <View className="mt-6">
           {todayLoading && !today ? <Skeleton shape="rows" lines={3} /> : null}

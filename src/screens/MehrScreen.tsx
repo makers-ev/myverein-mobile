@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -35,6 +35,7 @@ import { canSeeTeamHours, canTrackTime } from '@/lib/eventRights';
 import { useThemeColors } from '@/theme/colors';
 import ListRow from '@/components/ui/ListRow';
 import ListSection from '@/components/ui/ListSection';
+import { useClubSetup } from '@/hooks/useClubSetup';
 import { getDismissedSetupClubs, restoreSetupChecklist } from '@/settings/setupChecklistStorage';
 import ScreenHeader from '@/components/ui/ScreenHeader';
 import ActionSheet from '@/components/ui/ActionSheet';
@@ -68,28 +69,42 @@ export default function MehrScreen({ navigation }: Props) {
   const { reduced: externalRole } = useExternalAccess();
   const platformUnread = useUnreadNotificationCount();
   const clubId = isAuthenticated && activeClub && !guardianOnly && !externalRole ? activeClub.clubId : null;
-  const { membership } = useOwnMembership(clubId);
+  const { membership, can } = useOwnMembership(clubId);
   // Zeiterfassung (decision D3): the same three tools as the Kalender menu, each only for whom it applies.
   const trackTime = canTrackTime(membership);
   const myHours = trackTime || membership?.hasRate === true;
   const teamHours = canSeeTeamHours(membership);
-  // A hidden Heute setup checklist can be brought back here (only offered for clubs where it was hidden on this device).
-  const [checklistHidden, setChecklistHidden] = useState(false);
+  // A hidden Heute setup checklist can be brought back here. Wave 17: the mark lives on the server for the whole club (only people with
+  // `club_info:write` ask); against an older backend it is still the device-local mark.
+  const clubSetup = useClubSetup(clubId, !!clubId && can('club_info:write'));
+  const [localHidden, setLocalHidden] = useState(false);
+  // Hidden on Heute meanwhile: ask again when the tab comes back (the first focus is the mount, which already loads).
+  const setupReload = clubSetup.reload;
+  const setupFirstFocus = useRef(true);
+  useFocusEffect(
+    useCallback(() => {
+      if (setupFirstFocus.current) setupFirstFocus.current = false;
+      else void setupReload();
+      return undefined;
+    }, [setupReload]),
+  );
   useFocusEffect(
     useCallback(() => {
       let alive = true;
       if (!clubId) {
-        setChecklistHidden(false);
+        setLocalHidden(false);
         return undefined;
       }
       void getDismissedSetupClubs().then((ids) => {
-        if (alive) setChecklistHidden(ids.includes(clubId));
+        if (alive) setLocalHidden(ids.includes(clubId));
       });
       return () => {
         alive = false;
       };
     }, [clubId]),
   );
+  const serverMode = clubSetup.status === 'ready';
+  const checklistHidden = serverMode ? !!clubSetup.setup?.dismissed : clubSetup.status === 'unavailable' && localHidden;
   const [hoursMenu, setHoursMenu] = useState(false);
   const [hoursSheet, setHoursSheet] = useState<HoursSheet>(null);
   // Club entries: shown to guests (they sign in on tap) and members; hidden for signed-in accounts without a club.
@@ -153,8 +168,14 @@ export default function MehrScreen({ navigation }: Props) {
                   hint={t('mehr.setup.show.hint')}
                   noChevron
                   onPress={() => {
+                    if (serverMode) {
+                      void clubSetup.patch({ dismissed: false }).then((ok) => {
+                        if (ok) goToTab('Dashboard');
+                      });
+                      return;
+                    }
                     void restoreSetupChecklist(clubId).then(() => {
-                      setChecklistHidden(false);
+                      setLocalHidden(false);
                       goToTab('Dashboard');
                     });
                   }}
