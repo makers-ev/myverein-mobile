@@ -447,7 +447,7 @@ Shared building blocks (Wave 14 DS1). The names and props match the website's `s
 | `ui/DateBlock` | `iso`, `language` | Calendar leaf (month over day number) as a `primarySoft` tile, decorative |
 | `ui/PressScale` | `Pressable` props, `scale?` | The one press feedback (2% scale while pressed), used by `Button`, `ListRow`, cards and the tab bar |
 | `ui/OfflineNotice` | `savedAt` | "You are offline, copy from ..." line above a read-only offline copy |
-| `ui/DocsLink` | `path`, `labelKey?` | Contextual "Anleitung ansehen" link as a tertiary text action (no underline, 44pt) to a docs page |
+| `ui/DocsLink` | `path`, `labelKey?` | Contextual "Anleitung ansehen" link as a tertiary text action (no underline, 44pt) to a docs page. `path` comes from `DOCS_PATHS` in `src/lib/docsUrl.ts` (Wave 17: one entry per setup step plus `switchClub`, `multipleClubs`, `foundClub`, `joinClub`, `archive`, `profileFields`); linked from JoinClub, CreateClub, ProfileModules, the Verwaltung tab, Archiv, the club switcher and the intro |
 | `ui/BentoTile` | `onPress?`, `emphasis?`, `minHeight?`, `accessibilityLabel?` | Legacy card tile (radius 22, soft shadow); new code uses `Card` / `HeroCard` / `ListSection` |
 | `ui/FormSheet`, `ui/DateTimeField`, `ui/NotifySwitch`, `ui/MonthCalendar` | see the files | Bottom sheet for forms (card surface, radius 28 on top, scrim 48 %, Heading/M title, secondary + primary footer, inputs 48pt with a 3:1 boundary), date/time picker, notify toggle, month grid |
 | `hooks/useConfirm` | `confirm({ title, message?, confirmLabel?, destructive? }) => Promise<boolean>` | Confirm destructive or irreversible actions (native alert; website: dialog) |
