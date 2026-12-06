@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import AcceptTosModal from '@/legal/AcceptTosModal';
 import { hasAcceptedTos, setTosAccepted } from '@/legal/tosAcceptanceStorage';
 import IntroModal from '@/onboarding/IntroModal';
-import { hasSeenIntro, setIntroSeen } from '@/onboarding/introSeenStorage';
+import { hasSeenIntro, hasSeenSetupIntro, setIntroSeen, setSetupIntroSeen } from '@/onboarding/introSeenStorage';
 import { useIntroSetup } from '@/onboarding/useIntroSetup';
 
 /**
@@ -14,14 +14,16 @@ import { useIntroSetup } from '@/onboarding/useIntroSetup';
  *
  * Wave 17 M4 (decision D7): in a newly founded club (`introPending` of `GET /clubs/:id/setup`) the introduction opens once more,
  * on the card "Einrichtung", even though `intro-seen` (global per device) is set; closing it sends `PATCH {introSeen: true}`.
- * A person who never saw the introduction gets the whole tour from the first card, with the extra card.
+ * A person who never saw the introduction gets the whole tour from the first card, with the extra card. A per-club marker on the
+ * device (`setup-intro-seen.<clubId>`) is written on close, so it never opens twice when the PATCH fails; the PATCH is then repeated
+ * quietly the next time the flag is still set.
  */
 export default function FirstRunGate() {
   const [tosVisible, setTosVisible] = useState(false);
   const [tosResolved, setTosResolved] = useState(false);
   const [introVisible, setIntroVisible] = useState(false);
   const [startAtSetup, setStartAtSetup] = useState(false);
-  const { clubId, setup, reload, patch } = useIntroSetup();
+  const { clubId, setup, dismissed, reload, patch } = useIntroSetup();
   // Clubs whose pending intro was already opened (or is being closed) in this session; the server flag follows with the PATCH.
   const handledClubs = useRef<Set<string>>(new Set());
 
@@ -43,16 +45,21 @@ export default function FirstRunGate() {
   useEffect(() => {
     if (!pending || !clubId || !tosResolved || tosVisible || introVisible || handledClubs.current.has(clubId)) return;
     let alive = true;
-    void hasSeenIntro().then((seen) => {
+    void Promise.all([hasSeenSetupIntro(clubId), hasSeenIntro()]).then(([seenHere, seen]) => {
       if (!alive || handledClubs.current.has(clubId)) return;
       handledClubs.current.add(clubId);
+      if (seenHere) {
+        // Shown before, the flag just did not reach the server: catch up without opening anything.
+        void patch({ introSeen: true });
+        return;
+      }
       setStartAtSetup(seen);
       setIntroVisible(true);
     });
     return () => {
       alive = false;
     };
-  }, [pending, clubId, tosResolved, tosVisible, introVisible]);
+  }, [pending, clubId, tosResolved, tosVisible, introVisible, patch]);
 
   return (
     <>
@@ -67,6 +74,7 @@ export default function FirstRunGate() {
       <IntroModal
         visible={introVisible}
         setup={setup}
+        setupDismissed={dismissed}
         startAtSetup={startAtSetup}
         onReloadSetup={() => void reload()}
         onRestoreChecklist={() => patch({ dismissed: false })}
@@ -76,7 +84,7 @@ export default function FirstRunGate() {
           setStartAtSetup(false);
           if (pending && clubId) {
             handledClubs.current.add(clubId);
-            void patch({ introSeen: true });
+            void setSetupIntroSeen(clubId).then(() => patch({ introSeen: true }));
           }
         }}
       />

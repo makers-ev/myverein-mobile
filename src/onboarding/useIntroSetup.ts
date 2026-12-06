@@ -19,5 +19,5 @@ export function useIntroSetup() {
   const { can } = useOwnMembership(clubId);
   const result = useClubSetup(clubId, !!clubId && can('club_info:write'));
   const setup = result.status === 'ready' || result.status === 'error' ? result.setup : null;
-  return { clubId, setup, reload: result.reload, patch: result.patch };
+  return { clubId, setup, dismissed: result.dismissed, reload: result.reload, patch: result.patch };
 }

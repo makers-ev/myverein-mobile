@@ -33,7 +33,6 @@ export const DOCS_PATHS = {
   switchClub: 'anleitungen/mitglieder-und-verein/verein-wechseln',
   multipleClubs: 'handbuch/konto-und-app/mehrere-vereine',
   foundClub: 'handbuch/mitglieder/verein-gruenden',
-  joinClub: 'handbuch/mitglieder/mitglied-werden',
   firstSteps: 'handbuch/konto-und-app/erste-schritte',
 } as const;
 

@@ -36,6 +36,7 @@ import NoClubChoices from '@/components/onboarding/NoClubChoices';
 import TodoSection from '@/components/today/TodoSection';
 import BoardSection from '@/components/today/BoardSection';
 import SetupChecklist from '@/components/today/SetupChecklist';
+import { reloadClubSetup } from '@/hooks/useClubSetup';
 import FadeIn from '@/components/ui/FadeIn';
 import type { RootStackParamList } from '@/navigation/AppNavigator';
 
@@ -134,7 +135,7 @@ export default function DashboardScreen({ navigation }: Props) {
     setRsvpOutcome(null);
     setRefreshing(true);
     try {
-      await Promise.all([reloadToday(), refetchEvent(), refetchClubs()]);
+      await Promise.all([reloadToday(), refetchEvent(), refetchClubs(), clubId ? reloadClubSetup(clubId) : Promise.resolve()]);
     } finally {
       setRefreshing(false);
     }

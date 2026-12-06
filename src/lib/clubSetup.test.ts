@@ -1,4 +1,4 @@
-import { groupByPhase, isSetupComplete, nextSetupStep, parseClubSetup, SETUP_KEYS, setupDocsPath, setupFromLegacy, setupTarget } from './clubSetup';
+import { groupByPhase, setupExtraDocs, shouldCollapse, stepNoteKeys, isSetupComplete, nextSetupStep, parseClubSetup, SETUP_KEYS, setupDocsPath, setupFromLegacy, setupTarget } from './clubSetup';
 
 const step = (key: string, over: Record<string, unknown> = {}) => ({ key, phase: 'grundlagen', required: true, state: 'open', acknowledged: false, ackable: false, canEdit: true, ...over });
 
@@ -71,5 +71,36 @@ describe('progress helpers', () => {
   it('is complete when all required steps are adjusted', () => {
     expect(isSetupComplete(s)).toBe(false);
     expect(isSetupComplete({ ...s, progress: { done: 3, total: 3 } })).toBe(true);
+  });
+});
+
+describe('stepNoteKeys', () => {
+  const parse = (over: Record<string, unknown>) => parseClubSetup({ steps: [step('logo', over)] })!.steps[0]!;
+
+  it('names the state and the missing right together', () => {
+    expect(stepNoteKeys(parse({ key: 'calendar', state: 'default', canEdit: false }))).toEqual(['setup.state.default', 'setup.ask-chair']);
+  });
+
+  it('points a default of a website-only step to the website', () => {
+    expect(stepNoteKeys(parse({ state: 'default' }))).toEqual(['setup.state.default-web']);
+  });
+
+  it('says website-only for an open step without an app screen and nothing for an open step with one', () => {
+    expect(stepNoteKeys(parse({ state: 'open' }))).toEqual(['setup.web-only']);
+    expect(stepNoteKeys(parse({ key: 'location', state: 'open' }))).toEqual([]);
+  });
+});
+
+describe('collapse and extra guides', () => {
+  it('folds at 80 percent of the required steps', () => {
+    expect(shouldCollapse({ done: 4, total: 5 })).toBe(true);
+    expect(shouldCollapse({ done: 4, total: 13 })).toBe(false);
+    expect(shouldCollapse({ done: 11, total: 13 })).toBe(true);
+    expect(shouldCollapse({ done: 0, total: 0 })).toBe(false);
+  });
+
+  it('adds the Excel import guide to the members step only', () => {
+    expect(setupExtraDocs('members').map((d) => d.path)).toEqual(['anleitungen/mitglieder-und-verein/mitgliederliste-aus-excel-importieren']);
+    expect(setupExtraDocs('logo')).toEqual([]);
   });
 });

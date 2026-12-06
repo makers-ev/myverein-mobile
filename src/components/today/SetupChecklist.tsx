@@ -11,12 +11,16 @@ import {
   groupByPhase,
   isSetupComplete,
   nextSetupStep,
-  SETUP_COLLAPSE_AT,
+  SETUP_VISIBLE_STEPS,
   setupDocsPath,
+  setupExtraDocs,
   setupFromLegacy,
   setupTarget,
+  shouldCollapse,
   type SetupStep,
+  stepNoteKeys,
 } from '@/lib/clubSetup';
+import { apiErrorKey } from '@/lib/apiErrorMessage';
 import { useClubSetup } from '@/hooks/useClubSetup';
 import DocsLink from '@/components/ui/DocsLink';
 import { DOCS_PATHS } from '@/lib/docsUrl';
@@ -25,7 +29,6 @@ import { useThemeColors } from '@/theme/colors';
 import { dismissSetupChecklist, getDismissedSetupClubs } from '@/settings/setupChecklistStorage';
 import Surface from '@/components/ui/Surface';
 
-export { SETUP_COLLAPSE_AT };
 
 function ProgressBar({ done, total }: { done: number; total: number }) {
   return (
@@ -48,15 +51,13 @@ function StepRow({ step, busy, onAck }: StepRowProps) {
   const target = setupTarget(step.key);
   const go = target && step.canEdit ? target : null;
   const label = t(`setup.step.${step.key}`);
-  // One status line, most important first: no right -> ask; default -> adjust here; no app screen -> website.
-  const note = !step.canEdit ? t('setup.ask-chair') : step.state === 'default' ? t('setup.state.default') : !target ? t('setup.web-only') : null;
-  const webHint = step.canEdit && !target && step.state === 'default' ? t('setup.web-only') : null;
+  const notes = stepNoteKeys(step).map((k) => t(k));
   return (
     <View className="py-1">
       <TouchableOpacity
         disabled={!go}
         accessibilityRole={go ? 'button' : 'text'}
-        accessibilityLabel={[label, note, webHint].filter(Boolean).join('. ')}
+        accessibilityLabel={[label, ...notes].join('. ')}
         onPress={() => go && navigate(go.route, go.tab ? ({ tab: go.tab } as never) : undefined)}
         className="flex-row items-center"
         style={{ minHeight: 48, gap: 12 }}
@@ -64,8 +65,11 @@ function StepRow({ step, busy, onAck }: StepRowProps) {
         <Circle size={20} strokeWidth={1.75} color={colors.mutedForeground} />
         <View className="flex-1">
           <Text className="text-foreground dark:text-foreground-dark text-[17px] leading-[22px]">{label}</Text>
-          {note ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px]">{note}</Text> : null}
-          {webHint ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px]">{webHint}</Text> : null}
+          {notes.map((note) => (
+            <Text key={note} className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px]">
+              {note}
+            </Text>
+          ))}
         </View>
         {go ? <ChevronRight size={20} strokeWidth={1.75} color={colors.mutedForeground} /> : null}
       </TouchableOpacity>
@@ -73,7 +77,10 @@ function StepRow({ step, busy, onAck }: StepRowProps) {
         {step.ackable && step.canEdit && step.state !== 'custom' ? (
           <Button variant="secondary" size="M" label={t('setup.ack')} accessibilityLabel={t('setup.ack.label', { step: label })} disabled={busy} onPress={() => onAck(step)} />
         ) : null}
-        <DocsLink path={setupDocsPath(step.key)} />
+        <DocsLink path={setupDocsPath(step.key)} accessibilityLabel={`${t('docs.link')}: ${label}`} />
+        {setupExtraDocs(step.key).map((extra) => (
+          <DocsLink key={extra.path} path={extra.path} labelKey={extra.labelKey} accessibilityLabel={`${t(extra.labelKey)}: ${label}`} />
+        ))}
       </View>
     </View>
   );
@@ -81,21 +88,22 @@ function StepRow({ step, busy, onAck }: StepRowProps) {
 
 /**
  * Setup checklist for the people who manage the club (Wave 14 N3, Wave 17 M3). Data: `GET /clubs/:id/setup` with the 17 steps, their
- * state (open / "Standard aktiv – hier anpassen" / angepasst), `canEdit`, `ackable` and phases. Hiding is stored on the server for the
- * whole club (`PATCH {dismissed}`); an older device-local mark is handed over once (`useClubSetup`). Without that endpoint (404) it falls
- * back to the five legacy steps of `today.setup` and the device-local mark. Below 4 done required steps it is a card with the open
- * steps first (required ones by phase, then the optional ones; done steps are one muted line, no strikethrough). From 4 done steps on
- * it is a single progress row that expands on tap. Steps that exist only on the website say so and link the guide. It is gone once
- * every required step is adjusted.
+ * state (open / "Standard aktiv – hier anpassen" / angepasst), `canEdit`, `ackable` and phases, shared with Mehr and the intro through
+ * `useClubSetup`. Hiding is stored on the server for the whole club (`PATCH {dismissed}`); an older device-local mark is handed over
+ * once and keeps counting if that fails. Without the endpoint (404) it falls back to the five legacy steps of `today.setup` and the
+ * device-local mark. It lists the next five open required steps by phase and "Alle Schritte anzeigen" opens the rest (more required
+ * ones, then the optional ones; done steps are one muted line, no strikethrough). Once 80 % of the required steps are adjusted it is
+ * a single progress row that expands on tap. Steps that exist only on the website say so and link the guide. It is gone once every
+ * required step is adjusted.
  */
 export default function SetupChecklist({ clubId, legacySetup = null, enabled = true }: { clubId: string; legacySetup?: TodaySetup | null; enabled?: boolean }) {
   const { t } = useLanguage();
   const colors = useThemeColors();
-  const { setup: serverSetup, status, reload, patch } = useClubSetup(clubId, enabled);
+  const { setup: serverSetup, status, dismissed, reload, patch } = useClubSetup(clubId, enabled);
   const [expanded, setExpanded] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
   const [legacyDismissed, setLegacyDismissed] = useState<boolean | null>(null);
 
   // Back on Heute (e.g. after creating the first event): ask again. The first focus is the mount, which already loads.
@@ -121,42 +129,39 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
   }, [legacyMode, clubId]);
 
   const data: ClubSetup | null = legacyMode ? (legacySetup && legacyDismissed === false ? setupFromLegacy(legacySetup) : null) : serverSetup;
-  if (!data || hidden || (!legacyMode && data.dismissed) || data.steps.length === 0 || isSetupComplete(data)) return null;
+  if (!data || (!legacyMode && dismissed) || data.steps.length === 0 || isSetupComplete(data)) return null;
 
+  const run = (body: Parameters<typeof patch>[0], key: string | null) => {
+    setBusyKey(key);
+    setFailedKey(null);
+    void patch(body).then((result) => {
+      setBusyKey(null);
+      if (!result.ok) setFailedKey(apiErrorKey(result.error, 'setup.ack.failed'));
+    });
+  };
   const hide = () => {
-    setHidden(true);
-    setFailed(false);
     if (legacyMode) {
+      setLegacyDismissed(true);
       void dismissSetupChecklist(clubId);
       return;
     }
-    void patch({ dismissed: true }).then((ok) => {
-      if (!ok) {
-        setHidden(false);
-        setFailed(true);
-      }
-    });
+    run({ dismissed: true }, null);
   };
-  const acknowledge = (step: SetupStep) => {
-    setBusyKey(step.key);
-    setFailed(false);
-    void patch({ acknowledge: [step.key] }).then((ok) => {
-      setBusyKey(null);
-      if (!ok) setFailed(true);
-    });
-  };
+  const acknowledge = (step: SetupStep) => run({ acknowledge: [step.key] }, step.key);
 
   const pending = data.steps.filter((s) => s.state !== 'custom');
   const done = data.steps.filter((s) => s.state === 'custom');
   const requiredPending = pending.filter((s) => s.required);
   const optionalPending = pending.filter((s) => !s.required);
+  const shownRequired = showAll ? requiredPending : requiredPending.slice(0, SETUP_VISIBLE_STEPS);
+  const hasMore = requiredPending.length > shownRequired.length || (!showAll && optionalPending.length > 0);
   const next = nextSetupStep(data.steps);
   const nextText = next ? t(setupTarget(next.key) && next.canEdit ? 'setup.next' : 'setup.next-web', { step: t(`setup.step.${next.key}`) }) : null;
   const progress = t('setup.row', { done: data.progress.done, total: data.progress.total });
-  const collapsed = data.progress.done >= SETUP_COLLAPSE_AT && !expanded;
-  const failure = failed ? (
+  const collapsed = shouldCollapse(data.progress) && !expanded;
+  const failure = failedKey ? (
     <Text accessibilityRole="alert" className="text-destructive dark:text-destructive-dark text-[13px] leading-[18px] mb-2">
-      {t('setup.ack.failed')}
+      {t(failedKey)}
     </Text>
   ) : null;
 
@@ -184,10 +189,16 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
             <X size={20} strokeWidth={1.75} color={colors.mutedForeground} />
           </TouchableOpacity>
         </View>
-        {failed ? <View className="px-4 pb-3">{failure}</View> : null}
+        {failure ? <View className="px-4 pb-3">{failure}</View> : null}
       </Surface>
     );
   }
+
+  const phaseHeader = (key: string) => (
+    <Text accessibilityRole="header" className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium mt-3 mb-1">
+      {key}
+    </Text>
+  );
 
   return (
     <Surface className="mt-6 px-4 pt-4 pb-2">
@@ -200,27 +211,28 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
       <ProgressBar done={data.progress.done} total={data.progress.total} />
       {failure ? <View className="mt-2">{failure}</View> : null}
       <View className="mt-2">
-        {groupByPhase(requiredPending).map((group) => (
+        {groupByPhase(shownRequired).map((group) => (
           <View key={group.phase}>
-            <Text accessibilityRole="header" className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium mt-3 mb-1">
-              {t(`setup.phase.${group.phase}`)}
-            </Text>
+            {phaseHeader(t(`setup.phase.${group.phase}`))}
             {group.steps.map((step) => (
               <StepRow key={step.key} step={step} busy={busyKey === step.key} onAck={acknowledge} />
             ))}
           </View>
         ))}
-        {optionalPending.length > 0 ? (
+        {showAll && optionalPending.length > 0 ? (
           <View>
-            <Text accessibilityRole="header" className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium mt-3 mb-1">
-              {t('setup.optional')}
-            </Text>
+            {phaseHeader(t('setup.optional'))}
             {optionalPending.map((step) => (
               <StepRow key={step.key} step={step} busy={busyKey === step.key} onAck={acknowledge} />
             ))}
           </View>
         ) : null}
-        {done.length > 0 ? (
+        {hasMore || showAll ? (
+          <View className="self-start" style={{ marginLeft: -12 }}>
+            <Button variant="tertiary" size="M" label={t(showAll ? 'setup.show-fewer' : 'setup.show-all')} onPress={() => setShowAll(!showAll)} />
+          </View>
+        ) : null}
+        {done.length > 0 && showAll ? (
           <View accessible className="flex-row items-start py-2 mt-2" style={{ gap: 12, minHeight: 44 }}>
             <Check size={20} strokeWidth={2} color={colors.success} />
             <Text className="flex-1 text-muted-foreground dark:text-muted-foreground-dark text-[15px] leading-[22px]">
@@ -231,7 +243,7 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
       </View>
       <View className="flex-row items-center justify-between" style={{ marginRight: -12 }}>
         <DocsLink path={DOCS_PATHS.setup} />
-        {data.progress.done >= SETUP_COLLAPSE_AT ? (
+        {shouldCollapse(data.progress) ? (
           <Button variant="tertiary" size="M" icon={ChevronUp} label={t('setup.show-less')} onPress={() => setExpanded(false)} />
         ) : (
           <Button variant="tertiary" size="M" icon={X} label={t('setup.dismiss')} onPress={hide} />

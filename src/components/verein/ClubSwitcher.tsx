@@ -50,6 +50,14 @@ export default function ClubSwitcher({ onBeforeSwitch, variant = 'context' }: { 
 
   if (!activeClub) return null;
   const name = activeClub.clubName ?? t('club-switcher.unnamed');
+  // An external login (sponsor, service provider) with a single club has nothing to switch to: plain text as before.
+  if (externalRole && clubs.length < 2) {
+    return (
+      <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium" numberOfLines={2}>
+        {name}
+      </Text>
+    );
+  }
   const goTo = (route: 'JoinClub' | 'CreateClub') => {
     setOpen(false);
     navigate(route);

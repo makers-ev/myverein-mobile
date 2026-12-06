@@ -36,6 +36,8 @@ import { useThemeColors } from '@/theme/colors';
 import ListRow from '@/components/ui/ListRow';
 import ListSection from '@/components/ui/ListSection';
 import { useClubSetup } from '@/hooks/useClubSetup';
+import { isSetupComplete } from '@/lib/clubSetup';
+import { apiErrorKey } from '@/lib/apiErrorMessage';
 import { getDismissedSetupClubs, restoreSetupChecklist } from '@/settings/setupChecklistStorage';
 import ScreenHeader from '@/components/ui/ScreenHeader';
 import ActionSheet from '@/components/ui/ActionSheet';
@@ -104,7 +106,9 @@ export default function MehrScreen({ navigation }: Props) {
     }, [clubId]),
   );
   const serverMode = clubSetup.status === 'ready';
-  const checklistHidden = serverMode ? !!clubSetup.setup?.dismissed : clubSetup.status === 'unavailable' && localHidden;
+  // Offered only while something required is still open: with everything adjusted there is no checklist to bring back.
+  const checklistHidden = serverMode ? clubSetup.dismissed && !!clubSetup.setup && !isSetupComplete(clubSetup.setup) : clubSetup.status === 'unavailable' && localHidden;
+  const [setupErrorKey, setSetupErrorKey] = useState<string | null>(null);
   const [hoursMenu, setHoursMenu] = useState(false);
   const [hoursSheet, setHoursSheet] = useState<HoursSheet>(null);
   // Club entries: shown to guests (they sign in on tap) and members; hidden for signed-in accounts without a club.
@@ -168,9 +172,11 @@ export default function MehrScreen({ navigation }: Props) {
                   hint={t('mehr.setup.show.hint')}
                   noChevron
                   onPress={() => {
+                    setSetupErrorKey(null);
                     if (serverMode) {
-                      void clubSetup.patch({ dismissed: false }).then((ok) => {
-                        if (ok) goToTab('Dashboard');
+                      void clubSetup.patch({ dismissed: false }).then((result) => {
+                        if (result.ok) goToTab('Dashboard');
+                        else setSetupErrorKey(apiErrorKey(result.error, 'setup.ack.failed'));
                       });
                       return;
                     }
@@ -182,6 +188,11 @@ export default function MehrScreen({ navigation }: Props) {
                 />
               ) : null}
             </ListSection>
+          ) : null}
+          {showClub && setupErrorKey ? (
+            <Text accessibilityRole="alert" className="text-destructive dark:text-destructive-dark text-[13px] leading-[18px] mb-4 px-1">
+              {t(setupErrorKey)}
+            </Text>
           ) : null}
 
           {isAuthenticated && !externalRole ? (

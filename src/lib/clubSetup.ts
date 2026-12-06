@@ -182,8 +182,37 @@ const DOCS_OF: Record<SetupKey, string> = {
 /** Guide page of a step (path below /de/ in the docs portal). */
 export const setupDocsPath = (key: SetupKey): string => DOCS_OF[key];
 
-/** From this many done required steps on, the checklist is a single progress row (decision D6). */
-export const SETUP_COLLAPSE_AT = 4;
+/**
+ * The checklist on Heute folds into one progress row once this share of the required steps is adjusted. The Vereinsheim design
+ * (D6) fixed "4 of 5"; with 13 required steps that is the same 80 %, so the rule is relative.
+ */
+export const SETUP_COLLAPSE_RATIO = 0.8;
+
+export function shouldCollapse(progress: { done: number; total: number }): boolean {
+  return progress.total > 0 && progress.done / progress.total >= SETUP_COLLAPSE_RATIO;
+}
+
+/** How many open required steps the checklist lists before "Alle Schritte anzeigen". */
+export const SETUP_VISIBLE_STEPS = 5;
+
+/**
+ * Translation keys of the note lines under a step, in order: the state ("Standard aktiv" with the matching place to adjust it),
+ * the hint that the step exists only on the website, and "Bitte Vorsitz fragen" without the right. State and missing right are
+ * both shown. Shared by the checklist and the intro card.
+ */
+export function stepNoteKeys(step: SetupStep): string[] {
+  const keys: string[] = [];
+  const hasApp = setupTarget(step.key) !== null;
+  if (step.state === 'default') keys.push(hasApp ? 'setup.state.default' : 'setup.state.default-web');
+  else if (!hasApp) keys.push('setup.web-only');
+  if (!step.canEdit) keys.push('setup.ask-chair');
+  return keys;
+}
+
+/** Extra guide links of a step besides its main page (members: the Excel import). */
+export function setupExtraDocs(key: SetupKey): { path: string; labelKey: string }[] {
+  return key === 'members' ? [{ path: DOCS_PATHS.membersImport, labelKey: 'setup.docs.import' }] : [];
+}
 
 /** The step to do next: first required step that is not custom yet, else the first other one that is not. */
 export function nextSetupStep(steps: SetupStep[]): SetupStep | null {

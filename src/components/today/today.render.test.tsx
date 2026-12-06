@@ -1,5 +1,6 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import { LanguageProvider } from '@/contexts/translation/LanguageContext';
 import { PaletteProvider } from '@/theme/PaletteProvider';
@@ -8,6 +9,7 @@ import ListRow from '@/components/ui/ListRow';
 import { navigate } from '@/navigation/navigationRef';
 import { dismissSetupChecklist, getDismissedSetupClubs, restoreSetupChecklist } from '@/settings/setupChecklistStorage';
 import { ApiError, apiFetch } from '@/lib/api';
+import { patchClubSetup, reloadClubSetup, resetClubSetupStore, useClubSetup } from '@/hooks/useClubSetup';
 import { SETUP_KEYS, phaseOf, type SetupKey, type SetupState } from '@/lib/clubSetup';
 import SetupChecklist from './SetupChecklist';
 import BoardSection, { requestsRow } from './BoardSection';
@@ -52,11 +54,17 @@ function setupAnswer(states: Partial<Record<SetupKey, SetupState>> = {}, opts: {
   return { data: { steps, progress: { done: required.filter((x) => x.state === 'custom').length, total: required.length }, dismissed: !!opts.dismissed, introPending: false } };
 }
 const api = apiFetch as jest.Mock;
+function Probe() {
+  const { dismissed } = useClubSetup('c1');
+  return <Text>{dismissed ? 'probe:hidden' : 'probe:visible'}</Text>;
+}
 const answer = (body: unknown) => api.mockImplementation(async () => body);
 const ALL_REQUIRED_CUSTOM = Object.fromEntries(SETUP_KEYS.filter((k) => !REQUIRED_OPTIONAL.includes(k)).map((k) => [k, 'custom'])) as Partial<Record<SetupKey, SetupState>>;
 
 describe('SetupChecklist', () => {
   beforeEach(() => {
+    jest.clearAllMocks();
+    resetClubSetupStore();
     api.mockReset();
     (getDismissedSetupClubs as jest.Mock).mockResolvedValue([]);
   });
@@ -67,14 +75,21 @@ describe('SetupChecklist', () => {
     expect(await screen.findByText('Set up your club')).toBeTruthy();
     expect(screen.getByText('2 of 13 required steps done')).toBeTruthy();
     expect(screen.getByText('Basics')).toBeTruthy();
+    // Only the next five open required steps; the rest is behind "Show all steps".
+    expect(screen.getByText('Fill the board and other roles')).toBeTruthy();
+    expect(screen.queryByText('Publish the privacy notice, enter the controller and contact')).toBeNull();
+    expect(screen.queryByText('Optional')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all steps' }));
     expect(screen.getByText('Privacy')).toBeTruthy();
     expect(screen.getByText('Optional')).toBeTruthy();
-    expect(screen.getByText('Publish the privacy notice')).toBeTruthy();
+    expect(screen.getByText('Publish the privacy notice, enter the controller and contact')).toBeTruthy();
     expect(api).toHaveBeenCalledWith('/clubs/c1/setup');
+    await fireEvent.press(screen.getByRole('button', { name: 'Show fewer steps' }));
+    expect(screen.queryByText('Optional')).toBeNull();
   });
 
   it('hides for the whole club on the server', async () => {
-    answer(setupAnswer({ logo: 'custom' }));
+    api.mockImplementation(async (_path: string, opts?: { method?: string }) => setupAnswer({ logo: 'custom' }, { dismissed: opts?.method === 'PATCH' }));
     await render(wrap(<SetupChecklist clubId="c1" />));
     await screen.findByText('Set up your club');
     await fireEvent.press(screen.getByRole('button', { name: 'Hide' }));
@@ -95,20 +110,27 @@ describe('SetupChecklist', () => {
     expect(screen.queryByText('Set up your club')).toBeNull();
   });
 
-  it('is a single progress row from 4 done steps on and expands on tap', async () => {
-    answer(setupAnswer({ logo: 'custom', letterhead: 'custom', departments: 'custom', members: 'custom' }));
+  it('is a single progress row from 80 % done steps on and expands on tap', async () => {
+    // 11 of 13 required steps (>= 80 %): one progress row.
+    const states = { ...ALL_REQUIRED_CUSTOM, privacy_notice: 'open', retention: 'open' } as Partial<Record<SetupKey, SetupState>>;
+    answer(setupAnswer(states));
     await render(wrap(<SetupChecklist clubId="c1" />));
-    expect(await screen.findByText('Set up your club · 4 of 13')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: /Set up your club · 4 of 13/ }));
+    expect(await screen.findByText('Set up your club · 11 of 13')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /Set up your club · 11 of 13/ }));
     expect(await screen.findByRole('button', { name: 'Show less' })).toBeTruthy();
   });
 
   it('tells the state, the website-only steps and a missing right per step', async () => {
-    answer(setupAnswer({ exit_form: 'default' }, { noEdit: ['privacy_notice'] }));
+    answer(setupAnswer({ exit_form: 'default', mail_sender: 'default', location: 'default' }, { noEdit: ['mail_sender'] }));
     await render(wrap(<SetupChecklist clubId="c1" />));
     await screen.findByText('Set up your club');
-    expect(screen.getByText('Default active – adjust here')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all steps' }));
+    // state and missing right are both shown
     expect(screen.getAllByText('Please ask the chair')).toHaveLength(1);
+    expect(screen.getByText('Default active – adjust here')).toBeTruthy();
+    // exit_form exists only on the website: the default state names the place to adjust it
+    expect(screen.getAllByText('Default active – adjust on the website, on a computer')).toHaveLength(2);
+    expect(screen.getByText('Default active – adjust here')).toBeTruthy();
     expect(screen.getAllByText('Do this on the website, on a computer').length).toBeGreaterThan(0);
   });
 
@@ -116,6 +138,7 @@ describe('SetupChecklist', () => {
     answer(setupAnswer({}, { noEdit: ['consents'] }));
     await render(wrap(<SetupChecklist clubId="c1" />));
     await screen.findByText('Set up your club');
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all steps' }));
     expect(screen.queryByRole('button', { name: 'Check the consent texts: I have checked this' })).toBeNull();
     api.mockClear();
     await fireEvent.press(screen.getByRole('button', { name: 'Fill the board and other roles: I have checked this' }));
@@ -126,9 +149,12 @@ describe('SetupChecklist', () => {
     answer(setupAnswer());
     await render(wrap(<SetupChecklist clubId="c1" />));
     await screen.findByText('Set up your club');
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all steps' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Create the first event' }));
     expect(navigate).toHaveBeenCalledWith('Kalender', { tab: 'termine' });
-    expect(screen.getAllByRole('link', { name: 'View guide' }).length).toBeGreaterThanOrEqual(17);
+    // one guide link per step (named after the step) plus the Excel import of the members step
+    expect(screen.getAllByRole('link', { name: /^View guide: / }).length).toBe(17);
+    expect(screen.getByRole('link', { name: 'Guide: import from Excel: Import or invite members' })).toBeTruthy();
   });
 
   it('hands a device-local "hidden" mark over to the server once', async () => {
@@ -138,6 +164,73 @@ describe('SetupChecklist', () => {
     await waitFor(() => expect(api).toHaveBeenCalledWith('/clubs/c1/setup', { method: 'PATCH', body: { dismissed: true } }));
     await waitFor(() => expect(restoreSetupChecklist).toHaveBeenCalledWith('c1'));
     await waitFor(() => expect(screen.queryByText('Set up your club')).toBeNull());
+  });
+
+  it('keeps a local hidden mark when handing it over fails, tries only once and shows nothing meanwhile', async () => {
+    (getDismissedSetupClubs as jest.Mock).mockResolvedValue(['c1']);
+    api.mockImplementation(async (_path: string, opts?: { method?: string }) => {
+      if (opts?.method === 'PATCH') throw new ApiError(500, 'INTERNAL', 'x');
+      return setupAnswer();
+    });
+    await render(wrap(<SetupChecklist clubId="c1" />));
+    await waitFor(() => expect(api).toHaveBeenCalledWith('/clubs/c1/setup', { method: 'PATCH', body: { dismissed: true } }));
+    expect(screen.queryByText('Set up your club')).toBeNull();
+    await reloadClubSetup('c1');
+    expect(screen.queryByText('Set up your club')).toBeNull();
+    expect(api.mock.calls.filter(([, o]) => o?.method === 'PATCH')).toHaveLength(1);
+    expect(restoreSetupChecklist).not.toHaveBeenCalled();
+  });
+
+  it('names a missing data processing agreement when hiding is refused and reads the state again', async () => {
+    answer(setupAnswer({ logo: 'custom' }));
+    await render(wrap(<SetupChecklist clubId="c1" />));
+    await screen.findByText('Set up your club');
+    api.mockClear();
+    api.mockImplementation(async (_path: string, opts?: { method?: string }) => {
+      if (opts?.method === 'PATCH') throw new ApiError(403, 'DPA_REQUIRED', 'x');
+      return setupAnswer({ logo: 'custom' });
+    });
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide' }));
+    expect(await screen.findByText(/has not yet confirmed the data processing agreement/)).toBeTruthy();
+    await waitFor(() => expect(api).toHaveBeenCalledWith('/clubs/c1/setup'));
+    expect(screen.getByText('Set up your club')).toBeTruthy();
+  });
+
+  it('reports a refused acknowledgement (422) and re-reads', async () => {
+    answer(setupAnswer());
+    await render(wrap(<SetupChecklist clubId="c1" />));
+    await screen.findByText('Set up your club');
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all steps' }));
+    api.mockClear();
+    api.mockImplementation(async (_path: string, opts?: { method?: string }) => {
+      if (opts?.method === 'PATCH') throw new ApiError(422, 'not_ackable', 'x');
+      return setupAnswer();
+    });
+    await fireEvent.press(screen.getByRole('button', { name: 'Fill the board and other roles: I have checked this' }));
+    await waitFor(() => expect(api).toHaveBeenCalledWith('/clubs/c1/setup'));
+    expect(screen.getByRole('alert')).toBeTruthy();
+  });
+
+  it('shows another club only its own progress and ignores a late answer of the club left', async () => {
+    let resolveA: (v: unknown) => void = () => undefined;
+    api.mockImplementation((path: string) => (path === '/clubs/a/setup' ? new Promise((r) => (resolveA = r)) : Promise.resolve(setupAnswer({ logo: 'custom', departments: 'custom' }))));
+    const view = await render(wrap(<SetupChecklist clubId="a" />));
+    await view.rerender(wrap(<SetupChecklist clubId="b" />));
+    expect(await screen.findByText('2 of 13 required steps done')).toBeTruthy();
+    await act(async () => resolveA(setupAnswer(ALL_REQUIRED_CUSTOM)));
+    expect(screen.getByText('2 of 13 required steps done')).toBeTruthy();
+  });
+
+  it('shares one state: hiding in one place hides it in every other', async () => {
+    api.mockImplementation(async (_path: string, opts?: { method?: string }) => setupAnswer({ logo: 'custom' }, { dismissed: opts?.method === 'PATCH' }));
+    await render(wrap(<><SetupChecklist clubId="c1" /><Probe /></>));
+    await screen.findByText('Set up your club');
+    expect(await screen.findByText('probe:visible')).toBeTruthy();
+    await act(async () => {
+      await patchClubSetup('c1', { dismissed: true });
+    });
+    await waitFor(() => expect(screen.queryByText('Set up your club')).toBeNull());
+    expect(screen.getByText('probe:hidden')).toBeTruthy();
   });
 
   it('falls back to the five legacy steps when the endpoint does not exist (404)', async () => {

@@ -62,11 +62,28 @@ describe('ClubSwitcher', () => {
 
   it('hides the join and found entries for external logins', async () => {
     (useExternalAccess as jest.Mock).mockReturnValue({ reduced: true });
-    mockClubs([club('c1', 'TSV Beispiel')]);
+    mockClubs([club('c1', 'TSV Beispiel'), club('c2', 'FC Test')]);
     await render(wrap(<ClubSwitcher />));
     await fireEvent.press(screen.getByRole('button', { name: /TSV Beispiel/ }));
     await screen.findByText('Select club');
     expect(screen.queryByRole('button', { name: 'Join another club' })).toBeNull();
+  });
+
+  it('is plain text for an external login with a single club', async () => {
+    (useExternalAccess as jest.Mock).mockReturnValue({ reduced: true });
+    mockClubs([club('c1', 'TSV Beispiel')]);
+    await render(wrap(<ClubSwitcher />));
+    expect(screen.getByText('TSV Beispiel')).toBeTruthy();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('lets an external login with several clubs switch, without join and found entries', async () => {
+    (useExternalAccess as jest.Mock).mockReturnValue({ reduced: true });
+    mockClubs([club('c1', 'TSV Beispiel'), club('c2', 'FC Test')]);
+    await render(wrap(<ClubSwitcher />));
+    await fireEvent.press(screen.getByRole('button', { name: /TSV Beispiel/ }));
+    expect(await screen.findByText('FC Test')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Start a new club' })).toBeNull();
   });
 
   it('renders nothing without a club, also as pill', async () => {

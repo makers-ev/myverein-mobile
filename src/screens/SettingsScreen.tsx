@@ -267,6 +267,7 @@ export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsSc
                 visible={isIntroModalVisible}
                 onClose={() => setIsIntroModalVisible(false)}
                 setup={introSetup.setup}
+                setupDismissed={introSetup.dismissed}
                 onReloadSetup={() => void introSetup.reload()}
                 onRestoreChecklist={() => introSetup.patch({ dismissed: false })}
             />

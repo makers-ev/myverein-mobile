@@ -5,8 +5,9 @@ import { LanguageProvider } from '@/contexts/translation/LanguageContext';
 import { PaletteProvider } from '@/theme/PaletteProvider';
 import { goToTab, navigate } from '@/navigation/navigationRef';
 import { type ClubSetup, parseClubSetup, SETUP_KEYS, phaseOf, type SetupKey, type SetupState } from '@/lib/clubSetup';
-import { hasSeenIntro, setIntroSeen } from '@/onboarding/introSeenStorage';
+import { hasSeenIntro, hasSeenSetupIntro, setIntroSeen, setSetupIntroSeen } from '@/onboarding/introSeenStorage';
 import { hasAcceptedTos } from '@/legal/tosAcceptanceStorage';
+import { ApiError } from '@/lib/api';
 import { useIntroSetup } from '@/onboarding/useIntroSetup';
 import IntroModal from './IntroModal';
 import FirstRunGate from './FirstRunGate';
@@ -14,9 +15,19 @@ import FirstRunGate from './FirstRunGate';
 jest.mock('@/auth/auth-client', () => ({ authClient: {}, backendUrl: 'http://test', websiteUrl: 'http://web' }));
 jest.mock('@/contexts/translation/languagePreferenceStorage', () => ({ getStoredLanguage: jest.fn(async () => null), setStoredLanguage: jest.fn(async () => undefined) }));
 jest.mock('@/navigation/navigationRef', () => ({ navigate: jest.fn(), goToTab: jest.fn() }));
-jest.mock('@/onboarding/introSeenStorage', () => ({ hasSeenIntro: jest.fn(async () => true), setIntroSeen: jest.fn(async () => undefined) }));
+jest.mock('@/onboarding/introSeenStorage', () => ({ hasSeenIntro: jest.fn(async () => true), setIntroSeen: jest.fn(async () => undefined), hasSeenSetupIntro: jest.fn(async () => false), setSetupIntroSeen: jest.fn(async () => undefined) }));
 jest.mock('@/legal/tosAcceptanceStorage', () => ({ hasAcceptedTos: jest.fn(async () => true), setTosAccepted: jest.fn(async () => undefined) }));
-jest.mock('@/legal/AcceptTosModal', () => () => null);
+jest.mock('@/legal/AcceptTosModal', () => {
+  const { Pressable, Text } = jest.requireActual('react-native');
+  function AcceptTosModal({ visible, onAccept }: { visible: boolean; onAccept: () => void }) {
+    return visible ? (
+      <Pressable accessibilityRole="button" onPress={onAccept}>
+        <Text>Accept terms</Text>
+      </Pressable>
+    ) : null;
+  }
+  return AcceptTosModal;
+});
 jest.mock('@/onboarding/useIntroSetup', () => ({ useIntroSetup: jest.fn() }));
 jest.mock('@/components/Navbar', () => ({ tabBarClearance: () => 0 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -40,7 +51,12 @@ const wrap = (ui: React.ReactElement) => (
   </PaletteProvider>
 );
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  (hasSeenIntro as jest.Mock).mockResolvedValue(true);
+  (hasSeenSetupIntro as jest.Mock).mockResolvedValue(false);
+  (hasAcceptedTos as jest.Mock).mockResolvedValue(true);
+});
 
 describe('IntroModal', () => {
   it('has three cards for people who do not manage the club', async () => {
@@ -63,7 +79,7 @@ describe('IntroModal', () => {
     // letterhead, departments and roles come first: all three exist only on the website
     expect(screen.getByText('Letterhead (address, register, footer)')).toBeTruthy();
     expect(screen.getAllByText('Do this on the website, on a computer')).toHaveLength(3);
-    expect(screen.getAllByRole('link', { name: 'View guide' }).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByRole("link", { name: /^View guide: / }).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByRole('link', { name: 'Guide: set up your club' })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Open the checklist on Today' }));
     expect(onClose).toHaveBeenCalled();
@@ -82,11 +98,31 @@ describe('IntroModal', () => {
   });
 
   it('brings a hidden checklist back before opening Heute', async () => {
-    const restore = jest.fn(async () => true);
-    await render(wrap(<IntroModal visible startAtSetup onClose={jest.fn()} onRestoreChecklist={restore} setup={makeSetup({}, { dismissed: true })} />));
+    const restore = jest.fn(async () => ({ ok: true as const }));
+    await render(wrap(<IntroModal visible startAtSetup onClose={jest.fn()} onRestoreChecklist={restore} setup={makeSetup({}, { dismissed: true })} setupDismissed />));
     await fireEvent.press(await screen.findByRole('button', { name: 'Show the checklist on Today again' }));
     await waitFor(() => expect(restore).toHaveBeenCalled());
     await waitFor(() => expect(goToTab).toHaveBeenCalledWith('Dashboard'));
+  });
+
+  it('lists the open optional steps when every required step is adjusted and offers no way back to the checklist', async () => {
+    const states = Object.fromEntries(SETUP_KEYS.filter((k) => !OPTIONAL.includes(k)).map((k) => [k, 'custom'])) as Partial<Record<SetupKey, SetupState>>;
+    await render(wrap(<IntroModal visible startAtSetup onClose={jest.fn()} setup={makeSetup(states, { dismissed: true })} setupDismissed />));
+    expect(await screen.findByText('All required steps are done.')).toBeTruthy();
+    expect(screen.getByText('Optional')).toBeTruthy();
+    expect(screen.getByText('Turn on extra fields and profile modules')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Show the checklist on Today again' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Open the checklist on Today' })).toBeNull();
+  });
+
+  it('shows why the checklist could not be brought back and stays open', async () => {
+    const onClose = jest.fn();
+    const restore = jest.fn(async () => ({ ok: false as const, error: new ApiError(403, 'DPA_REQUIRED', 'x') }));
+    await render(wrap(<IntroModal visible startAtSetup onClose={onClose} onRestoreChecklist={restore} setup={makeSetup({}, { dismissed: true })} setupDismissed />));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Show the checklist on Today again' }));
+    expect(await screen.findByText(/has not yet confirmed the data processing agreement/)).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(goToTab).not.toHaveBeenCalled();
   });
 
   it('reloads the progress whenever it opens', async () => {
@@ -98,8 +134,8 @@ describe('IntroModal', () => {
 
 describe('FirstRunGate', () => {
   const hook = (setup: ClubSetup | null) => {
-    const patch = jest.fn(async () => true);
-    (useIntroSetup as jest.Mock).mockReturnValue({ clubId: 'c1', setup, reload: jest.fn(), patch });
+    const patch = jest.fn(async () => ({ ok: true as const }));
+    (useIntroSetup as jest.Mock).mockReturnValue({ clubId: 'c1', setup, dismissed: false, reload: jest.fn(), patch });
     return patch;
   };
 
@@ -129,6 +165,28 @@ describe('FirstRunGate', () => {
     await render(wrap(<FirstRunGate />));
     expect(await screen.findByText('Step 1 of 4')).toBeTruthy();
     expect(hasAcceptedTos).toHaveBeenCalled();
-    (hasSeenIntro as jest.Mock).mockResolvedValue(true);
+  });
+
+  it('writes the per-club marker on close and does not open again when it is set, catching the PATCH up quietly', async () => {
+    const patch = hook(makeSetup({}, { introPending: true }));
+    const first = await render(wrap(<FirstRunGate />));
+    await fireEvent.press(await screen.findByRole('button', { name: "Let's go" }));
+    await waitFor(() => expect(setSetupIntroSeen).toHaveBeenCalledWith('c1'));
+    await first.unmount();
+    patch.mockClear();
+    (hasSeenSetupIntro as jest.Mock).mockResolvedValue(true);
+    await render(wrap(<FirstRunGate />));
+    await waitFor(() => expect(patch).toHaveBeenCalledWith({ introSeen: true }));
+    expect(screen.queryByText(/Step \d of/)).toBeNull();
+  });
+
+  it('waits for the terms of service before the pending intro opens', async () => {
+    (hasAcceptedTos as jest.Mock).mockResolvedValue(false);
+    hook(makeSetup({}, { introPending: true }));
+    await render(wrap(<FirstRunGate />));
+    expect(await screen.findByText('Accept terms')).toBeTruthy();
+    expect(screen.queryByText(/Step \d of/)).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Accept terms' }));
+    expect(await screen.findByText('Step 4 of 4')).toBeTruthy();
   });
 });
