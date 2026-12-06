@@ -198,7 +198,7 @@ export default function MehrScreen({ navigation }: Props) {
           {isAuthenticated && !externalRole ? (
             <ListSection title={t('mehr.section.more')} inset={60}>
               <ListRow key="join" icon={UserPlus} title={t('mehr.join')} hint={t('mehr.join.hint')} onPress={() => navigation.navigate('JoinClub')} />
-              {!activeClub || guardianOnly ? <ListRow key="create" icon={Plus} title={t('mehr.create')} hint={t('mehr.create.hint')} onPress={() => navigation.navigate('CreateClub')} /> : null}
+              <ListRow key="create" icon={Plus} title={t('mehr.create')} hint={t('mehr.create.hint')} onPress={() => navigation.navigate('CreateClub')} />
             </ListSection>
           ) : null}
 
