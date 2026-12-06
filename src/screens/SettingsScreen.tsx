@@ -26,6 +26,7 @@ import InfoModal from '@/components/Modals/InfoModal';
 import SetupPinModal from '@/components/Modals/SetupPinModal';
 import VerifyPinModal from '@/components/Modals/VerifyPinModal';
 import IntroModal from '@/onboarding/IntroModal';
+import { useIntroSetup } from '@/onboarding/useIntroSetup';
 
 import { getAppLockPin, setAppLockPin, clearAppLockPin } from '@/auth/appLockStorage';
 import { erasureBlockerKey } from '@/lib/apiErrorMessage';
@@ -92,6 +93,7 @@ export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsSc
     const [isSetupPinModalVisible, setIsSetupPinModalVisible] = useState(false);
     const [isVerifyPinModalVisible, setIsVerifyPinModalVisible] = useState(false);
     const [isIntroModalVisible, setIsIntroModalVisible] = useState(false);
+    const introSetup = useIntroSetup();
 
     // Brute-force protection for the "verify PIN to remove App Lock" flow.
     // Owned here (the parent) rather than inside VerifyPinModal so that
@@ -264,6 +266,9 @@ export default function SettingsScreen({ onLogout, onDeleteAccount }: SettingsSc
             <IntroModal
                 visible={isIntroModalVisible}
                 onClose={() => setIsIntroModalVisible(false)}
+                setup={introSetup.setup}
+                onReloadSetup={() => void introSetup.reload()}
+                onRestoreChecklist={() => introSetup.patch({ dismissed: false })}
             />
 
             <InfoModal

@@ -34,6 +34,7 @@ export const DOCS_PATHS = {
   multipleClubs: 'handbuch/konto-und-app/mehrere-vereine',
   foundClub: 'handbuch/mitglieder/verein-gruenden',
   joinClub: 'handbuch/mitglieder/mitglied-werden',
+  firstSteps: 'handbuch/konto-und-app/erste-schritte',
 } as const;
 
 /** Absolute URL of a docs page: `<base>/de/<path>`. Base without trailing slash, path without leading slash. */
