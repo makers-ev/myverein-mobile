@@ -1,36 +1,67 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Check, ChevronDown } from 'lucide-react-native';
+import { Check, ChevronDown, Plus, UserPlus, type LucideIcon } from 'lucide-react-native';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
 import { useThemeColors } from '@/theme/colors';
 import { useMyClubs } from '@/hooks/useMyClubs';
+import { useExternalAccess } from '@/external/ExternalAccessProvider';
+import { navigate } from '@/navigation/navigationRef';
+import { DOCS_PATHS } from '@/lib/docsUrl';
+import DocsLink from '@/components/ui/DocsLink';
+
+function FooterRow({ icon: Icon, label, hint, onPress }: { icon: LucideIcon; label: string; hint: string; onPress: () => void }) {
+  const themeColors = useThemeColors();
+  return (
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={hint}
+      onPress={onPress}
+      className="flex-row items-center"
+      style={{ minHeight: 48, gap: 12 }}
+    >
+      <Icon size={20} strokeWidth={1.75} color={themeColors.primaryText} />
+      <View className="flex-1">
+        <Text className="text-primary dark:text-primary-dark text-[17px] leading-[22px] font-semibold">{label}</Text>
+        <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px]">{hint}</Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
 
 /**
  * Club context (rule 9: the club is always visible, tapping it switches the club).
  * - `context` (default): the club name as a small line above the screen title (`ScreenHeader`'s `context`), with a
- *   chevron and a 44pt target when there is more than one club; plain text with a single club.
- * - `pill`: the former boxed trigger, for places without a screen header. Renders nothing with a single club.
- * The bottom sheet lists the memberships with the current one marked.
+ *   chevron and a target of at least 32pt (hitSlop to 44pt); tappable from the first club on (Wave 17 M1), because the sheet also
+ *   leads to joining or founding another club.
+ * - `pill`: the boxed trigger, for places without a screen header. Renders nothing without a club.
+ * The bottom sheet lists the memberships with the current one marked and ends with "Weiteren Verein beitreten" /
+ * "Neuen Verein gründen" (founding is allowed from inside a club, decision D1) and the guide. External logins (sponsor,
+ * service provider) only switch.
  */
 export default function ClubSwitcher({ onBeforeSwitch, variant = 'context' }: { onBeforeSwitch?: (proceed: () => void) => void; variant?: 'context' | 'pill' } = {}) {
   const { t } = useLanguage();
   const themeColors = useThemeColors();
   const { clubs, activeClub, setActiveClubId } = useMyClubs();
+  const { reduced: externalRole } = useExternalAccess();
   const [open, setOpen] = useState(false);
 
   if (!activeClub) return null;
   const name = activeClub.clubName ?? t('club-switcher.unnamed');
-  const switchable = clubs.length >= 2;
-  if (!switchable && variant === 'pill') return null;
-  if (!switchable) {
+  // An external login (sponsor, service provider) with a single club has nothing to switch to: plain text as before.
+  if (externalRole && clubs.length < 2) {
     return (
       <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium" numberOfLines={2}>
         {name}
       </Text>
     );
   }
+  const goTo = (route: 'JoinClub' | 'CreateClub') => {
+    setOpen(false);
+    navigate(route);
+  };
 
   return (
     <>
@@ -98,6 +129,13 @@ export default function ClubSwitcher({ onBeforeSwitch, variant = 'context' }: { 
                 );
               })}
             </ScrollView>
+            {externalRole ? null : (
+              <View className="px-5 pb-3" style={{ gap: 4 }}>
+                <FooterRow icon={UserPlus} label={t('club-switcher.join')} hint={t('club-switcher.join.hint')} onPress={() => goTo('JoinClub')} />
+                <FooterRow icon={Plus} label={t('club-switcher.create')} hint={t('club-switcher.create.hint')} onPress={() => goTo('CreateClub')} />
+                <DocsLink path={DOCS_PATHS.switchClub} />
+              </View>
+            )}
           </SafeAreaView>
         </View>
       </Modal>

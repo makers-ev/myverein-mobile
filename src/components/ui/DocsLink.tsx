@@ -9,16 +9,18 @@ interface Props {
   path: string;
   /** Optional label key override; defaults to "Anleitung ansehen". */
   labelKey?: string;
+  /** Screen-reader label when several links share the visible text (e.g. one per setup step). */
+  accessibilityLabel?: string;
 }
 
 /** Contextual "Anleitung ansehen" link to the docs portal as a tertiary text action (no underline, external browser, 44pt target, role link). */
-export default function DocsLink({ path, labelKey = 'docs.link' }: Props) {
+export default function DocsLink({ path, labelKey = 'docs.link', accessibilityLabel }: Props) {
   const { t } = useLanguage();
   const label = t(labelKey);
   return (
     <TouchableOpacity
       accessibilityRole="link"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={t('docs.link.hint')}
       onPress={() => {
         void openDocs(path).then((ok) => {

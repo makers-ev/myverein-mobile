@@ -23,7 +23,7 @@ import ClubsLoadError from '@/components/verein/ClubsLoadError';
 import ClubDocumentReader from '@/components/documents/ClubDocumentReader';
 import ListRow from '@/components/ui/ListRow';
 import { AcknowledgementsEntry, ArchiveEntry } from '@/components/documents/DocumentsEntry';
-import { FileText, Landmark, Vote } from 'lucide-react-native';
+import { FileText, Landmark, Plus, UserPlus, Vote } from 'lucide-react-native';
 import ListSection from '@/components/ui/ListSection';
 import ScreenHeader from '@/components/ui/ScreenHeader';
 import Avatar from '@/components/ui/Avatar';
@@ -32,6 +32,8 @@ import Skeleton from '@/components/ui/Skeleton';
 import Title from '@/components/ui/Title';
 import Button from '@/components/ui/Button';
 import Surface from '@/components/ui/Surface';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 type Tab = 'info' | 'mitglieder' | 'profil' | 'verwaltung';
 
@@ -106,6 +108,20 @@ function VereinsinfoTab({ clubId, clubName }: { clubId: string; clubName: string
       </ListSection>
       <ClubDocumentReader clubId={clubId} slug={reading?.slug ?? null} title={reading?.title ?? ''} onClose={() => setReading(null)} />
     </>
+  );
+}
+
+/** Wave 17 M2: joining or founding another club from inside a club (decision D1: founding is allowed with a club). */
+function MoreClubsSection() {
+  const { t } = useLanguage();
+  return (
+    <View className="mt-2">
+      <ListSection title={t('verein.more-clubs.title')} inset={60}>
+        <ListRow key="join" icon={UserPlus} title={t('verein.more-clubs.join')} hint={t('verein.more-clubs.join.hint')} onPress={() => navigate('JoinClub')} />
+        <ListRow key="create" icon={Plus} title={t('verein.more-clubs.create')} hint={t('verein.more-clubs.create.hint')} onPress={() => navigate('CreateClub')} />
+      </ListSection>
+      <DocsLink path={DOCS_PATHS.multipleClubs} />
+    </View>
   );
 }
 
@@ -232,6 +248,7 @@ export default function VereinScreen() {
 
           <ScrollView key={activeClub.clubId} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 120 }}>
             {activeTab === 'info' && <VereinsinfoTab clubId={activeClub.clubId} clubName={activeClub.clubName ?? t('nav.verein')} />}
+            {activeTab === 'info' && <MoreClubsSection />}
             {activeTab === 'mitglieder' && <MembersTab clubId={activeClub.clubId} memberId={route.params?.memberId} />}
             {activeTab === 'verwaltung' && <VerwaltungTab clubId={activeClub.clubId} onOpenMembers={() => selectTab('mitglieder')} />}
             {activeTab === 'profil' && <ProfilTab clubId={activeClub.clubId} onDirtyChange={setProfileDirty} />}

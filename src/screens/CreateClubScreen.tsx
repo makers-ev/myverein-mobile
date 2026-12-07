@@ -34,6 +34,8 @@ import ErrorState from '@/components/ui/ErrorState';
 import FlowHeader from '@/components/ui/FlowHeader';
 import PressScale from '@/components/ui/PressScale';
 import Surface from '@/components/ui/Surface';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CreateClub'>;
 type Translate = (key: string, params?: Record<string, string | number>) => string;
@@ -320,6 +322,10 @@ function Wizard({ registration, saveDraft, uploadDocument, removeDocument, submi
           ))}
         </View>
       </FlowHeader>
+
+      <View className="px-4 mb-2">
+        <DocsLink path={DOCS_PATHS.foundClub} />
+      </View>
 
       {registration?.status === 'needs_info' && registration.reviewNote ? (
         <View className="px-4 mb-4">

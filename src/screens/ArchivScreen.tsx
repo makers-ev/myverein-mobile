@@ -9,6 +9,8 @@ import EmptyState from '@/components/ui/EmptyState';
 import Skeleton from '@/components/ui/Skeleton';
 import ArchiveBrowser from '@/components/documents/ArchiveBrowser';
 import { useLanguage } from '@/contexts/translation/LanguageContext';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 /**
  * "Archiv" (Wave 13 M8), read-only: folders and documents of the active club the member may read, search, download.
@@ -40,6 +42,7 @@ export default function ArchivScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 120 }}>
         {/* The stack header names the screen (no second large title). */}
         {activeClub?.clubName ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] font-medium mb-4 px-1">{activeClub.clubName}</Text> : <View className="mb-4" />}
+        {clubId ? <DocsLink path={DOCS_PATHS.archive} /> : null}
         {loading ? (
           <Skeleton shape="rows" lines={4} />
         ) : !clubId ? (

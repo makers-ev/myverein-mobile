@@ -1,6 +1,6 @@
 import { Linking } from 'react-native';
 
-import { docsUrl, openDocs } from './docsUrl';
+import { DOCS_PATHS, docsUrl, openDocs } from './docsUrl';
 
 describe('docsUrl', () => {
   const original = process.env.EXPO_PUBLIC_DOCS_URL;
@@ -36,5 +36,17 @@ describe('docsUrl', () => {
   it('returns false instead of throwing when opening fails', async () => {
     jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('No Activity found'));
     await expect(openDocs('x')).resolves.toBe(false);
+  });
+
+  it('keeps every portal path relative, without language prefix or slashes at the ends', () => {
+    for (const path of Object.values(DOCS_PATHS)) {
+      expect(path).toMatch(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/);
+    }
+  });
+
+  it('resolves the Wave 17 pages', () => {
+    delete process.env.EXPO_PUBLIC_DOCS_URL;
+    expect(docsUrl(DOCS_PATHS.switchClub)).toBe('https://docs.myverein.de/de/anleitungen/mitglieder-und-verein/verein-wechseln');
+    expect(docsUrl(DOCS_PATHS.privacyNotice)).toBe('https://docs.myverein.de/de/handbuch/datenschutz-und-recht/datenschutzhinweis-und-av-vertrag');
   });
 });

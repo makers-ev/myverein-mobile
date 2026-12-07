@@ -18,6 +18,7 @@ export interface TodayBoard {
   memberCount?: number;
 }
 
+/** Legacy five-step setup of `today` (kept for installed apps; the full progress is `GET /clubs/:id/setup`, see `lib/clubSetup.ts`). */
 export interface TodaySetup {
   done: string[];
   open: string[];
@@ -81,24 +82,6 @@ export function isTodayEmpty(today: Today): boolean {
     today.openBallots === 0 &&
     !boardTodo
   );
-}
-
-/** Setup step keys in display order (backend sends `done` / `open` subsets of these). */
-export const SETUP_STEPS = ['logo', 'departments', 'calendar', 'location', 'members'] as const;
-export type SetupStep = (typeof SETUP_STEPS)[number];
-
-/** Where each setup step is done in the app; steps that are web-only point to `null` (the checklist then says so). */
-export function setupStepTarget(step: string): { route: 'Verein' | 'Kalender' | 'Standorte'; tab?: string } | null {
-  switch (step) {
-    case 'calendar':
-      return { route: 'Kalender', tab: 'termine' };
-    case 'location':
-      return { route: 'Standorte', tab: 'orte' };
-    case 'members':
-      return { route: 'Verein', tab: 'mitglieder' };
-    default:
-      return null;
-  }
 }
 
 export interface SearchResults {

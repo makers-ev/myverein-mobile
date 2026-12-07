@@ -15,6 +15,8 @@ import { canSeeSponsors } from '@/lib/outreach';
 import { CardCheckEntry } from '@/components/documents/DocumentsEntry';
 import MemberStatsCard from './MemberStatsCard';
 import ExitRequestsQueue from './ExitRequestsQueue';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 /** True when the role-dependent "Verwaltung" entry has anything to show (board roles only, deny by default). */
 export function canSeeVerwaltung(can: (p: 'members:write' | 'members:read_sensitive' | 'club_stats:read' | 'forms:write' | 'sponsors:read' | 'sponsors:write') => boolean): boolean {
@@ -89,6 +91,7 @@ export default function VerwaltungTab({ clubId, onOpenMembers }: { clubId: strin
         </ListSection>
       ) : null}
       {can('club_stats:read') ? <MemberStatsCard clubId={clubId} /> : null}
+      <DocsLink path={DOCS_PATHS.members} />
     </>
   );
 }
