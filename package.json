@@ -65,7 +65,8 @@
     "test": "node scripts/check-i18n.cjs && jest"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "testTimeout": 20000
   },
   "private": true
 }

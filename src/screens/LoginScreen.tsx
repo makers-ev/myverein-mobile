@@ -35,6 +35,9 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
       if (!result.success) {
         setError(mapApiError(result, t, 'alert.general-error-description'));
       }
+    } catch {
+      // A thrown error (network down, unreachable backend) must not end in a silent no-op.
+      setError(t('alert.general-error-description'));
     } finally {
       setIsSubmitting(false);
     }
