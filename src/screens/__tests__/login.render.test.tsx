@@ -41,4 +41,18 @@ describe('LoginScreen', () => {
     await waitFor(() => expect(onLogin).toHaveBeenCalled());
     expect(await screen.findByText('Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut.')).toBeTruthy();
   });
+
+  it('keeps the button tappable and explains missing input instead of doing nothing', async () => {
+    const onLogin = jest.fn(async () => ({ success: true }));
+    await render(
+      <PaletteProvider>
+        <LanguageProvider>
+          <LoginScreen onLogin={onLogin} />
+        </LanguageProvider>
+      </PaletteProvider>,
+    );
+    await fireEvent.press(screen.getByText('Anmelden'));
+    expect(await screen.findByText('Bitte gib deine E-Mail-Adresse und dein Passwort ein.')).toBeTruthy();
+    expect(onLogin).not.toHaveBeenCalled();
+  });
 });
