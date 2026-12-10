@@ -28,6 +28,12 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
 
   const handleLogin = async () => {
     if (!onLogin || isSubmitting) return;
+    // The button stays tappable: a disabled button looks like a dead button (App Review rejected the build for exactly that),
+    // so missing input is answered with a message instead.
+    if (!email.trim() || !password) {
+      setError(t('login.error.missing-fields'));
+      return;
+    }
     setError(null);
     setIsSubmitting(true);
     try {
@@ -90,7 +96,7 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
         ) : null}
 
         <View className="mt-2" style={{ gap: 10 }}>
-          <Button block label={t('login.button')} onPress={handleLogin} disabled={!email || !password} loading={isSubmitting} />
+          <Button block label={t('login.button')} onPress={handleLogin} loading={isSubmitting} />
           <Button block variant="secondary" label={t('login.create.account')} onPress={() => onNavigateToSignup?.()} />
           <Button block variant="tertiary" label={t('login.forgot.password')} onPress={() => onForgotPassword?.()} />
         </View>
