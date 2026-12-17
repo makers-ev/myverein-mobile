@@ -48,7 +48,7 @@ function Button({
   variant?: 'primary' | 'outline' | 'danger';
 }) {
   const themeColors = useThemeColors();
-  const base = 'rounded-xl items-center justify-center px-4';
+  const base = 'rounded-control items-center justify-center px-4';
   const style =
     variant === 'primary'
       ? 'bg-primary dark:bg-primary-dark'
@@ -57,7 +57,7 @@ function Button({
         : 'border border-border dark:border-border-dark';
   const text =
     variant === 'primary'
-      ? 'text-primary-foreground dark:text-primary-foreground-dark font-bold'
+      ? 'text-primary-foreground dark:text-primary-foreground-dark font-semibold'
       : variant === 'danger'
         ? 'text-destructive dark:text-destructive-dark font-semibold'
         : 'text-foreground dark:text-foreground-dark font-semibold';
@@ -70,7 +70,7 @@ function Button({
       className={`${base} ${style} ${disabled || busy ? 'opacity-60' : ''}`}
       style={{ minHeight: 48 }}
     >
-      {busy ? <ActivityIndicator size="small" color={variant === 'primary' ? themeColors.primaryForeground : themeColors.primary} /> : <Text className={`text-sm ${text}`}>{label}</Text>}
+      {busy ? <ActivityIndicator size="small" color={variant === 'primary' ? themeColors.primaryForeground : themeColors.primaryText} /> : <Text className={`text-sm ${text}`}>{label}</Text>}
     </TouchableOpacity>
   );
 }
@@ -89,12 +89,12 @@ function PartySizeStepper({ value, max, onChange, disabled }: { value: number; m
           disabled={disabled || value <= 1}
           accessibilityRole="button"
           accessibilityLabel={t('reg.party.less')}
-          className={`border border-border dark:border-border-dark rounded-xl items-center justify-center ${disabled || value <= 1 ? 'opacity-40' : ''}`}
+          className={`border border-border dark:border-border-dark rounded-control items-center justify-center ${disabled || value <= 1 ? 'opacity-40' : ''}`}
           style={{ width: 48, height: 48 }}
         >
           <Minus size={18} color={themeColors.foreground} />
         </TouchableOpacity>
-        <Text className="text-foreground dark:text-foreground-dark text-lg font-bold" accessibilityLiveRegion="polite" accessibilityLabel={t('reg.party.count', { count: value })}>
+        <Text className="text-foreground dark:text-foreground-dark text-lg font-semibold" accessibilityLiveRegion="polite" accessibilityLabel={t('reg.party.count', { count: value })}>
           {value}
         </Text>
         <TouchableOpacity
@@ -102,7 +102,7 @@ function PartySizeStepper({ value, max, onChange, disabled }: { value: number; m
           disabled={disabled || value >= max}
           accessibilityRole="button"
           accessibilityLabel={t('reg.party.more')}
-          className={`border border-border dark:border-border-dark rounded-xl items-center justify-center ${disabled || value >= max ? 'opacity-40' : ''}`}
+          className={`border border-border dark:border-border-dark rounded-control items-center justify-center ${disabled || value >= max ? 'opacity-40' : ''}`}
           style={{ width: 48, height: 48 }}
         >
           <Plus size={18} color={themeColors.foreground} />
@@ -379,16 +379,16 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
 
   if (!info.allowGuests) {
     return (
-      <View className="border border-border dark:border-border-dark rounded-xl p-3">
-        <Text className="text-foreground dark:text-foreground-dark text-sm font-bold">{t('reg.guest.title')}</Text>
+      <View className="border border-border dark:border-border-dark rounded-control p-3">
+        <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold">{t('reg.guest.title')}</Text>
         <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs mt-0.5">{t('reg.guest.not-allowed')}</Text>
       </View>
     );
   }
 
   return (
-    <View className="border border-border dark:border-border-dark rounded-xl p-3" style={{ gap: 6 }}>
-      <Text className="text-foreground dark:text-foreground-dark text-sm font-bold">{t('reg.guest.title')}</Text>
+    <View className="border border-border dark:border-border-dark rounded-control p-3" style={{ gap: 6 }}>
+      <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold">{t('reg.guest.title')}</Text>
       <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{t('reg.guest.warning')}</Text>
       {fresh ? (
         <View accessibilityLiveRegion="polite">
@@ -501,7 +501,7 @@ export default function EventParticipation({ clubId, event, fallback, onChanged 
 
   return (
     <View style={{ gap: 10 }}>
-      <Text className="text-foreground dark:text-foreground-dark text-sm font-bold">{t('reg.title')}</Text>
+      <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold">{t('reg.title')}</Text>
       {cost || info.costNote ? (
         <View>
           <Text className="text-foreground dark:text-foreground-dark text-sm">

@@ -9,16 +9,18 @@ interface Props {
   path: string;
   /** Optional label key override; defaults to "Anleitung ansehen". */
   labelKey?: string;
+  /** Screen-reader label when several links share the visible text (e.g. one per setup step). */
+  accessibilityLabel?: string;
 }
 
-/** Contextual "Anleitung ansehen" link to the docs portal (external browser, 44pt target, role link). */
-export default function DocsLink({ path, labelKey = 'docs.link' }: Props) {
+/** Contextual "Anleitung ansehen" link to the docs portal as a tertiary text action (no underline, external browser, 44pt target, role link). */
+export default function DocsLink({ path, labelKey = 'docs.link', accessibilityLabel }: Props) {
   const { t } = useLanguage();
   const label = t(labelKey);
   return (
     <TouchableOpacity
       accessibilityRole="link"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={t('docs.link.hint')}
       onPress={() => {
         void openDocs(path).then((ok) => {
@@ -28,7 +30,7 @@ export default function DocsLink({ path, labelKey = 'docs.link' }: Props) {
       className="self-start justify-center"
       style={{ minHeight: 44, minWidth: 44 }}
     >
-      <Text className="text-primary dark:text-primary-dark text-sm font-semibold underline">{label}</Text>
+      <Text className="text-primary dark:text-primary-dark text-[15px] leading-5 font-semibold">{label}</Text>
     </TouchableOpacity>
   );
 }

@@ -8,6 +8,7 @@ import NotifySwitch from '@/components/ui/NotifySwitch';
 import { withNotify } from '@/lib/notifyOptions';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { MEETING_STATUSES, type Meeting, type MeetingPatch, type MeetingStatus } from '@/hooks/useMeetings';
+import Surface from '@/components/ui/Surface';
 
 interface Props {
   meeting: Meeting;
@@ -54,12 +55,12 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
   };
 
   return (
-    <View className="bg-card dark:bg-card-dark border border-border dark:border-border-dark rounded-2xl p-4 mb-4">
-      <Text className="text-foreground dark:text-foreground-dark font-bold text-base mb-3">{t('treffen.manage.title')}</Text>
+    <Surface className="p-4 mb-4">
+      <Text className="text-foreground dark:text-foreground-dark font-semibold text-base mb-3">{t('treffen.manage.title')}</Text>
 
       <NotifySwitch label={t('treffen.notify')} hint={t('treffen.notify.hint-manage')} value={notify} onChange={setNotify} disabled={busy !== null} />
 
-      <Text className="text-xs font-semibold uppercase mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">{t('treffen.manage.status')}</Text>
+      <Text className="text-[13px] font-medium mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">{t('treffen.manage.status')}</Text>
       <View className="flex-row flex-wrap mb-4" style={{ gap: 8 }}>
         {MEETING_STATUSES.map((s) => {
           const selected = s === meeting.status;
@@ -68,7 +69,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
               key={s}
               onPress={() => changeStatus(s)}
               disabled={busy !== null}
-              className={`px-3 rounded-full justify-center ${selected ? 'bg-primary dark:bg-primary-dark' : 'bg-muted dark:bg-muted-dark'} ${busy === 'status' && !selected ? 'opacity-50' : ''}`}
+              className={`px-3 rounded-control justify-center ${selected ? 'bg-primary dark:bg-primary-dark' : 'bg-muted dark:bg-muted-dark'} ${busy === 'status' && !selected ? 'opacity-50' : ''}`}
               style={{ minHeight: 44 }}
               accessibilityRole="button"
               accessibilityState={{ selected, disabled: busy !== null }}
@@ -84,11 +85,11 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
         })}
       </View>
 
-      <Text className="text-xs font-semibold uppercase mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">{t('treffen.scheduled-at')}</Text>
+      <Text className="text-[13px] font-medium mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">{t('treffen.scheduled-at')}</Text>
       <DateTimeField value={date} onChange={setDate} placeholder={t('treffen.scheduled-at.placeholder')} clearable />
       {dateDirty ? (
         <TouchableOpacity
-          className={`bg-primary dark:bg-primary-dark rounded-lg items-center justify-center mt-2 ${busy ? 'opacity-70' : ''}`}
+          className={`bg-primary dark:bg-primary-dark rounded-control items-center justify-center mt-2 ${busy ? 'opacity-70' : ''}`}
           style={{ minHeight: 44 }}
           onPress={() => void run('date', () => onUpdate(withNotify({ scheduledAt: date ? date.toISOString() : null }, notify)))}
           disabled={busy !== null}
@@ -97,7 +98,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
           {busy === 'date' ? (
             <ActivityIndicator color={themeColors.primaryForeground} size="small" />
           ) : (
-            <Text className="text-primary-foreground dark:text-primary-foreground-dark text-sm font-bold">{t('treffen.manage.save-date')}</Text>
+            <Text className="text-primary-foreground dark:text-primary-foreground-dark text-sm font-semibold">{t('treffen.manage.save-date')}</Text>
           )}
         </TouchableOpacity>
       ) : null}
@@ -121,6 +122,6 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
           <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('treffen.delete')}</Text>
         )}
       </TouchableOpacity>
-    </View>
+    </Surface>
   );
 }

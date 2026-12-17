@@ -16,6 +16,7 @@ import { AcknowledgementsEntry, MyCardEntry, MyDocumentsEntry } from '@/componen
 import WardContactsSection from '@/components/guardian/WardContactsSection';
 import { goToTab } from '@/navigation/navigationRef';
 import type { RootStackParamList } from '@/navigation/AppNavigator';
+import Title from '@/components/ui/Title';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Heute'>;
 
@@ -55,9 +56,9 @@ export default function HeuteScreen({ navigation }: Props) {
   return (
     <SafeAreaView className="flex-1 bg-background dark:bg-background-dark">
       <View className="px-6 pt-4">
-        <Text accessibilityRole="header" className="text-2xl font-black text-foreground dark:text-foreground-dark mb-1">
+        <Title className="text-foreground dark:text-foreground-dark mb-1">
           {t('heute.title')}
-        </Text>
+        </Title>
         {selected ? (
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-2" numberOfLines={1}>
             {[selected.firstName ?? selected.name, selected.clubName].filter(Boolean).join(' - ')}
@@ -71,7 +72,7 @@ export default function HeuteScreen({ navigation }: Props) {
 
       {loading && wards.length === 0 ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={themeColors.primary} />
+          <ActivityIndicator size="large" color={themeColors.primaryText} />
         </View>
       ) : !selected ? (
         <View className="px-6 pt-6">
@@ -85,7 +86,7 @@ export default function HeuteScreen({ navigation }: Props) {
           ) : (
             <>
               {goneNotice ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-3">{t('heute.gone')}</Text> : null}
-              <Text className="text-foreground dark:text-foreground-dark font-bold text-base mb-1">{t('heute.empty.title')}</Text>
+              <Text className="text-foreground dark:text-foreground-dark font-semibold text-base mb-1">{t('heute.empty.title')}</Text>
               <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-3">{t('heute.empty.body')}</Text>
               <TouchableOpacity accessibilityRole="button" onPress={() => goToTab('Dashboard')} className="min-h-[44px] justify-center self-start">
                 <Text className="text-primary dark:text-primary-dark font-semibold">{t('heute.empty.dashboard')}</Text>
@@ -97,7 +98,7 @@ export default function HeuteScreen({ navigation }: Props) {
         <ScrollView
           key={`${selected.clubId}:${selected.wardId}`}
           contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: 140 }}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor={themeColors.primary} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor={themeColors.primaryText} />}
         >
           {goneNotice ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-3">{t('heute.gone')}</Text> : null}
           <AbsenceSection subject={{ kind: 'ward', clubId: selected.clubId, wardId: selected.wardId }} wardName={selected.firstName ?? selected.name} canReport={selected.canReportAbsence} onGone={handleGone} />

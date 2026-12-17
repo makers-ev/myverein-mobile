@@ -1,0 +1,39 @@
+{
+  "cli": {
+    "version": ">= 27.11.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_BACKEND_URL": "https://api.myverein.space",
+        "EXPO_PUBLIC_WEBSITE_URL": "https://myverein.space",
+        "EXPO_PUBLIC_DOCS_URL": "https://docs.myverein.space",
+        "EXPO_PUBLIC_STATUS_PAGE_URL": "https://status.lpj.app/status/myverein",
+        "EXPO_PUBLIC_ERROR_REPORT_URL": "https://myverein.space/contact"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_BACKEND_URL": "https://api.myverein.space",
+        "EXPO_PUBLIC_WEBSITE_URL": "https://myverein.space",
+        "EXPO_PUBLIC_DOCS_URL": "https://docs.myverein.space",
+        "EXPO_PUBLIC_STATUS_PAGE_URL": "https://status.lpj.app/status/myverein",
+        "EXPO_PUBLIC_ERROR_REPORT_URL": "https://myverein.space/contact"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6842097288"
+      }
+    }
+  }
+}

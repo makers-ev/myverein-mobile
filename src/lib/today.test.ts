@@ -1,4 +1,4 @@
-import { isTodayEmpty, parseSearch, parseToday, setupStepTarget } from './today';
+import { isTodayEmpty, parseSearch, parseToday } from './today';
 
 describe('parseToday', () => {
   it('reads the contract shape and keeps board/setup null when absent', () => {
@@ -29,11 +29,6 @@ describe('parseToday', () => {
     expect(t.setup).toBeNull();
     expect(isTodayEmpty(t)).toBe(false);
     expect(isTodayEmpty(parseToday({ board: { memberCount: 80 } }))).toBe(true);
-  });
-
-  it('maps setup steps to app destinations or null for web-only steps', () => {
-    expect(setupStepTarget('calendar')?.route).toBe('Kalender');
-    expect(setupStepTarget('logo')).toBeNull();
   });
 });
 

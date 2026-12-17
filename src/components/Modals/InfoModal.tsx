@@ -28,7 +28,7 @@ export default function InfoModal({
         onPress={onClose}
         activeOpacity={1}
       >
-        <View className="bg-white rounded-lg p-5 max-w-xs w-80 relative">
+        <View className="bg-white rounded-control p-5 max-w-xs w-80 relative">
           {showCloseIcon && (
             <TouchableOpacity accessibilityRole="button"
               onPress={onClose}
@@ -39,7 +39,7 @@ export default function InfoModal({
             </TouchableOpacity>
           )}
 
-          <Text className={`text-lg font-bold text-center mb-4 ${titleColor}`}>{title}</Text>
+          <Text className={`text-lg font-semibold text-center mb-4 ${titleColor}`}>{title}</Text>
 
           {message && (
             <Text className={`text-sm text-center ${messageColor}`}>{message}</Text>

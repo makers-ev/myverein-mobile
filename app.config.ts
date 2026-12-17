@@ -3,7 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 const config = {
   name: 'MyVerein',
   slug: 'myverein',
-  scheme: 'myverein://',
+  scheme: 'myverein',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
@@ -11,8 +11,14 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.myverein.app',
+    "infoPlist": {
+      "ITSAppUsesNonExemptEncryption": false
+    },
   },
   android: {
+    package: 'com.myverein.app',
+    versionCode: 1,
+    googleServicesFile: './google-services.json',
     adaptiveIcon: {
       backgroundColor: '#2c4870',
       foregroundImage: './assets/android-icon-foreground.png',
@@ -20,12 +26,26 @@ const config = {
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
-    package: 'com.myverein.app',
   },
   web: {
     favicon: './assets/favicon.png',
   },
   plugins: [
+    // Without this plugin Expo falls back to its own generic template splash. The background colors are the
+    // `background` token of the default palette (src/theme/palettes.ts, light and dark), so the transition into the app has no color flash.
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+        backgroundColor: '#f7f5f0',
+        dark: {
+          image: './assets/splash-icon.png',
+          backgroundColor: '#0e1013',
+        },
+      },
+    ],
     'expo-secure-store',
     'expo-web-browser',
     'expo-localization',
@@ -48,6 +68,11 @@ const config = {
         recordAudioAndroid: false,
       },
     ],
+    // Re-injects the release signingConfig into android/app/build.gradle on every
+    // prebuild (same reason as expo-build-properties above: android/ is regenerated
+    // from scratch each build). See plugins/withAndroidReleaseSigning.js.
+    './plugins/withAndroidReleaseSigning',
+    './plugins/withOptionalHardwareFeatures',
   ],
   locales: {
     de: './locales/de.json',

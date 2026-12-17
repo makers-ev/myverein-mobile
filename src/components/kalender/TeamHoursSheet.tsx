@@ -38,7 +38,7 @@ export default function TeamHoursSheet({ visible, onClose, clubId }: Props) {
       <MonthSwitch month={month} onChange={setMonth} />
       {team.loading ? (
         <View className="py-8 items-center" accessibilityLabel={t('time.loading')}>
-          <ActivityIndicator color={colors.primary} />
+          <ActivityIndicator color={colors.primaryText} />
         </View>
       ) : team.error && !report ? (
         <View className="py-4">
@@ -53,12 +53,12 @@ export default function TeamHoursSheet({ visible, onClose, clubId }: Props) {
         <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm">{t('time.team.empty')}</Text>
       ) : (
         <View>
-          <Text className="text-foreground dark:text-foreground-dark text-sm font-bold mb-1">
+          <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold mb-1">
             {t('time.total', { duration: formatDuration(report.totals.minutes) })}
             {withAmounts && typeof report.totals.amountCents === 'number' ? ` · ${formatEuro(report.totals.amountCents, language)}` : ''}
           </Text>
           {report.people.map((p) => (
-            <View key={p.clubMemberId} className="py-2 border-b border-border dark:border-border-dark" accessible>
+            <View key={p.clubMemberId} className="py-2 border-b border-divider dark:border-divider-dark" accessible>
               <Text className="text-foreground dark:text-foreground-dark text-sm">
                 {p.displayName} · {formatDuration(p.minutes)}
               </Text>

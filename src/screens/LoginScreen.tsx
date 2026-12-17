@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput } from 'react-native';
+import Button from '@/components/ui/Button';
+import Banner from '@/components/ui/Banner';
+import Title from '@/components/ui/Title';
+import { Field, inputClassName } from '@/components/ui/FormSheet';
 import { mapApiError } from '@/lib/mapApiError';
 import { useLanguage } from '@/contexts/translation/LanguageContext';
 import { useThemeColors } from '@/theme/colors';
+import BackButton from '@/components/ui/BackButton';
 import Logo from '@/components/Logo';
+import PasswordInput from '@/components/PasswordInput';
 import KeyboardAwareScreen from '@/components/KeyboardAwareScreen';
 
 interface LoginScreenProps {
@@ -22,6 +28,12 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
 
   const handleLogin = async () => {
     if (!onLogin || isSubmitting) return;
+    // The button stays tappable: a disabled button looks like a dead button (App Review rejected the build for exactly that),
+    // so missing input is answered with a message instead.
+    if (!email.trim() || !password) {
+      setError(t('login.error.missing-fields'));
+      return;
+    }
     setError(null);
     setIsSubmitting(true);
     try {
@@ -29,6 +41,9 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
       if (!result.success) {
         setError(mapApiError(result, t, 'alert.general-error-description'));
       }
+    } catch {
+      // A thrown error (network down, unreachable backend) must not end in a silent no-op.
+      setError(t('alert.general-error-description'));
     } finally {
       setIsSubmitting(false);
     }
@@ -36,26 +51,21 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
 
   return (
     <KeyboardAwareScreen
-      className="bg-muted dark:bg-muted-dark"
-      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 25 }}
+      className="bg-background dark:bg-background-dark"
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 16 }}
     >
-        <View className="items-center mb-6">
+        <BackButton />
+        <View className="mb-8">
           <Logo />
+          <View className="mt-6">
+            <Title>{t('login.title')}</Title>
+          </View>
+          <Text className="text-[17px] leading-6 mt-2 text-muted-foreground dark:text-muted-foreground-dark">{t('login.description')}</Text>
         </View>
 
-        <Text className="text-3xl font-extrabold text-center mb-2 text-foreground dark:text-foreground-dark">
-          {t('login.title')}
-        </Text>
-        <Text className="text-sm text-center mb-8 text-muted-foreground dark:text-muted-foreground-dark">
-          {t('login.description')}
-        </Text>
-
-        <View className="bg-card dark:bg-card-dark p-5 rounded-2xl">
-          <Text className="text-xs font-semibold uppercase mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">
-            {t('login.username')}
-          </Text>
+        <Field label={t('login.username')}>
           <TextInput
-            className="bg-muted dark:bg-muted-dark rounded-lg p-3 text-base text-foreground dark:text-foreground-dark border border-border dark:border-border-dark mb-4"
+            className={inputClassName}
             placeholder="user@example.com"
             placeholderTextColor={themeColors.mutedForeground}
             autoCapitalize="none"
@@ -67,52 +77,28 @@ export default function LoginScreen({ onLogin, onNavigateToSignup, onForgotPassw
             value={email}
             onChangeText={setEmail}
           />
+        </Field>
 
-          <Text className="text-xs font-semibold uppercase mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">
-            {t('login.password')}
-          </Text>
-          <TextInput
-            className="bg-muted dark:bg-muted-dark rounded-lg p-3 text-base text-foreground dark:text-foreground-dark border border-border dark:border-border-dark mb-4"
-            placeholder="********"
-            placeholderTextColor={themeColors.mutedForeground}
-            secureTextEntry
+        <Field label={t('login.password')}>
+          <PasswordInput
             autoComplete="current-password"
             textContentType="password"
             accessibilityLabel={t('login.password')}
             value={password}
             onChangeText={setPassword}
           />
+        </Field>
 
-          {error ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3 text-center">{error}</Text> : null}
+        {error ? (
+          <View className="mb-3">
+            <Banner tone="danger" body={error} />
+          </View>
+        ) : null}
 
-          <TouchableOpacity
-            className={`bg-primary dark:bg-primary-dark rounded-lg py-3.5 items-center mt-1 ${isSubmitting ? 'opacity-70' : ''}`}
-            onPress={handleLogin}
-            accessibilityRole="button"
-            accessibilityLabel={t('login.button')}
-            accessibilityState={{ disabled: isSubmitting || !email || !password, busy: isSubmitting }}
-            disabled={isSubmitting || !email || !password}
-          >
-            {isSubmitting ? (
-              <ActivityIndicator color={themeColors.primaryForeground} />
-            ) : (
-              <Text className="text-primary-foreground dark:text-primary-foreground-dark text-base font-bold">
-                {t('login.button')}
-              </Text>
-            )}
-          </TouchableOpacity>
-
-          <TouchableOpacity accessibilityRole="button" className="mt-3 items-center" onPress={onForgotPassword}>
-            <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm font-semibold">
-              {t('login.forgot.password')}
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity accessibilityRole="button" className="mt-4 items-center" onPress={onNavigateToSignup}>
-            <Text className="text-primary dark:text-primary-dark text-sm font-semibold">
-              {t('login.create.account')}
-            </Text>
-          </TouchableOpacity>
+        <View className="mt-2" style={{ gap: 10 }}>
+          <Button block label={t('login.button')} onPress={handleLogin} loading={isSubmitting} />
+          <Button block variant="secondary" label={t('login.create.account')} onPress={() => onNavigateToSignup?.()} />
+          <Button block variant="tertiary" label={t('login.forgot.password')} onPress={() => onForgotPassword?.()} />
         </View>
     </KeyboardAwareScreen>
   );

@@ -6,11 +6,13 @@ import * as SecureStore from 'expo-secure-store';
 // Base URL of the auth-backend-template Hono server. Set via
 // EXPO_PUBLIC_BACKEND_URL (see .env.example) -- Expo/Metro inlines
 // EXPO_PUBLIC_* vars into the bundle at build time, no app config wiring needed.
-export const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL ?? 'http://localhost:3000';
+// Release builds without the variable (e.g. an EAS cloud build: `.env` is not in git) must never fall back to localhost, which
+// makes every request fail on a real device. They use the production API instead; only dev builds default to localhost.
+export const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL ?? (__DEV__ ? 'http://localhost:3000' : 'https://api.myverein.space');
 
 // Public URL of the website template, used as the verification email's
 // callbackURL -- the link always opens in the system browser, never this app.
-export const websiteUrl = process.env.EXPO_PUBLIC_WEBSITE_URL ?? 'http://localhost:3001';
+export const websiteUrl = process.env.EXPO_PUBLIC_WEBSITE_URL ?? (__DEV__ ? 'http://localhost:3001' : 'https://myverein.space');
 
 /**
  * The single Better Auth client instance for the app. Session storage and

@@ -13,6 +13,7 @@ import DpaHintCard from '@/components/privacy/DpaHintCard';
 import VisibilitySection from '@/components/privacy/VisibilitySection';
 import DataRightsSection from '@/components/privacy/DataRightsSection';
 import type { RootStackParamList } from '@/navigation/AppNavigator';
+import Title from '@/components/ui/Title';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'PrivacyCenter'>;
 
@@ -32,9 +33,9 @@ export default function PrivacyCenterScreen({ navigation }: Props) {
   return (
     <SafeAreaView className="flex-1 bg-background dark:bg-background-dark">
       <View className="px-6 pt-4">
-        <Text accessibilityRole="header" className="text-2xl font-black text-foreground dark:text-foreground-dark mb-1">
+        <Title className="text-foreground dark:text-foreground-dark mb-1">
           {t('datenschutz.title')}
-        </Text>
+        </Title>
         {activeClub?.clubName ? (
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-2" numberOfLines={1}>
             {activeClub.clubName}
@@ -44,7 +45,7 @@ export default function PrivacyCenterScreen({ navigation }: Props) {
 
       {clubLoading || (membershipLoading && !membership) ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={themeColors.primary} />
+          <ActivityIndicator size="large" color={themeColors.primaryText} />
         </View>
       ) : clubError ? (
         <View className="px-6 pt-4">
@@ -55,7 +56,7 @@ export default function PrivacyCenterScreen({ navigation }: Props) {
         </View>
       ) : !clubId || !membership ? (
         <View className="px-6 pt-4">
-          <Text className="text-foreground dark:text-foreground-dark font-bold text-base mb-1">{t('datenschutz.empty.title')}</Text>
+          <Text className="text-foreground dark:text-foreground-dark font-semibold text-base mb-1">{t('datenschutz.empty.title')}</Text>
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mb-3">{t('datenschutz.empty.body')}</Text>
           {clubId ? (
             <TouchableOpacity accessibilityRole="button" onPress={() => void refetchMembership()} className="min-h-[44px] justify-center self-start">
