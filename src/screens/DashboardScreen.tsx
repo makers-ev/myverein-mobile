@@ -36,6 +36,7 @@ import NoClubChoices from '@/components/onboarding/NoClubChoices';
 import TodoSection from '@/components/today/TodoSection';
 import BoardSection from '@/components/today/BoardSection';
 import SetupChecklist from '@/components/today/SetupChecklist';
+import { reloadClubSetup } from '@/hooks/useClubSetup';
 import FadeIn from '@/components/ui/FadeIn';
 import type { RootStackParamList } from '@/navigation/AppNavigator';
 
@@ -134,7 +135,7 @@ export default function DashboardScreen({ navigation }: Props) {
     setRsvpOutcome(null);
     setRefreshing(true);
     try {
-      await Promise.all([reloadToday(), refetchEvent(), refetchClubs()]);
+      await Promise.all([reloadToday(), refetchEvent(), refetchClubs(), clubId ? reloadClubSetup(clubId) : Promise.resolve()]);
     } finally {
       setRefreshing(false);
     }
@@ -255,7 +256,7 @@ export default function DashboardScreen({ navigation }: Props) {
       <>
         <FadeIn>{heroNode}</FadeIn>
 
-        {today?.setup ? <SetupChecklist setup={today.setup} clubId={activeClub.clubId} /> : null}
+        {can('club_info:write') ? <SetupChecklist key={activeClub.clubId} clubId={activeClub.clubId} legacySetup={today?.setup ?? null} /> : null}
 
         <View className="mt-6">
           {todayLoading && !today ? <Skeleton shape="rows" lines={3} /> : null}

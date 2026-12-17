@@ -95,6 +95,7 @@ export function IconButton({ kind, onPress, label }: { kind: 'add' | 'edit'; onP
     <TouchableOpacity accessibilityRole="button"
       onPress={onPress}
       accessibilityLabel={label}
+      hitSlop={4}
       className="w-9 h-9 rounded-full bg-primary dark:bg-primary-dark items-center justify-center"
     >
       <Plus size={18} color={themeColors.primaryForeground} />

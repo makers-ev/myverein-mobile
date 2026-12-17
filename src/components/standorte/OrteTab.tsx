@@ -3,6 +3,7 @@ import { ActivityIndicator, Linking, Text, TouchableOpacity, View } from 'react-
 import { Clock, ExternalLink, Eye, EyeOff, Info, Link2, MapPin, User, Wifi } from 'lucide-react-native';
 import QRCode from 'react-native-qrcode-svg';
 import { DOCS_PATHS } from '@/lib/docsUrl';
+import { isSafeLinkUrl } from '@/lib/safeLinkUrl';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
 import { useThemeColors } from '@/theme/colors';
@@ -140,17 +141,33 @@ function WifiCard({ network, onEdit }: { network: WifiNetwork; onEdit?: () => vo
 function LinkRow({ link, isLast, onEdit }: { link: LocationLink; isLast: boolean; onEdit?: () => void }) {
   const { t } = useLanguage();
   const themeColors = useThemeColors();
+  // Old links may still be http:; javascript:, data:, file: and the like are never opened (row not tappable, no target icon).
+  const safe = isSafeLinkUrl(link.url, { allowHttp: true });
+  const content = (
+    <>
+      <Link2 size={16} color={themeColors.primaryText} />
+      <Text className="flex-1 text-foreground dark:text-foreground-dark text-sm font-medium">{link.title}</Text>
+      {safe ? <ExternalLink size={16} color={themeColors.mutedForeground} /> : null}
+    </>
+  );
   return (
     <View className={`flex-row items-center py-2.5 ${isLast ? '' : 'border-b border-divider dark:border-divider-dark'}`} style={{ gap: 8 }}>
-      <TouchableOpacity accessibilityRole="button"
-        onPress={() => Linking.openURL(link.url).catch((err) => console.error('Error opening URL:', err))}
-        className="flex-1 flex-row items-center"
-        style={{ gap: 8 }}
-      >
-        <Link2 size={16} color={themeColors.primaryText} />
-        <Text className="flex-1 text-foreground dark:text-foreground-dark text-sm font-medium">{link.title}</Text>
-        <ExternalLink size={16} color={themeColors.mutedForeground} />
-      </TouchableOpacity>
+      {safe ? (
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={() => {
+            if (isSafeLinkUrl(link.url, { allowHttp: true })) void Linking.openURL(link.url).catch(() => undefined);
+          }}
+          className="flex-1 flex-row items-center"
+          style={{ gap: 8, minHeight: 44 }}
+        >
+          {content}
+        </TouchableOpacity>
+      ) : (
+        <View className="flex-1 flex-row items-center" style={{ gap: 8, minHeight: 44 }}>
+          {content}
+        </View>
+      )}
       {onEdit && <IconButton kind="edit" label={t('standorte.links.edit')} onPress={onEdit} />}
     </View>
   );

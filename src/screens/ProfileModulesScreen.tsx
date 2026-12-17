@@ -12,6 +12,8 @@ import { contentLang, localizedHelpText, localizedLabel } from '@/lib/customFiel
 import { audienceKey, canToggleModule, type CatalogModule, groupModules, isCustomized, profileModuleErrorKey } from '@/lib/profileModules';
 import { useThemeColors } from '@/theme/colors';
 import Surface from '@/components/ui/Surface';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 const mutedClass = 'text-muted-foreground dark:text-muted-foreground-dark text-xs';
 
@@ -174,7 +176,8 @@ export default function ProfileModulesScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120, flexGrow: 1 }}
           refreshControl={<RefreshControl refreshing={false} onRefresh={() => void reload()} tintColor={colors.primaryText} />}
         >
-          <Text className="text-foreground dark:text-foreground-dark text-sm mb-3">{t('forms.pm.intro')}</Text>
+          <Text className="text-foreground dark:text-foreground-dark text-sm mb-1">{t('forms.pm.intro')}</Text>
+          <DocsLink path={DOCS_PATHS.profileFields} />
           <Note text={t('forms.pm.note.optional')} />
           <Note text={t('forms.pm.note.reminders')} />
           <Note text={t('forms.pm.note.childProtection')} />

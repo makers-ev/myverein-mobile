@@ -11,6 +11,9 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.myverein.app',
+    "infoPlist": {
+      "ITSAppUsesNonExemptEncryption": false
+    },
   },
   android: {
     package: 'com.myverein.app',

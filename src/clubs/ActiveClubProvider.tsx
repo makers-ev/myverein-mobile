@@ -13,6 +13,10 @@ export interface MyClub {
   memberId: string;
   clubName: string | null;
   orgRole: string;
+  /** Public club slug (Wave 17), when the server sends it. */
+  slug?: string | null;
+  /** Role types of the membership (Wave 17), empty when the server does not send them. */
+  roleTypes?: string[];
   /** The platform suspended the club (Wave 15 B7): club routes answer 403 CLUB_SUSPENDED. Set from `suspension` / `suspended`; null otherwise. */
   suspension?: ClubSuspension | null;
 }
@@ -78,7 +82,7 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     try {
       const { data: raw } = await apiFetch<{ data: MyClub[] }>('/my-clubs');
       // Only the whitelisted suspension fields (since, note) are kept; nothing else the server adds enters the state.
-      const data = raw.map((c) => ({ clubId: c.clubId, memberId: c.memberId, clubName: c.clubName, orgRole: c.orgRole, suspension: parseSuspension(c as { suspension?: unknown; suspended?: unknown }) }));
+      const data = raw.map((c) => ({ clubId: c.clubId, memberId: c.memberId, clubName: c.clubName, orgRole: c.orgRole, slug: typeof c.slug === 'string' ? c.slug : null, roleTypes: Array.isArray(c.roleTypes) ? c.roleTypes.filter((r): r is string => typeof r === 'string') : [], suspension: parseSuspension(c as { suspension?: unknown; suspended?: unknown }) }));
       if (id === requestId.current) {
         setClubs(data);
         // Offline start: the club list is what lets Kalender and Mitgliederliste show their copies. Copies of clubs

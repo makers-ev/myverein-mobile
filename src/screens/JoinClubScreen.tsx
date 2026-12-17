@@ -26,6 +26,8 @@ import Card from '@/components/ui/Card';
 import FlowHeader from '@/components/ui/FlowHeader';
 import ListSection from '@/components/ui/ListSection';
 import ClubSearch from '@/components/onboarding/ClubSearch';
+import DocsLink from '@/components/ui/DocsLink';
+import { DOCS_PATHS } from '@/lib/docsUrl';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'JoinClub'>;
 
@@ -217,6 +219,9 @@ export default function JoinClubScreen({ navigation, route }: Props) {
       contentContainerStyle={{ flexGrow: 1, paddingTop: 8, paddingBottom: 40 }}
     >
       <FlowHeader title={t('join-club.title')} description={t('join-club.description')} onBack={() => navigation.goBack()} />
+      <View className="px-4 mb-2">
+        <DocsLink path={DOCS_PATHS.multipleClubs} />
+      </View>
 
       <View className={`mx-4 ${ready ? 'bg-card dark:bg-card-dark rounded-card p-4' : ''}`} style={ready ? shadow : undefined}>
         {!ready ? (
