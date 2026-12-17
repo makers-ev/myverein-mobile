@@ -20,6 +20,7 @@ import TabChips from '@/components/ui/TabChips';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
 import ClubsLoadError from '@/components/verein/ClubsLoadError';
+import ClubLinksSection from '@/components/verein/ClubLinksSection';
 import ClubDocumentReader from '@/components/documents/ClubDocumentReader';
 import ListRow from '@/components/ui/ListRow';
 import { AcknowledgementsEntry, ArchiveEntry } from '@/components/documents/DocumentsEntry';
@@ -99,6 +100,8 @@ function VereinsinfoTab({ clubId, clubName }: { clubId: string; clubName: string
           })
         )}
       </ListSection>
+
+      <ClubLinksSection clubId={clubId} />
 
       <ListSection title={t('verein.section.take-part')} inset={60}>
         <AcknowledgementsEntry key="ack" clubId={clubId} />
