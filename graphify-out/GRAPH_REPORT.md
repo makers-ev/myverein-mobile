@@ -1,402 +1,773 @@
-# Graph Report - myverein-mobile  (2026-09-24)
+# Graph Report - myverein-mobile  (2026-12-30)
 
 ## Corpus Check
-- 124 files · ~60,675 words
+- 543 files · ~317,356 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .example 1, .conf 1)
 
 ## Summary
-- 1026 nodes · 1760 edges · 97 communities (61 shown, 36 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.84)
-- Token cost: 0 input · 0 output
+- 3392 nodes · 12400 edges · 171 communities (130 shown, 41 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 101 edges (avg confidence: 0.85)
+- Token cost: 478,208 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `61eef8c6`
+- Built from commit: `952a425f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Community 0|Community 0]]
-- [[_COMMUNITY_Community 1|Community 1]]
-- [[_COMMUNITY_Community 2|Community 2]]
-- [[_COMMUNITY_Community 3|Community 3]]
-- [[_COMMUNITY_Community 4|Community 4]]
-- [[_COMMUNITY_Community 5|Community 5]]
-- [[_COMMUNITY_Community 6|Community 6]]
-- [[_COMMUNITY_Community 7|Community 7]]
-- [[_COMMUNITY_Community 8|Community 8]]
-- [[_COMMUNITY_Community 9|Community 9]]
-- [[_COMMUNITY_Community 10|Community 10]]
-- [[_COMMUNITY_Community 11|Community 11]]
-- [[_COMMUNITY_Community 12|Community 12]]
-- [[_COMMUNITY_Community 13|Community 13]]
-- [[_COMMUNITY_Community 14|Community 14]]
-- [[_COMMUNITY_Community 15|Community 15]]
-- [[_COMMUNITY_Community 16|Community 16]]
-- [[_COMMUNITY_Community 17|Community 17]]
-- [[_COMMUNITY_Community 18|Community 18]]
-- [[_COMMUNITY_Community 19|Community 19]]
-- [[_COMMUNITY_Community 20|Community 20]]
-- [[_COMMUNITY_Community 21|Community 21]]
-- [[_COMMUNITY_Community 22|Community 22]]
-- [[_COMMUNITY_Community 23|Community 23]]
-- [[_COMMUNITY_Community 24|Community 24]]
-- [[_COMMUNITY_Community 25|Community 25]]
-- [[_COMMUNITY_Community 26|Community 26]]
-- [[_COMMUNITY_Community 27|Community 27]]
-- [[_COMMUNITY_Community 28|Community 28]]
-- [[_COMMUNITY_Community 29|Community 29]]
-- [[_COMMUNITY_Community 30|Community 30]]
-- [[_COMMUNITY_Community 31|Community 31]]
-- [[_COMMUNITY_Community 32|Community 32]]
-- [[_COMMUNITY_Community 33|Community 33]]
-- [[_COMMUNITY_Community 34|Community 34]]
-- [[_COMMUNITY_Community 35|Community 35]]
-- [[_COMMUNITY_Community 36|Community 36]]
-- [[_COMMUNITY_Community 37|Community 37]]
-- [[_COMMUNITY_Community 38|Community 38]]
-- [[_COMMUNITY_Community 39|Community 39]]
-- [[_COMMUNITY_Community 40|Community 40]]
-- [[_COMMUNITY_Community 41|Community 41]]
-- [[_COMMUNITY_Community 42|Community 42]]
-- [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 44|Community 44]]
-- [[_COMMUNITY_Community 45|Community 45]]
-- [[_COMMUNITY_Community 46|Community 46]]
-- [[_COMMUNITY_Community 47|Community 47]]
-- [[_COMMUNITY_Community 48|Community 48]]
-- [[_COMMUNITY_Community 49|Community 49]]
-- [[_COMMUNITY_Community 50|Community 50]]
-- [[_COMMUNITY_Community 51|Community 51]]
-- [[_COMMUNITY_Community 52|Community 52]]
-- [[_COMMUNITY_Community 53|Community 53]]
-- [[_COMMUNITY_Community 54|Community 54]]
-- [[_COMMUNITY_Community 55|Community 55]]
-- [[_COMMUNITY_Community 56|Community 56]]
-- [[_COMMUNITY_Community 58|Community 58]]
-- [[_COMMUNITY_Community 59|Community 59]]
-- [[_COMMUNITY_Community 60|Community 60]]
-- [[_COMMUNITY_Community 61|Community 61]]
-- [[_COMMUNITY_Community 62|Community 62]]
-- [[_COMMUNITY_Community 63|Community 63]]
-- [[_COMMUNITY_Community 64|Community 64]]
-- [[_COMMUNITY_Community 65|Community 65]]
-- [[_COMMUNITY_Community 66|Community 66]]
-- [[_COMMUNITY_Community 67|Community 67]]
-- [[_COMMUNITY_Community 68|Community 68]]
-- [[_COMMUNITY_Community 69|Community 69]]
-- [[_COMMUNITY_Community 70|Community 70]]
-- [[_COMMUNITY_Community 71|Community 71]]
-- [[_COMMUNITY_Community 72|Community 72]]
-- [[_COMMUNITY_Community 73|Community 73]]
-- [[_COMMUNITY_Community 74|Community 74]]
-- [[_COMMUNITY_Community 75|Community 75]]
-- [[_COMMUNITY_Community 76|Community 76]]
-- [[_COMMUNITY_Community 77|Community 77]]
-- [[_COMMUNITY_Community 78|Community 78]]
-- [[_COMMUNITY_Community 79|Community 79]]
-- [[_COMMUNITY_Community 80|Community 80]]
-- [[_COMMUNITY_Community 81|Community 81]]
-- [[_COMMUNITY_Community 82|Community 82]]
-- [[_COMMUNITY_Community 83|Community 83]]
-- [[_COMMUNITY_Community 84|Community 84]]
-- [[_COMMUNITY_Community 85|Community 85]]
-- [[_COMMUNITY_Community 86|Community 86]]
-- [[_COMMUNITY_Community 87|Community 87]]
-- [[_COMMUNITY_Community 88|Community 88]]
-- [[_COMMUNITY_Community 89|Community 89]]
-- [[_COMMUNITY_Community 90|Community 90]]
-- [[_COMMUNITY_Community 91|Community 91]]
-- [[_COMMUNITY_Community 92|Community 92]]
-- [[_COMMUNITY_Community 93|Community 93]]
+- pushLogic.ts
+- api.ts
+- apiErrorMessage
+- LanguageContext Provider
+- Repo Orchestration Workflow
+- SessionsSection
+- lucide-react-native
+- react-native
+- formSchema.ts
+- MemberCardView.tsx
+- BallotDetailView.tsx
+- Guest mode gating rationale (CLAUDE.md)
+- EventSheet.tsx
+- EventParticipation.tsx
+- CreateClubScreen.tsx
+- App.tsx Root Component
+- ApplicationReviewSheet.tsx
+- SetupChecklist.tsx
+- ward.ts
+- PaletteProvider.tsx
+- LanguageProvider
+- ApiError
+- TermineTab.tsx
+- outreach.ts
+- FormRenderer.tsx
+- OrteTab.tsx
+- AuthProvider.tsx
+- readWithMigration
+- today.render.test.tsx
+- Better Auth Mobile Template
+- credentials.ts
+- ActiveClubProvider.tsx
+- media.ts
+- usePrivacyCenter.ts
+- ErrorBoundary.tsx
+- useOwnMembership
+- react-native-keyboard-controller dependency
+- react
+- HelpersSheet.tsx
+- MemberCustomFields.tsx
+- today.ts
+- LoginSignupTranslation.ts
+- MyApplicationsStatus.tsx
+- useThemeColors
+- NativeWind
+- react-native-keyboard-controller
+- _template_better-auth-backend
+- Website globals.css theme variables
+- ConfirmationModal
+- CalendarManageSheet.tsx
+- TimeSheet.tsx
+- README testing and CI section
+- Logo Component (RN)
+- notification.welcome.* keys
+- Navbar
+- LPJ ITS App Icon
+- MehrScreen.tsx
+- MaterialTab.tsx
+- ConfirmationInputModal
+- SetupPinModal
+- SettingsDropdownOption
+- SettingsSwitchOption
+- dependencies
+- Button
+- Android Icon Background (Adaptive Icon Layer)
+- Android Adaptive Icon Foreground
+- Android Icon Monochrome (Adaptive Icon Layer)
+- Better-Auth Mobile Favicon (LPJ ITS)
+- ExitRequestSection
+- ProfilTab.tsx
+- ProfileModulesScreen.tsx
+- NAV_ITEMS array
+- SettingsScreen component
+- useLanguage hook
+- AcknowledgementDetailView.tsx
+- MembersTab.tsx
+- _template_website-view-only
+- _template_website-view-only
+- appLockStorage
+- AsyncStorage
+- REGION_ALIASES map
+- useAvailabilityHints.ts
+- RidesSheet.tsx
+- attendance.ts
+- Navbar.tsx
+- FormSheet
+- DateTimeField
+- package.json
+- documents.ts
+- useEvents.ts
+- Orchestration
+- shared.tsx
+- AppNavigator.tsx
+- EventActions.tsx
+- check-i18n.cjs
+- CalendarFeedsSheet.tsx
+- useScopedResource
+- Markdown.tsx
+- ClubLinkForm.tsx
+- devDependencies
+- MemberDetailSheet.tsx
+- IntroModal.test.tsx
+- memberPhoto.ts
+- RequestConfirmationCard.tsx
+- AttendanceSheet.tsx
+- WriteTouchable
+- ClubLinksSection
+- useDocuments.ts
+- supportedLanguageIds
+- ExternalAccessProvider.tsx
+- JoinClubScreen
+- useConsents.ts
+- clubDeletion.ts
+- App.tsx
+- ci.yml
+- TeamHoursSheet.tsx
+- Language type
+- resolutionCorrection.ts
+- Theming (Light/Dark + Status Bars)
+- AppNavigator
+- nativewind
+- useMeetingDetail.ts
+- useNotifications / useNotificationMutations hooks
+- AppNavigator component
+- ChildrenCustomFields.tsx
+- supportedLanguages.ts
+- useClubInbox.ts
+- eventDays.ts
+- PaletteProvider
+- LegalTranslation Module
+- AppLockScreen
+- scripts
+- compilerOptions
+- assemblyScreens.render.test.tsx
+- ConsentsSection
+- useNotificationPreferences.ts
+- AuthProvider
+- eslint.config.mjs
+- withOptionalHardwareFeatures.js
+- kalenderCommand.ts
+- Guest mode
+- EventsTranslation.ts
+- Adding a new API request
+- AssemblyTranslation.ts
+- DocumentsTranslation.ts
+- GeneralTranslation.ts
+- useNotificationText
+- NotificationTranslation.ts
+- OutreachTranslation.ts
+- PageLayoutTranslation.ts
+- PrivacyTranslation.ts
+- StandorteTranslation.ts
+- TreffenTranslation.ts
+- createSerialQueue
+- memoryStore
+- typography.ts
+- Architecture
+- Getting started
+- jest
+- NativeWind actually wired up (design decision)
+- nativewind-env.d.ts
+- expo-web-browser@~57.0.2
+- react-native-qrcode-svg
+- apiFetch() wrapper
+- README: adding a new API request
+- tailwind.config.js theme.extend.colors
 
 ## God Nodes (most connected - your core abstractions)
-1. `useLanguage()` - 104 edges
-2. `useThemeColors()` - 90 edges
-3. `useAuth()` - 21 edges
-4. `Better Auth Mobile Template` - 19 edges
-5. `Language` - 17 edges
-6. `Better Auth Mobile Template` - 16 edges
-7. `apiFetch()` - 15 edges
-8. `expo` - 13 edges
-9. `expo` - 13 edges
-10. `LanguageContext Provider` - 13 edges
+1. `useLanguage hook` - 377 edges
+2. `react` - 298 edges
+3. `useThemeColors()` - 257 edges
+4. `react-native` - 206 edges
+5. `apiFetch()` - 157 edges
+6. `Button()` - 124 edges
+7. `apiErrorMessage()` - 121 edges
+8. `lucide-react-native` - 89 edges
+9. `ApiError` - 88 edges
+10. `Surface()` - 86 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `HomeScreen` --references--> `README architecture overview`  [EXTRACTED]
-  src/screens/HomeScreen.tsx → README.md
-- `LoginScreen component` --references--> `README architecture overview`  [EXTRACTED]
-  src/screens/LoginScreen.tsx → README.md
-- `Navbar component` --references--> `README architecture overview`  [EXTRACTED]
-  src/components/Navbar.tsx → README.md
+- `rn-reviewer Subagent` --semantically_similar_to--> `CI Workflow`  [INFERRED] [semantically similar]
+  .claude/agents/rn-reviewer.md → .github/workflows/ci.yml
+- `RequireAuth` --rationale_for--> `Guest-first navigation (design decision)`  [EXTRACTED]
+  src/auth/RequireAuth.tsx → README.md
+- `LanguageProvider` --references--> `ADR-010 (app.json as Canonical Identity File)`  [EXTRACTED]
+  src/contexts/translation/LanguageContext.tsx → README.md
+- `NotificationsScreen` --conceptually_related_to--> `Guest-first navigation pattern`  [EXTRACTED]
+  src/screens/NotificationsScreen.tsx → README.md
 - `RequireAuth` --references--> `CLAUDE.md guest mode conventions`  [EXTRACTED]
   src/auth/RequireAuth.tsx → CLAUDE.md
-- `useRequireAuth` --references--> `CLAUDE.md guest mode conventions`  [EXTRACTED]
-  src/hooks/useRequireAuth.ts → CLAUDE.md
+
+## Import Cycles
+- 2-file cycle: `src/lib/api.ts -> src/lib/clubWriteGuard.ts -> src/lib/api.ts`
 
 ## Hyperedges (group relationships)
 - **Android Adaptive Icon (background/foreground/monochrome layers)** — asset_android_icon_background, asset_android_icon_foreground, asset_android_icon_monochrome [INFERRED 0.85]
 - **LPJ IT-Solutions Mark Across App Surfaces** — asset_icon, asset_splash_icon, asset_favicon [INFERRED 0.85]
 - **Mobile Dev Orchestration Subagents** — rnuidev_agent, rnstatenavdev_agent, rnreviewer_agent [EXTRACTED 1.00]
 
-## Communities (97 total, 36 thin omitted)
+## Communities (171 total, 41 thin omitted)
 
-### Community 0 - "Community 0"
-Cohesion: 0.14
-Nodes (11): useAuth(), RequireAuth(), RequireAuthProps, useRequireAuth(), AppNavigator(), MainNavigator(), RootStack, TwoFactorNavigator() (+3 more)
-
-### Community 1 - "Community 1"
-Cohesion: 0.05
-Nodes (46): ComponentTranslation, Translation, GeneralTranslation, Translation, authored, KalenderTranslation, Translation, defaultLanguage (+38 more)
-
-### Community 2 - "Community 2"
+### Community 0 - "pushLogic.ts"
 Cohesion: 0.06
-Nodes (48): apiFetch() wrapper, AppLockGate, AppLockScreen, AppNavigator component, authClient (Better Auth client instance), backendUrl, AuthProvider component, AuthProvider.cancelTwoFactor (+40 more)
+Nodes (77): expo-notifications, PushDeepLinkRouter(), ANDROID_CHANNELS, AnnouncementLookup, CalendarTabHint, decidePushNavigation(), environmentLimit(), isPushTargetStale() (+69 more)
 
-### Community 3 - "Community 3"
+### Community 1 - "api.ts"
+Cohesion: 0.04
+Nodes (48): @testing-library/react-native, apiFetchMock, event, trainer, apiFetchMock, apiFetchMock, LINKS, apiFetchMock (+40 more)
+
+### Community 2 - "apiErrorMessage"
 Cohesion: 0.07
-Nodes (44): AcceptTosModal, ADR-008: Runtime Palette CSS Vars, ADR-009: First-Pass AI Translation, ADR-010: app.json as Canonical Identity File, ADR-010 (app.json as Canonical Identity File), app.json (Expo Config), app.json Expo Config, app.json expo.name / expo.extra (appName, defaultLanguage) (+36 more)
+Nodes (33): AuthProvider.changePassword, AuthProvider.deleteAccount, AuthProvider.disableTwoFactor, AuthProvider.enableTwoFactor, AuthProvider.scheduleSessionRefetch (internal), AuthProvider.signIn, AuthProvider.verifyTwoFactor, joinOnline() (+25 more)
 
-### Community 4 - "Community 4"
-Cohesion: 0.06
-Nodes (45): ADR-008 (No WCAG Contrast Enforcement), ADR-009 (RTL/Arabic Future Scope), Android Adaptive Icon — Background Layer, Android Adaptive Icon — Foreground Layer, Android Adaptive Icon — Monochrome Layer, Favicon, App Icon, Splash Icon (+37 more)
-
-### Community 5 - "Community 5"
-Cohesion: 0.07
-Nodes (32): ADR-008: palette derivation, no WCAG enforcement, ADR-009: single language registry, RTL out of scope, AcceptTosModal, IntroModal, LegalDocumentLayout, NotificationCard, NotificationsScreen, useNotificationText() (+24 more)
-
-### Community 6 - "Community 6"
-Cohesion: 0.12
-Nodes (24): AnchorKey, Mode, PaletteCustomEditorProps, deriveTokens(), foregroundFor(), hexToRgb(), hexToRgbTriplet(), luminance() (+16 more)
-
-### Community 7 - "Community 7"
-Cohesion: 0.07
-Nodes (29): dependencies, better-auth, @better-auth/expo, expo, expo-constants, expo-linking, expo-localization, expo-navigation-bar (+21 more)
-
-### Community 8 - "Community 8"
-Cohesion: 0.06
-Nodes (32): dependencies, better-auth, @better-auth/expo, expo, expo-constants, expo-file-system, expo-image-picker, expo-linking (+24 more)
-
-### Community 9 - "Community 9"
-Cohesion: 0.14
-Nodes (13): expo, icon, ios, name, orientation, plugins, scheme, slug (+5 more)
-
-### Community 10 - "Community 10"
-Cohesion: 0.15
-Nodes (13): expo, icon, ios, name, orientation, plugins, scheme, slug (+5 more)
-
-### Community 11 - "Community 11"
-Cohesion: 0.09
-Nodes (27): Guest mode gating rationale (CLAUDE.md), useNotifications / useNotificationMutations hooks, Navbar, NotificationsScreen, apiFetch<T>, AppLockGate, AppNavigator, authClient (Better Auth Expo client) (+19 more)
-
-### Community 12 - "Community 12"
-Cohesion: 0.13
-Nodes (17): AppLockGate(), AppLockGateProps, LegalDocumentLayout(), IntroModal(), IntroModalProps, STEPS, EmailVerificationScreen(), EmailVerificationScreenProps (+9 more)
-
-### Community 13 - "Community 13"
-Cohesion: 0.14
-Nodes (17): AttendanceEntry, MeetingInvitee, MeetingResolution, OverlapCandidate, ResolutionInput, useMeetingDetail(), Meeting, MeetingInput (+9 more)
-
-### Community 14 - "Community 14"
-Cohesion: 0.13
-Nodes (15): clearAppLockPin(), getAppLockPin(), setAppLockPin(), InfoModalProps, DebugSection(), ProfileSection(), SecuritySection(), SessionsSection() (+7 more)
-
-### Community 15 - "Community 15"
-Cohesion: 0.08
-Nodes (19): App Root Component, Navbar (floating bottom pill), AuthClient, checkBackendHealth(), AuthContext, AuthContextType, AuthProvider(), AuthResult (+11 more)
-
-### Community 16 - "Community 16"
+### Community 3 - "LanguageContext Provider"
 Cohesion: 0.22
-Nodes (8): compilerOptions, baseUrl, ignoreDeprecations, paths, strict, types, extends, @/*
+Nodes (13): config, VerifyPinModal, ComponentTranslation Module, GeneralTranslation Module, LanguageContext Provider, LoginSignupTranslation Module, ModalTranslation Module, PageLayoutTranslation Module (+5 more)
 
-### Community 17 - "Community 17"
-Cohesion: 0.16
-Nodes (13): BoardMember, ClubInfo, ClubInfoPage, useClubInfo(), useClubMembers(), BoardRow(), DepartmentRow(), MemberRow() (+5 more)
+### Community 4 - "Repo Orchestration Workflow"
+Cohesion: 0.18
+Nodes (10): CI Workflow, Orchestration Workflow, graphify, rn-reviewer subagent, rn-state-nav-dev subagent, rn-ui-dev subagent, Testing and CI, rn-reviewer Subagent (+2 more)
 
-### Community 18 - "Community 18"
-Cohesion: 0.12
-Nodes (15): AcceptTosModal(), AcceptTosModalProps, ConfirmationInputModal(), ConfirmationModalProps, SetupPinModal(), SetupPinModalProps, VerifyPinModal(), VerifyPinModalProps (+7 more)
+### Community 5 - "SessionsSection"
+Cohesion: 0.13
+Nodes (16): Guest-first navigation pattern, authClient (Better Auth client instance), AuthProvider.listSessions, AuthProvider.revokeSession, AuthProvider.updateProfile, IntroModal, DebugSection, ProfileSection (+8 more)
 
-### Community 19 - "Community 19"
-Cohesion: 0.15
-Nodes (12): jest, preset, main, name, private, version, jest, preset (+4 more)
+### Community 6 - "lucide-react-native"
+Cohesion: 0.08
+Nodes (53): lucide-react-native, BallotListView(), OUTCOME_TONE, Row(), ArchiveBrowser(), Props, ChipSelector(), DocumentRow() (+45 more)
 
-### Community 20 - "Community 20"
-Cohesion: 0.15
-Nodes (14): ClubMember, ClubMemberRole, MyClub, ClubPermission, useOwnMembership(), ApiError, apiFetch(), ApiFetchOptions (+6 more)
-
-### Community 21 - "Community 21"
-Cohesion: 0.16
-Nodes (18): useCalendars(), CalendarEvent, EventInput, EventRange, useEventMutations(), useEventRsvp(), useEvents(), EventSheet() (+10 more)
-
-### Community 22 - "Community 22"
-Cohesion: 0.15
-Nodes (13): devDependencies, babel-preset-expo, eslint, eslint-config-expo, jest, jest-expo, @react-native/jest-preset, tailwindcss (+5 more)
-
-### Community 23 - "Community 23"
-Cohesion: 0.15
-Nodes (13): devDependencies, babel-preset-expo, eslint, eslint-config-expo, jest, jest-expo, @react-native/jest-preset, tailwindcss (+5 more)
-
-### Community 24 - "Community 24"
-Cohesion: 0.12
-Nodes (15): AvailabilityException, AvailabilitySlot, useAvailability(), DEFAULT_ROW, Props, RowState, VerfuegbarkeitTab(), WEEKDAY_KEYS (+7 more)
-
-### Community 25 - "Community 25"
-Cohesion: 0.10
-Nodes (14): KeyboardAwareScreenProps, LogoProps, ForgotPasswordScreen(), ForgotPasswordScreenProps, LoginScreen(), LoginScreenProps, IconCalendar, IconLock (+6 more)
-
-### Community 26 - "Community 26"
-Cohesion: 0.25
-Nodes (9): AppLockGate, AuthProvider / useAuth, AuthProvider Test Suite, RequireAuth Screen Gate, App Lock PIN Storage (SecureStore), Better Auth Client Instance, Guest Mode Pattern (CLAUDE.md), Old Keycloak Template (react-native-keychain) (+1 more)
-
-### Community 27 - "Community 27"
-Cohesion: 0.25
-Nodes (9): getShowNavbarTitles/setShowNavbarTitles, getShowTopbarTitles/setShowTopbarTitles, LanguageProvider component, getStoredLanguage, setStoredLanguage, Decision: manual dark-mode toggle via NativeWind colorScheme API, README: State and storage table, getStoredTheme (+1 more)
-
-### Community 28 - "Community 28"
-Cohesion: 0.36
-Nodes (5): useAttemptLockout(), AppLockScreen(), AppLockScreenProps, TwoFactorScreen(), TwoFactorScreenProps
-
-### Community 29 - "Community 29"
+### Community 7 - "react-native"
 Cohesion: 0.06
-Nodes (34): Adding a new API request, Adding a new popup, Adding a protected screen, Architecture, Better Auth Mobile Template, code:block1 (npm install), code:ts (const insets = useSafeAreaInsets();), code:json ("extra": {) (+26 more)
+Nodes (51): react-native, Chip, Action(), WardContactsSection(), AbsenceSection(), day(), period(), AbsenceSheet() (+43 more)
 
-### Community 30 - "Community 30"
+### Community 8 - "formSchema.ts"
+Cohesion: 0.07
+Nodes (69): handleSubmit(), AUTOSAVE_DELAY_MS, PickedPhoto, SaveOutcome, SaveState, apiFetchMock, useFormSubmission(), createDraft() (+61 more)
+
+### Community 9 - "MemberCardView.tsx"
+Cohesion: 0.07
+Nodes (56): Props, MemberCardPanel(), Initials(), LocalPhoto(), MemberCardView(), monogram(), Notice(), Props (+48 more)
+
+### Community 10 - "BallotDetailView.tsx"
+Cohesion: 0.06
+Nodes (53): BallotDetailView(), Election(), ElectionData, FAILURE_KEY, OptionRow(), PHASE_TONE, Props, Result() (+45 more)
+
+### Community 11 - "Guest mode gating rationale (CLAUDE.md)"
+Cohesion: 0.26
+Nodes (9): DashboardScreen, HomeScreen, LoginScreen, NotificationsScreen, RequireAuth, SettingsScreen, useRequireAuth, NotificationCard (+1 more)
+
+### Community 12 - "EventSheet.tsx"
+Cohesion: 0.08
+Nodes (50): ColorChip(), allDayStart(), atHour(), CancelPreviewCard(), EventSheet(), handleSave(), template(), validate() (+42 more)
+
+### Community 13 - "EventParticipation.tsx"
+Cohesion: 0.09
+Nodes (38): Button(), EventParticipation(), GuestLinkCard(), create(), revoke(), run(), PartySizeStepper(), SubjectRegistration() (+30 more)
+
+### Community 14 - "CreateClubScreen.tsx"
+Cohesion: 0.08
+Nodes (44): handleSubmit(), CLAIMED_ROLES, ClaimedRole, ClubRegistration, DOCUMENT_KINDS, DocumentKind, isEditableStatus(), LEGAL_FORMS (+36 more)
+
+### Community 15 - "App.tsx Root Component"
 Cohesion: 0.25
-Nodes (6): config, { getDefaultConfig }, { withNativeWind }, config, { getDefaultConfig }, { withNativeWind }
+Nodes (9): App Root Component, App.tsx Root Component, LanguageContext Test Suite, package.json Dependency Manifest, KeyboardAwareScreen Component, Navbar Component, PaletteCustomEditor Component, languagePreferenceStorage Module (+1 more)
 
-### Community 31 - "Community 31"
-Cohesion: 0.25
-Nodes (8): scripts, android, ios, lint, start, test, typecheck, web
+### Community 16 - "ApplicationReviewSheet.tsx"
+Cohesion: 0.09
+Nodes (44): ApplicationReviewSheet(), decide(), showImage(), DecisionOutcome, formatDateTime(), formatDay(), Hint(), Props (+36 more)
 
-### Community 32 - "Community 32"
-Cohesion: 0.25
-Nodes (8): scripts, android, ios, lint, start, test, typecheck, web
+### Community 17 - "SetupChecklist.tsx"
+Cohesion: 0.09
+Nodes (41): ProgressBar(), SetupChecklist(), acknowledge(), hide(), run(), StepRow(), StepRowProps, setupAnswer() (+33 more)
 
-### Community 33 - "Community 33"
-Cohesion: 0.38
-Nodes (4): ConnectionErrorScreen(), ConnectionErrorScreenProps, ConnectionStatus, withScheme()
+### Community 18 - "ward.ts"
+Cohesion: 0.08
+Nodes (35): Button(), WardEventsSection(), answer(), Props, WardSwitcher(), confirmWithdraw(), submit(), changeStart() (+27 more)
 
-### Community 34 - "Community 34"
-Cohesion: 0.50
-Nodes (3): Language type, detectSystemLanguage test suite, detectSystemLanguage()
+### Community 19 - "PaletteProvider.tsx"
+Cohesion: 0.08
+Nodes (41): AnchorKey, Mode, PaletteCustomEditor(), commitColor(), PaletteCustomEditorProps, toOpaqueHex(), blend(), channel() (+33 more)
 
-### Community 35 - "Community 35"
-Cohesion: 0.50
-Nodes (4): MainNavigator component, MainNavigator, TwoFactorNavigator, useRequireAuth
+### Community 20 - "LanguageProvider"
+Cohesion: 0.06
+Nodes (30): ClubDeletionScheduledContext, setup(), wrap(), wrap(), wrap(), wrap(), LanguageProvider, wrapper() (+22 more)
 
-### Community 36 - "Community 36"
-Cohesion: 0.67
-Nodes (4): babel-preset-expo reanimated/worklets auto-detection (re-enabled), Rationale: removal of dead react-native-worklets pin, react-native-keyboard-controller dependency, react-native-reanimated dependency
+### Community 21 - "ApiError"
+Cohesion: 0.07
+Nodes (21): KEY_ELIGIBLE_STATUSES, keyErrorKey(), application, mockReview, apiFetchMock, apiFetchMock, pageOf(), row() (+13 more)
 
-### Community 37 - "Community 37"
-Cohesion: 0.67
-Nodes (4): App (root component), KeyboardAwareScreen, KeyboardAwareScrollView (react-native-keyboard-controller), Rationale: KeyboardAwareScrollView over hand-rolled KeyboardAvoidingView
+### Community 22 - "TermineTab.tsx"
+Cohesion: 0.07
+Nodes (31): Props, Props, EventSheetTarget, formatTimeRange(), ParticipationLine(), Props, RsvpControl(), RsvpProps (+23 more)
 
-### Community 38 - "Community 38"
+### Community 23 - "outreach.ts"
+Cohesion: 0.09
+Nodes (35): Props, ContactLine(), ClubSearchPhase, useClubSearch(), unwrapList(), AssignmentPhase, assignmentPhase(), canSearchClubs() (+27 more)
+
+### Community 24 - "FormRenderer.tsx"
+Cohesion: 0.10
+Nodes (33): CheckBox(), CredentialField(), FieldShell(), FormRenderer(), renderField(), FormRendererHandle, FormRendererProps, inputClass() (+25 more)
+
+### Community 25 - "OrteTab.tsx"
 Cohesion: 0.11
-Nodes (20): useLocationDetail(), useLocations(), buildWifiQrPayload(), escapeWifiField(), LinkRow(), LocationDetail(), LocationList(), LocationPhotoPlaceholder() (+12 more)
+Nodes (29): Input(), LinkForm(), LocationForm(), useDeleteConfirm(), WifiForm(), InfoLine(), LocationCard(), LocationDetail() (+21 more)
 
-### Community 40 - "Community 40"
+### Community 26 - "AuthProvider.tsx"
+Cohesion: 0.11
+Nodes (22): useRequireAuth Hook, App Lock PIN Storage (SecureStore), Better Auth Client Instance, AuthClient, backendUrl, websiteUrl, AuthContext, AuthContextType (+14 more)
+
+### Community 27 - "readWithMigration"
+Cohesion: 0.11
+Nodes (33): clearAppLockPin(), setAppLockPin(), clearStoredActiveClubId(), getStoredActiveClubId(), setStoredActiveClubId(), getStoredApplyClubSlug(), setStoredApplyClubSlug(), setLanguage() (+25 more)
+
+### Community 28 - "today.render.test.tsx"
+Cohesion: 0.09
+Nodes (36): ACKABLE, ALL_REQUIRED_CUSTOM, api, Probe(), REQUIRED_OPTIONAL, bump(), ClubSetupStatus, emit() (+28 more)
+
+### Community 29 - "Better Auth Mobile Template"
+Cohesion: 0.08
+Nodes (26): ADR-009 (RTL/Arabic Future Scope), ADR-010 (app.json as Canonical Identity File), _template_better-auth-backend, _template_website-view-only, _template_better-auth-website, Adding a new popup, Better Auth Mobile Template, code:ts (const insets = useSafeAreaInsets();) (+18 more)
+
+### Community 30 - "credentials.ts"
+Cohesion: 0.10
+Nodes (32): ExpiryBadge(), formatCredentialDate(), Chip(), CredentialOverview(), formatDate(), OverviewFailure, useCredentialOverview(), CredentialOverviewField (+24 more)
+
+### Community 31 - "ActiveClubProvider.tsx"
+Cohesion: 0.11
+Nodes (34): ActiveClubContext, ActiveClubContextValue, ActiveClubProvider(), MyClub, buildQuery(), ClubMemberCategory, ClubMemberDepartment, ClubMemberFilters (+26 more)
+
+### Community 32 - "media.ts"
+Cohesion: 0.11
+Nodes (26): DocumentToOpen, clear, doc, download, share, useDocumentOpen(), apiErrorFromResponse(), assertClubWritable() (+18 more)
+
+### Community 33 - "usePrivacyCenter.ts"
+Cohesion: 0.13
+Nodes (25): DataRightsSection(), confirmErasure(), SECTION_KEYS, DpaHintCard(), PrivacyCard(), ClubPrivacyNotice, clubQuery(), useClubPrivacyNotice() (+17 more)
+
+### Community 34 - "ErrorBoundary.tsx"
+Cohesion: 0.17
+Nodes (9): expo-localization, isSupportedLanguage(), detectSystemLanguage(), REGION_ALIASES, ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState, TEXTS (+1 more)
+
+### Community 35 - "useOwnMembership"
 Cohesion: 0.15
-Nodes (19): DamageReport, DamageReportStatus, InventoryItemInput, InventoryLoan, useInventoryActions(), useInventoryItemDetail(), useInventoryItems(), ConditionChip() (+11 more)
+Nodes (31): react-native-safe-area-context, @react-navigation/native-stack, useActiveClub(), AssemblyDetailView(), Props, CheckInSection(), TermHint(), Badge() (+23 more)
 
-### Community 41 - "Community 41"
+### Community 36 - "react-native-keyboard-controller dependency"
 Cohesion: 0.67
-Nodes (3): translations merged table, LoginSignupTranslation table, SettingsTranslation table
+Nodes (3): babel-preset-expo reanimated/worklets auto-detection (re-enabled), react-native-keyboard-controller dependency, react-native-reanimated dependency
 
-### Community 43 - "Community 43"
-Cohesion: 0.67
-Nodes (3): src/theme/colors.ts, tailwind.config.js, useNavigationTheme
+### Community 37 - "react"
+Cohesion: 0.05
+Nodes (65): App (root component), ADR-0010, react, AuthProvider.cancelTwoFactor, AuthProvider.resendVerificationEmail, AuthProvider.signUp, KeyboardAwareScreen, KeyboardAwareScreenProps (+57 more)
 
-### Community 44 - "Community 44"
-Cohesion: 0.67
-Nodes (3): Manual dark-mode toggle rationale, NativeWind, NativeWind wiring fix rationale
+### Community 38 - "HelpersSheet.tsx"
+Cohesion: 0.13
+Nodes (27): HelpersSheet(), act(), renderShift(), LinkButton(), timeRange(), TONE, useEventHelpers(), DETAIL_KEYS (+19 more)
 
-### Community 45 - "Community 45"
-Cohesion: 0.67
-Nodes (3): react-native-keyboard-controller, KeyboardAwareScreen library choice rationale, KeyboardAwareScreen
+### Community 39 - "MemberCustomFields.tsx"
+Cohesion: 0.15
+Nodes (27): MemberCustomFields(), handleSave(), Props, CustomFieldsStatus, FieldsResponse, useMemberCustomFields(), CredentialExpiry, credentialSummary() (+19 more)
 
-### Community 46 - "Community 46"
+### Community 40 - "today.ts"
+Cohesion: 0.11
+Nodes (23): Props, useClubSearch(), useToday(), body, Hero, pickHero(), event, asArray() (+15 more)
+
+### Community 41 - "LoginSignupTranslation.ts"
+Cohesion: 0.22
+Nodes (7): translations merged table, LoginSignupTranslation table, Translation, ADR-0009, SettingsTranslation table, Translation, ADR-0009
+
+### Community 42 - "MyApplicationsStatus.tsx"
+Cohesion: 0.14
+Nodes (26): clubLabel(), forWhom(), MyApplicationsStatus(), Props, ClubFormPhase, ClubFormState, useClubForm(), SubmittedResult (+18 more)
+
+### Community 43 - "useThemeColors"
+Cohesion: 0.07
+Nodes (38): useNavigationTheme, AnswerList(), MeetingInvitees(), Props, ResolutionCorrection(), AgendaMinutes(), ErrorRetry(), MeetingDetail() (+30 more)
+
+### Community 46 - "_template_better-auth-backend"
 Cohesion: 0.67
 Nodes (3): _template_better-auth-backend, _template_better-auth-mobile (this app), _template_better-auth-website
 
-### Community 82 - "Community 82"
+### Community 49 - "CalendarManageSheet.tsx"
+Cohesion: 0.11
+Nodes (25): Props, CalendarCard(), confirmDelete(), departmentName(), grantLabel(), run(), CalendarManageSheet(), handleCreate() (+17 more)
+
+### Community 50 - "TimeSheet.tsx"
 Cohesion: 0.16
-Nodes (13): NAV_ITEMS, Navbar(), NavItem, useMyClubs(), useUnreadNotificationCount(), RootStackParamList, navigate(), navigationRef (+5 more)
+Nodes (27): LinkButton(), Props, TimeSheet(), discard(), run(), saveEnd(), useTimeTracking(), canDeleteEntry() (+19 more)
 
-### Community 83 - "Community 83"
-Cohesion: 0.24
-Nodes (14): LocationInput, LocationKeyHolder, LocationLink, LocationLinkInput, useLocationMutations(), WifiNetwork, WifiNetworkInput, Input() (+6 more)
+### Community 56 - "MehrScreen.tsx"
+Cohesion: 0.12
+Nodes (23): useAuth hook, MyCardEntry(), MyDocumentsEntry(), useExternalAccess(), CLUB_START_ROUTES, GuardianStartRedirect(), useWardsContext(), useClubSetup() (+15 more)
 
-### Community 84 - "Community 84"
-Cohesion: 0.27
-Nodes (11): InventoryItem, useInventoryMutations(), Location, InventoryItemForm(), Props, centsToEuroInput(), parseCoordinate(), parseEuroToCents() (+3 more)
+### Community 57 - "MaterialTab.tsx"
+Cohesion: 0.14
+Nodes (27): ConditionChip(), DAMAGE_STATUSES, DAMAGE_TONES, DamageReportPhoto(), DamageReportRow(), InfoRow(), ItemCard(), LOAN_TONES (+19 more)
 
-### Community 85 - "Community 85"
-Cohesion: 0.24
-Nodes (11): Calendar, CalendarVisibility, useCalendarAdmin(), VisibilityGrant, Department, CalendarCard(), CalendarManageSheet(), DepartmentPicker() (+3 more)
+### Community 62 - "dependencies"
+Cohesion: 0.07
+Nodes (30): dependencies, expo-camera@~57.0.6, expo-constants@~57.0.10, expo-device@~57.0.1, expo-file-system@~57.0.7, expo-image-picker@~57.0.19, expo-localization@~57.0.2, expo-network@~57.0.1 (+22 more)
 
-### Community 86 - "Community 86"
-Cohesion: 0.29
-Nodes (7): hasAcceptedTos(), setTosAccepted(), hasSeenIntro(), setIntroSeen(), FEATURE_CARDS, HomeScreen(), Props
+### Community 63 - "Button"
+Cohesion: 0.14
+Nodes (22): DEFAULT_ROW, Props, RowState, VerfuegbarkeitTab(), WEEKDAY_KEYS, PushNotice(), ActionSheet(), Banner() (+14 more)
 
-### Community 87 - "Community 87"
-Cohesion: 0.38
-Nodes (7): downloadMediaUri(), getSessionCookie(), toUploadableFile(), uploadMedia(), damageReportPhotoKey(), sanitizeMediaFilename(), DamageReportPhoto()
+### Community 68 - "ExitRequestSection"
+Cohesion: 0.11
+Nodes (23): ExitRequestSection(), closeSheet(), confirmWithdraw(), mapError(), noticeHint(), ExitAnswers(), ExitRequestsQueue(), handleDecision() (+15 more)
 
-### Community 88 - "Community 88"
-Cohesion: 0.39
-Nodes (7): NotificationItem, useNotificationMutations(), useNotifications(), NotificationCard(), NotificationsScreen(), Tab, useNotificationText()
+### Community 69 - "ProfilTab.tsx"
+Cohesion: 0.10
+Nodes (25): Draft, EMPTY_DRAFT, FieldErrors, NAME_FIELD_KEYS, ProfilTab(), handleSave(), textInput(), Props (+17 more)
 
-### Community 89 - "Community 89"
-Cohesion: 0.25
-Nodes (8): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, android
+### Community 70 - "ProfileModulesScreen.tsx"
+Cohesion: 0.16
+Nodes (24): CatalogData, CatalogFailure, useProfileModules(), EditableBy, VisibleTo, audienceKey(), canToggleModule(), CatalogGroup (+16 more)
 
-### Community 90 - "Community 90"
-Cohesion: 0.25
-Nodes (8): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, android
+### Community 72 - "SettingsScreen component"
+Cohesion: 0.10
+Nodes (15): AuthProvider.signOut, ConfirmationInputModal component, openURL(), Button, ConfirmationModal(), ConfirmationModalProps, SettingsDropdownOption(), openURL() (+7 more)
 
-### Community 91 - "Community 91"
+### Community 73 - "useLanguage hook"
+Cohesion: 0.09
+Nodes (49): ClubDocumentReader(), AcknowledgementsEntry(), ArchiveEntry(), CardCheckEntry(), NoClubChoices(), Props, ContactList(), Fact() (+41 more)
+
+### Community 74 - "AcknowledgementDetailView.tsx"
+Cohesion: 0.15
+Nodes (23): AcknowledgementDetailView(), answer(), ask(), Props, STATUS_KEY, ACK_PAGE_SIZE, AcknowledgementDecision, AckPage (+15 more)
+
+### Community 75 - "MembersTab.tsx"
+Cohesion: 0.15
+Nodes (17): ConnectionErrorScreen(), ConnectionErrorScreenProps, ConnectionStatus, DocsLink(), Props, FilterChip(), OfflineNotice(), MembersTab() (+9 more)
+
+### Community 82 - "useAvailabilityHints.ts"
+Cohesion: 0.15
+Nodes (17): AvailabilityHints(), Props, apiFetchMock, mount(), props, HINT_DEBOUNCE_MS, Result, apiFetchMock (+9 more)
+
+### Community 83 - "RidesSheet.tsx"
+Cohesion: 0.16
+Nodes (21): EMPTY_DRAFT, LinkButton(), RidesSheet(), renderRide(), run(), submitOffer(), createRideBody(), DETAIL_KEYS (+13 more)
+
+### Community 84 - "attendance.ts"
+Cohesion: 0.17
+Nodes (22): AttendanceSyncProblem, detailsCode(), make(), mountLoaded(), useEventAttendance(), applyChange(), applyPending(), AttendanceCorrection (+14 more)
+
+### Community 85 - "Navbar.tsx"
+Cohesion: 0.15
+Nodes (21): Navbar, TAB_BAR_HEIGHT, TAB_META, TabBar(), TabBarItem, TabBarProps, ExternalStartRedirect(), mockAccess (+13 more)
+
+### Community 86 - "FormSheet"
+Cohesion: 0.15
+Nodes (20): eligibleKeyMembers(), holderName(), HistoryRow(), IssueKeySheet(), KeysSection(), nameOf(), ReturnKeySheet(), TextField() (+12 more)
+
+### Community 87 - "DateTimeField"
+Cohesion: 0.14
+Nodes (20): handleAddException(), KINDS, Props, SheetBody(), Chip(), clampDate(), DateTimeField(), openPicker() (+12 more)
+
+### Community 88 - "package.json"
+Cohesion: 0.09
+Nodes (22): better-auth@^1.7.7, @better-auth/expo@^1.7.7, expo-linking@~57.0.5, expo-system-ui@~57.0.2, react-dom@^19.2.3, react-native-reanimated@4.5.1, react-native-screens@~4.26.0, react-native-svg@15.15.4 (+14 more)
+
+### Community 89 - "documents.ts"
+Cohesion: 0.15
+Nodes (19): openGenerated(), run(), share(), acknowledgementDocumentPath(), archiveDownloadPath(), ArchiveFolder, CardPdfLayout, cardPdfPath() (+11 more)
+
+### Community 90 - "useEvents.ts"
+Cohesion: 0.15
+Nodes (19): MeetingManageSection(), changeStatus(), confirmDelete(), run(), EventRange, SeriesChange, SeriesRemoval, useEventMutations() (+11 more)
+
+### Community 91 - "Orchestration"
 Cohesion: 0.29
 Nodes (6): Available subagents in this repo, code:tsx (<RequireAuth>), code:tsx (const { requireAuth } = useRequireAuth();), Graphify, Guest mode, Orchestration
 
-### Community 92 - "Community 92"
-Cohesion: 0.33
-Nodes (6): extra, author, authorUrl, defaultLanguage, description, primaryColor
+### Community 92 - "shared.tsx"
+Cohesion: 0.17
+Nodes (19): InventoryItemForm(), handleDelete(), handleSubmit(), Props, handleSubmit(), centsToEuroInput(), parseCoordinate(), parseEuroToCents() (+11 more)
 
-### Community 93 - "Community 93"
+### Community 93 - "AppNavigator.tsx"
+Cohesion: 0.16
+Nodes (14): @react-navigation/native, RequireAuth, RequireAuthProps, ImprintScreen(), LegalDocumentLayout(), ADR-0009, PrivacyPolicyScreen(), TermsOfServiceScreen() (+6 more)
+
+### Community 97 - "EventActions.tsx"
+Cohesion: 0.16
+Nodes (18): ActionButton(), EventActions(), EventSubSheetKind, HelpersAction(), RidesAction(), useEventRides(), BOARD, canOnEvent() (+10 more)
+
+### Community 98 - "check-i18n.cjs"
+Cohesion: 0.10
+Nodes (16): cache, errors, fs, info, load(), loadModule(), merged, missingOther (+8 more)
+
+### Community 99 - "CalendarFeedsSheet.tsx"
+Cohesion: 0.21
+Nodes (15): ActionButton(), CalendarFeedsSheet(), create(), revoke(), rotate(), run(), NewLinkCard(), useCalendarFeeds() (+7 more)
+
+### Community 100 - "useScopedResource"
+Cohesion: 0.17
+Nodes (16): Props, Absence, AbsenceKind, AbsenceSubject, basePath(), ClubAbsence, itemPath(), useAbsences() (+8 more)
+
+### Community 101 - "Markdown.tsx"
+Cohesion: 0.19
+Nodes (17): BlockView(), columnWidths(), HEADING_CLASS, Markdown(), plainLength(), renderInline(), TableView(), cell() (+9 more)
+
+### Community 102 - "ClubLinkForm.tsx"
+Cohesion: 0.21
+Nodes (17): ClubLinkForm(), handleDelete(), handleSubmit(), run(), Props, ClubLinkInput, parseLinks(), useClubLinks() (+9 more)
+
+### Community 103 - "devDependencies"
+Cohesion: 0.10
+Nodes (20): devDependencies, babel-preset-expo@^57.0.4, jest@^29.7.0, jest-expo@~57.0.4, @react-native/jest-preset@0.86.2, tailwindcss@^3.4.19, test-renderer@^1.2.0, @testing-library/react-native@^14.0.1 (+12 more)
+
+### Community 104 - "MemberDetailSheet.tsx"
+Cohesion: 0.21
+Nodes (16): Props, initialsOf(), MemberAvatar(), Props, categoryLabel(), formatDay(), Heading(), MemberDetailSheet() (+8 more)
+
+### Community 105 - "IntroModal.test.tsx"
+Cohesion: 0.26
+Nodes (13): tabBarClearance(), AcceptTosModal(), hasAcceptedTos(), setTosAccepted(), FirstRunGate(), maybeShowIntro(), IntroModal(), OPTIONAL (+5 more)
+
+### Community 106 - "memberPhoto.ts"
+Cohesion: 0.19
+Nodes (14): expo-image-picker, handleSubmitDamage(), Options, Translate, useImageUpload(), ALLOWED_TYPES, Translate, useMemberPhoto() (+6 more)
+
+### Community 107 - "RequestConfirmationCard.tsx"
+Cohesion: 0.19
+Nodes (12): Props, GenerationOutcome, newIdempotencyKey(), sleep(), useDocumentGeneration(), useGenerationTemplates(), GenerationJob, GenerationTemplate (+4 more)
+
+### Community 108 - "AttendanceSheet.tsx"
+Cohesion: 0.16
+Nodes (11): AttendanceSheet(), Badge(), EntryRow(), STATUS_STYLE, StatusButtons(), ATTENDANCE_REASON_MAX, ATTENDANCE_STATUSES, GUEST_NAME_MAX (+3 more)
+
+### Community 109 - "WriteTouchable"
+Cohesion: 0.24
+Nodes (13): Check(), MeetingAttendance(), edit(), handleSave(), WriteTouchable(), applyAttendanceEdit(), ATTENDANCE_DEFAULTS, AttendanceEdit (+5 more)
+
+### Community 110 - "ClubLinksSection"
+Cohesion: 0.15
+Nodes (13): LinkRow(), WifiCard(), IconButton(), ClubLinksSection(), move(), open(), MoveButton(), SectionHeader() (+5 more)
+
+### Community 111 - "useDocuments.ts"
+Cohesion: 0.16
+Nodes (10): Props, ARCHIVE_PAGE_SIZE, ArchiveDocument, ArchivePage, MemberDocumentsSubject, PersonalDocument, apiFetchMock, useArchiveDocuments() (+2 more)
+
+### Community 112 - "supportedLanguageIds"
+Cohesion: 0.14
+Nodes (10): authored, FormsTranslation, Translation, supportedLanguageIds, authored, Translation, VereinTranslation, authored (+2 more)
+
+### Community 113 - "ExternalAccessProvider.tsx"
+Cohesion: 0.21
+Nodes (12): ExternalAccessContext, ExternalAccessProvider(), ExternalAccessValue, FALLBACK, apiFetchMock, wrapper(), ExternalMe, ExternalRole (+4 more)
+
+### Community 114 - "JoinClubScreen"
+Cohesion: 0.15
+Nodes (7): childWarningKey(), JoinClubScreen(), confirmWithdraw(), doWithdraw(), handleLoad(), handleSubmitted(), openClub()
+
+### Community 115 - "useConsents.ts"
+Cohesion: 0.18
+Nodes (11): Props, ConsentResult, ConsentsData, ConsentState, ConsentSubject, ConsentView, apiFetchMock, self (+3 more)
+
+### Community 116 - "clubDeletion.ts"
+Cohesion: 0.23
+Nodes (11): useClubDeletion(), cancelErrorKey(), ClubDeletionOrigin, ClubDeletionState, ClubDeletionStatus, deletionPendingDate(), isClubDeletionPendingError(), isoOrNull() (+3 more)
+
+### Community 117 - "App.tsx"
+Cohesion: 0.18
+Nodes (10): App(), expo-navigation-bar@~57.0.2, expo-status-bar@~57.0.1, react-native-gesture-handler@~2.32.0, react-native-keyboard-controller@1.21.9, expo-navigation-bar, expo-status-bar, react-native-gesture-handler (+2 more)
+
+### Community 118 - "ci.yml"
+Cohesion: 0.15
+Nodes (12): jobs, mobile, runs-on, steps, name, on, run, uses (+4 more)
+
+### Community 119 - "TeamHoursSheet.tsx"
+Cohesion: 0.32
+Nodes (9): MonthSwitch(), Props, MyHoursSheet(), Props, Props, TeamHoursSheet(), formatDuration(), formatEuro() (+1 more)
+
+### Community 120 - "Language type"
+Cohesion: 0.15
+Nodes (10): ComponentTranslation, Translation, ADR-0009, authored, KalenderTranslation, Translation, LanguageContextType, NavigationTranslation (+2 more)
+
+### Community 121 - "resolutionCorrection.ts"
+Cohesion: 0.23
+Nodes (11): buildResolutionCorrection(), count(), isValidVoteCount(), MAX_VOTES, ResolutionCorrectionBody, ResolutionDraft, ResolutionDraftError, ResolutionFields (+3 more)
+
+### Community 122 - "Theming (Light/Dark + Status Bars)"
+Cohesion: 0.18
+Nodes (9): ADR-008 (No WCAG Contrast Enforcement), Android Adaptive Icon — Background Layer, Android Adaptive Icon — Foreground Layer, Android Adaptive Icon — Monochrome Layer, Favicon, App Icon, Splash Icon, facebook/react-native#56034 (+1 more)
+
+### Community 123 - "AppNavigator"
+Cohesion: 0.29
+Nodes (7): AppLockGate, AppNavigator, RequireAuth, Dashboard Screen, Home Screen, useRequireAuth, _template_mobile-view-only
+
+### Community 124 - "nativewind"
+Cohesion: 0.18
+Nodes (8): config, { getDefaultConfig }, { withNativeWind }, expo@^57.0.12, nativewind@^4.2.1, expo, nativewind, ADR-0008
+
+### Community 125 - "useMeetingDetail.ts"
+Cohesion: 0.25
+Nodes (10): Props, Props, AttendanceEntry, AttendanceRow, DetailData, MeetingInvitee, MeetingResolution, OverlapCandidate (+2 more)
+
+### Community 126 - "useNotifications / useNotificationMutations hooks"
+Cohesion: 0.22
+Nodes (10): apiFetch hook convention, apiFetch<T>, authClient (Better Auth Expo client), _template_better-auth-backend, Better Auth Mobile Template, _template_better-auth-website, useNotifications / useNotificationMutations hooks, ADR-0006 (+2 more)
+
+### Community 127 - "AppNavigator component"
+Cohesion: 0.27
+Nodes (5): CLAUDE.md guest mode conventions, README architecture overview, checkBackendHealth(), AppNavigator component, handleRetryConnection()
+
+### Community 128 - "ChildrenCustomFields.tsx"
+Cohesion: 0.36
+Nodes (6): ChildCard(), ChildrenCustomFields(), mockRenders, childName(), MyChild, useMyChildren()
+
+### Community 129 - "supportedLanguages.ts"
+Cohesion: 0.20
+Nodes (7): MitteilungenTranslation, Translation, ModalTranslation, Translation, ADR-0009, supportedLanguages, ADR-0009
+
+### Community 130 - "useClubInbox.ts"
+Cohesion: 0.24
+Nodes (7): INBOX_PAGE_SIZE, InboxMessage, listeners, notifyInboxChanged(), apiFetchMock, ADR-0006, useClubInbox()
+
+### Community 131 - "eventDays.ts"
+Cohesion: 0.40
+Nodes (7): allDayRange(), dayKey(), eventDayKeys(), EventSpan, formatEventRange(), isMultiDay(), startOfDay()
+
+### Community 132 - "PaletteProvider"
+Cohesion: 0.22
+Nodes (7): appSettingsStorage.ts (sibling module), PaletteProvider, palettes.ts Module, palettes registry, paletteStorage persistence, themePreferenceStorage.ts (sibling module), tailwind.config.js Theme Tokens
+
+### Community 133 - "LegalTranslation Module"
+Cohesion: 0.25
+Nodes (8): LegalTranslation Module, supportedLanguages registry, AcceptTosModal, ImprintScreen, LegalDocumentLayout, PrivacyPolicyScreen, TermsOfServiceScreen, tosAcceptanceStorage
+
+### Community 134 - "AppLockScreen"
+Cohesion: 0.31
+Nodes (6): getAppLockPin(), AppLockGate, AppLockGateProps, AppLockScreen(), handleChangeText(), press()
+
+### Community 135 - "scripts"
+Cohesion: 0.22
+Nodes (9): scripts, android, check:i18n, ios, lint, start, test, typecheck (+1 more)
+
+### Community 136 - "compilerOptions"
+Cohesion: 0.22
+Nodes (8): expo/tsconfig.base, compilerOptions, baseUrl, ignoreDeprecations, paths, strict, types, extends
+
+### Community 137 - "assemblyScreens.render.test.tsx"
+Cohesion: 0.22
+Nodes (7): apiFetchMock, card, meeting, mockClubState, Mode, nav, screens
+
+### Community 138 - "ConsentsSection"
+Cohesion: 0.39
+Nodes (5): ConsentsSection(), confirmRevoke(), run(), consentActions(), consentBadgeKey()
+
+### Community 139 - "useNotificationPreferences.ts"
+Cohesion: 0.32
+Nodes (5): NotificationPreferences, PreferenceCategory, PreferenceChannel, apiFetchMock, useNotificationPreferences()
+
+### Community 140 - "AuthProvider"
+Cohesion: 0.29
+Nodes (6): AppLockGate, AppNavigator, AuthProvider, expo-secure-store, NavigationContainer, twoFactor() backend plugin
+
+### Community 141 - "eslint.config.mjs"
 Cohesion: 0.33
-Nodes (6): extra, author, authorUrl, defaultLanguage, description, primaryColor
+Nodes (5): eslintConfig, eslint@^9.39.5, eslint-config-expo@^57.0.0, eslint, eslint-config-expo
+
+### Community 142 - "withOptionalHardwareFeatures.js"
+Cohesion: 0.33
+Nodes (3): { withAppBuildGradle }, OPTIONAL_FEATURES, { withAndroidManifest }
+
+### Community 143 - "kalenderCommand.ts"
+Cohesion: 0.40
+Nodes (4): KalenderCommandKind, PendingCommand, queueCommand(), run()
+
+### Community 144 - "Guest mode"
+Cohesion: 0.40
+Nodes (5): Adding a protected screen, code:tsx (<RequireAuth>), code:tsx (const { requireAuth } = useRequireAuth();), code:tsx (<RootStack.Screen name="Billing">), Guest mode
+
+### Community 146 - "Adding a new API request"
+Cohesion: 0.50
+Nodes (4): Adding a new API request, code:ts (apiFetch<{ data: Profile }>('/profile/me');), code:ts (export function useWidgets() {), code:ts (export function useWidgetMutations() {)
+
+### Community 149 - "GeneralTranslation.ts"
+Cohesion: 0.50
+Nodes (3): GeneralTranslation, Translation, ADR-0009
+
+### Community 150 - "useNotificationText"
+Cohesion: 0.67
+Nodes (4): t() translation function, NotificationTranslation Module, NotificationItem type, useNotificationText()
+
+### Community 151 - "NotificationTranslation.ts"
+Cohesion: 0.50
+Nodes (3): NotificationTranslation, Translation, ADR-0009
+
+### Community 152 - "OutreachTranslation.ts"
+Cohesion: 0.50
+Nodes (3): authored, OutreachTranslation, Translation
+
+### Community 153 - "PageLayoutTranslation.ts"
+Cohesion: 0.50
+Nodes (3): PageLayoutTranslation, Translation, ADR-0009
+
+### Community 155 - "StandorteTranslation.ts"
+Cohesion: 0.50
+Nodes (3): authored, StandorteTranslation, Translation
+
+### Community 156 - "TreffenTranslation.ts"
+Cohesion: 0.50
+Nodes (3): authored, Translation, TreffenTranslation
+
+### Community 159 - "typography.ts"
+Cohesion: 0.50
+Nodes (3): tabular, tone, type
+
+### Community 160 - "Architecture"
+Cohesion: 0.67
+Nodes (3): Architecture, code:mermaid (flowchart TD), code:block3 (src/)
+
+### Community 161 - "Getting started"
+Cohesion: 0.67
+Nodes (3): code:block1 (npm install), Getting started, Scripts
+
+### Community 162 - "jest"
+Cohesion: 0.67
+Nodes (3): jest, preset, testTimeout
 
 ## Ambiguous Edges - Review These
-- `babel.config.js` → `package.json`  [AMBIGUOUS]
-  babel.config.js · relation: conceptually_related_to
-- `PageLayoutTranslation Module` → `SettingsTranslation Module`  [AMBIGUOUS]
-  src/contexts/translation/PageLayoutTranslation.ts · relation: shares_data_with
 - `ErrorBoundary` → `AppNavigator Component`  [AMBIGUOUS]
   src/error/ErrorBoundary.tsx · relation: conceptually_related_to
+- `PageLayoutTranslation Module` → `SettingsTranslation Module`  [AMBIGUOUS]
+  src/contexts/translation/PageLayoutTranslation.ts · relation: shares_data_with
 - `Guest Mode (Browse-First Navigation)` → `_template_better-auth-website`  [AMBIGUOUS]
   CLAUDE.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **443 isolated node(s):** `name`, `slug`, `scheme`, `version`, `orientation` (+438 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
-- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **104 isolated node(s):** `ADR-0009`, `ADR-0009`, `ADR-0010`, `ADR-0009`, `ADR-0009` (+99 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 961 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What is the exact relationship between `babel.config.js` and `package.json`?**
+- **Why does `react` connect `react` to `pushLogic.ts`, `api.ts`, `lucide-react-native`, `react-native`, `formSchema.ts`, `MemberCardView.tsx`, `BallotDetailView.tsx`, `EventSheet.tsx`, `EventParticipation.tsx`, `CreateClubScreen.tsx`, `ApplicationReviewSheet.tsx`, `SetupChecklist.tsx`, `ward.ts`, `PaletteProvider.tsx`, `LanguageProvider`, `ApiError`, `TermineTab.tsx`, `outreach.ts`, `FormRenderer.tsx`, `OrteTab.tsx`, `AuthProvider.tsx`, `today.render.test.tsx`, `credentials.ts`, `ActiveClubProvider.tsx`, `media.ts`, `usePrivacyCenter.ts`, `ErrorBoundary.tsx`, `useOwnMembership`, `HelpersSheet.tsx`, `MemberCustomFields.tsx`, `today.ts`, `MyApplicationsStatus.tsx`, `useThemeColors`, `CalendarManageSheet.tsx`, `TimeSheet.tsx`, `MehrScreen.tsx`, `MaterialTab.tsx`, `dependencies`, `Button`, `ExitRequestSection`, `ProfilTab.tsx`, `ProfileModulesScreen.tsx`, `SettingsScreen component`, `useLanguage hook`, `AcknowledgementDetailView.tsx`, `MembersTab.tsx`, `useAvailabilityHints.ts`, `RidesSheet.tsx`, `attendance.ts`, `Navbar.tsx`, `FormSheet`, `DateTimeField`, `package.json`, `useEvents.ts`, `shared.tsx`, `AppNavigator.tsx`, `EventActions.tsx`, `CalendarFeedsSheet.tsx`, `useScopedResource`, `Markdown.tsx`, `ClubLinkForm.tsx`, `MemberDetailSheet.tsx`, `IntroModal.test.tsx`, `memberPhoto.ts`, `RequestConfirmationCard.tsx`, `AttendanceSheet.tsx`, `WriteTouchable`, `useDocuments.ts`, `ExternalAccessProvider.tsx`, `useConsents.ts`, `clubDeletion.ts`, `App.tsx`, `TeamHoursSheet.tsx`, `useMeetingDetail.ts`, `useNotifications / useNotificationMutations hooks`, `ChildrenCustomFields.tsx`, `useClubInbox.ts`, `AppLockScreen`, `assemblyScreens.render.test.tsx`, `useNotificationPreferences.ts`?**
+  _High betweenness centrality (0.168) - this node is a cross-community bridge._
+- **What connects `ADR-0009`, `ADR-0009`, `ADR-0010` to the rest of the system?**
+  _104 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `pushLogic.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06478578892371996 - nodes in this community are weakly interconnected._
+- **Why does `useLanguage hook` connect `useLanguage hook` to `pushLogic.ts`, `apiErrorMessage`, `SessionsSection`, `lucide-react-native`, `react-native`, `formSchema.ts`, `MemberCardView.tsx`, `BallotDetailView.tsx`, `EventSheet.tsx`, `EventParticipation.tsx`, `CreateClubScreen.tsx`, `ApplicationReviewSheet.tsx`, `SetupChecklist.tsx`, `ward.ts`, `LanguageProvider`, `TermineTab.tsx`, `outreach.ts`, `FormRenderer.tsx`, `OrteTab.tsx`, `credentials.ts`, `usePrivacyCenter.ts`, `useOwnMembership`, `react`, `HelpersSheet.tsx`, `MemberCustomFields.tsx`, `MyApplicationsStatus.tsx`, `useThemeColors`, `CalendarManageSheet.tsx`, `TimeSheet.tsx`, `MehrScreen.tsx`, `MaterialTab.tsx`, `Button`, `ExitRequestSection`, `ProfilTab.tsx`, `ProfileModulesScreen.tsx`, `SettingsScreen component`, `AcknowledgementDetailView.tsx`, `MembersTab.tsx`, `useAvailabilityHints.ts`, `RidesSheet.tsx`, `Navbar.tsx`, `FormSheet`, `DateTimeField`, `useEvents.ts`, `shared.tsx`, `AppNavigator.tsx`, `EventActions.tsx`, `CalendarFeedsSheet.tsx`, `ClubLinkForm.tsx`, `MemberDetailSheet.tsx`, `IntroModal.test.tsx`, `RequestConfirmationCard.tsx`, `AttendanceSheet.tsx`, `WriteTouchable`, `ClubLinksSection`, `JoinClubScreen`, `TeamHoursSheet.tsx`, `AppLockScreen`, `ConsentsSection`, `useNotificationText`?**
+  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Should `api.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.03967168262653899 - nodes in this community are weakly interconnected._
+
+### Low-confidence Hints
+_AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
+
+- **What is the exact relationship between `ErrorBoundary` and `AppNavigator Component`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `PageLayoutTranslation Module` and `SettingsTranslation Module`?**
   _Edge tagged AMBIGUOUS (relation: shares_data_with) - confidence is low._
-- **What is the exact relationship between `ErrorBoundary` and `AppNavigator Component`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `Guest Mode (Browse-First Navigation)` and `_template_better-auth-website`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `useLanguage()` connect `Community 18` to `Community 0`, `Community 1`, `Community 12`, `Community 13`, `Community 14`, `Community 17`, `Community 20`, `Community 21`, `Community 24`, `Community 25`, `Community 28`, `Community 33`, `Community 38`, `Community 40`, `Community 82`, `Community 83`, `Community 84`, `Community 85`, `Community 86`, `Community 88`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Why does `useThemeColors()` connect `Community 12` to `Community 0`, `Community 13`, `Community 14`, `Community 17`, `Community 18`, `Community 20`, `Community 21`, `Community 24`, `Community 25`, `Community 28`, `Community 33`, `Community 38`, `Community 40`, `Community 82`, `Community 83`, `Community 84`, `Community 85`, `Community 87`, `Community 88`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Why does `expo` connect `Community 9` to `Community 89`, `Community 92`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
