@@ -24,6 +24,7 @@ import ListRow from '@/components/ui/ListRow';
 import ListSection from '@/components/ui/ListSection';
 import Skeleton from '@/components/ui/Skeleton';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   clubId: string;
@@ -106,7 +107,7 @@ function MeetingList({ clubId, canWrite, onSelect }: { clubId: string; canWrite:
     <>
       {canWrite && !showCreate ? (
         <View className="mb-5">
-          <Button block icon={Plus} label={t('treffen.create')} onPress={() => setShowCreate(true)} />
+          <Button write block icon={Plus} label={t('treffen.create')} onPress={() => setShowCreate(true)} />
         </View>
       ) : null}
 
@@ -150,7 +151,7 @@ function MeetingList({ clubId, canWrite, onSelect }: { clubId: string; canWrite:
               <Banner tone="danger" body={error} />
             </View>
           ) : null}
-          <Button block label={t('treffen.submit')} onPress={() => void handleCreate()} loading={saving} disabled={!title.trim() || !type} />
+          <Button write block label={t('treffen.submit')} onPress={() => void handleCreate()} loading={saving} disabled={!title.trim() || !type} />
         </Surface>
       ) : null}
     </>
@@ -200,9 +201,9 @@ function AgendaMinutes({
         <Text className="text-foreground dark:text-foreground-dark text-sm mb-3">{meeting.minutes || t('treffen.minutes.empty')}</Text>
         {saved ? <Text className="text-success dark:text-success-dark text-xs mb-2">{t('treffen.agenda-minutes.saved')}</Text> : null}
         {canWrite ? (
-          <TouchableOpacity accessibilityRole="button" onPress={() => setEditing(true)} className="self-start">
+          <WriteTouchable accessibilityRole="button" onPress={() => setEditing(true)} className="self-start">
             <Text className="text-primary dark:text-primary-dark text-xs font-semibold">{t('treffen.agenda-minutes.save')}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         ) : null}
       </SectionCard>
     );
@@ -228,7 +229,7 @@ function AgendaMinutes({
         numberOfLines={3}
       />
       {error ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3">{error}</Text> : null}
-      <Button block label={t('treffen.agenda-minutes.save')} onPress={() => void handleSave()} loading={saving} />
+      <Button write block label={t('treffen.agenda-minutes.save')} onPress={() => void handleSave()} loading={saving} />
     </SectionCard>
   );
 }
@@ -395,7 +396,7 @@ function MeetingDetail({ clubId, meetingId, onBack }: { clubId: string; meetingI
           </Text>
           {rsvpError ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-2">{rsvpError}</Text> : null}
           <View className="flex-row" style={{ gap: 10 }}>
-            <TouchableOpacity accessibilityRole="button"
+            <WriteTouchable accessibilityRole="button"
               className={`bg-primary dark:bg-primary-dark rounded-control min-h-11 justify-center py-2 px-4 ${rsvpSaving ? 'opacity-70' : ''}`}
               onPress={() => void handleRespond('zugesagt')}
               disabled={rsvpSaving}
@@ -403,14 +404,14 @@ function MeetingDetail({ clubId, meetingId, onBack }: { clubId: string; meetingI
               <Text className="text-primary-foreground dark:text-primary-foreground-dark text-xs font-semibold">
                 {t('treffen.rsvp.accept')}
               </Text>
-            </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button"
+            </WriteTouchable>
+            <WriteTouchable accessibilityRole="button"
               className={`bg-muted dark:bg-muted-dark rounded-control min-h-11 justify-center py-2 px-4 ${rsvpSaving ? 'opacity-70' : ''}`}
               onPress={() => void handleRespond('abgesagt')}
               disabled={rsvpSaving}
             >
               <Text className="text-foreground dark:text-foreground-dark text-xs font-semibold">{t('treffen.rsvp.decline')}</Text>
-            </TouchableOpacity>
+            </WriteTouchable>
           </View>
         </SectionCard>
       )}
@@ -515,14 +516,14 @@ function MeetingDetail({ clubId, meetingId, onBack }: { clubId: string; meetingI
                 </Text>
               ) : null}
               {canWrite && correctingId !== r.id ? (
-                <TouchableOpacity
+                <WriteTouchable
                   className="self-start mt-1.5"
                   style={{ minHeight: 36, justifyContent: 'center' }}
                   onPress={() => setCorrectingId(r.id)}
                   accessibilityRole="button"
                 >
                   <Text className="text-primary dark:text-primary-dark text-xs font-semibold">{t('treffen.resolutions.correct')}</Text>
-                </TouchableOpacity>
+                </WriteTouchable>
               ) : null}
               {canWrite && correctingId === r.id ? (
                 <ResolutionCorrection
@@ -590,7 +591,7 @@ function MeetingDetail({ clubId, meetingId, onBack }: { clubId: string; meetingI
               onChangeText={setResResult}
             />
             {resError ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3">{resError}</Text> : null}
-            <TouchableOpacity accessibilityRole="button"
+            <WriteTouchable accessibilityRole="button"
               className={`bg-primary dark:bg-primary-dark rounded-control min-h-11 py-2.5 items-center justify-center ${resSaving ? 'opacity-70' : ''}`}
               onPress={() => void handleCreateResolution()}
               disabled={resSaving}
@@ -602,12 +603,12 @@ function MeetingDetail({ clubId, meetingId, onBack }: { clubId: string; meetingI
                   {t('treffen.resolutions.submit')}
                 </Text>
               )}
-            </TouchableOpacity>
+            </WriteTouchable>
           </View>
         ) : (
-          <TouchableOpacity accessibilityRole="button" className="self-start mt-2" onPress={() => setShowResolutionForm(true)}>
+          <WriteTouchable accessibilityRole="button" className="self-start mt-2" onPress={() => setShowResolutionForm(true)}>
             <Text className="text-primary dark:text-primary-dark text-xs font-semibold">{t('treffen.resolutions.create')}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         )}
       </SectionCard>
     </>

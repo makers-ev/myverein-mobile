@@ -9,6 +9,7 @@ import { withNotify } from '@/lib/notifyOptions';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { MEETING_STATUSES, type Meeting, type MeetingPatch, type MeetingStatus } from '@/hooks/useMeetings';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   meeting: Meeting;
@@ -65,7 +66,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
         {MEETING_STATUSES.map((s) => {
           const selected = s === meeting.status;
           return (
-            <TouchableOpacity
+            <WriteTouchable
               key={s}
               onPress={() => changeStatus(s)}
               disabled={busy !== null}
@@ -80,7 +81,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
               >
                 {t(`treffen.status.${s}`)}
               </Text>
-            </TouchableOpacity>
+            </WriteTouchable>
           );
         })}
       </View>
@@ -88,7 +89,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
       <Text className="text-[13px] font-medium mb-1.5 text-muted-foreground dark:text-muted-foreground-dark">{t('treffen.scheduled-at')}</Text>
       <DateTimeField value={date} onChange={setDate} placeholder={t('treffen.scheduled-at.placeholder')} clearable />
       {dateDirty ? (
-        <TouchableOpacity
+        <WriteTouchable
           className={`bg-primary dark:bg-primary-dark rounded-control items-center justify-center mt-2 ${busy ? 'opacity-70' : ''}`}
           style={{ minHeight: 44 }}
           onPress={() => void run('date', () => onUpdate(withNotify({ scheduledAt: date ? date.toISOString() : null }, notify)))}
@@ -100,7 +101,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
           ) : (
             <Text className="text-primary-foreground dark:text-primary-foreground-dark text-sm font-semibold">{t('treffen.manage.save-date')}</Text>
           )}
-        </TouchableOpacity>
+        </WriteTouchable>
       ) : null}
 
       {error ? (
@@ -109,7 +110,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
         </Text>
       ) : null}
 
-      <TouchableOpacity
+      <WriteTouchable
         className="self-start justify-center mt-4"
         style={{ minHeight: 44 }}
         onPress={confirmDelete}
@@ -121,7 +122,7 @@ export default function MeetingManageSection({ meeting, onUpdate, onDelete }: Pr
         ) : (
           <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('treffen.delete')}</Text>
         )}
-      </TouchableOpacity>
+      </WriteTouchable>
     </Surface>
   );
 }

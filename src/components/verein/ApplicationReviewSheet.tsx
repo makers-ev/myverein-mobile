@@ -215,16 +215,16 @@ export default function ApplicationReviewSheet({ clubId, application, onClose, o
             <Button block variant="secondary" label={t('forms.review.reject.back')} onPress={() => setRejecting(false)} disabled={busy} />
           </View>
           <View className="flex-1">
-            <Button block variant="destructive" label={t('forms.review.reject.confirm')} onPress={() => void decide('reject')} loading={busy} />
+            <Button write block variant="destructive" label={t('forms.review.reject.confirm')} onPress={() => void decide('reject')} loading={busy} />
           </View>
         </View>
       ) : (
         <View className="flex-row" style={{ gap: 10 }}>
           <View className="flex-1">
-            <Button block variant="secondary" label={t('verein.applications.reject')} onPress={() => setRejecting(true)} disabled={busy} />
+            <Button write block variant="secondary" label={t('verein.applications.reject')} onPress={() => setRejecting(true)} disabled={busy} />
           </View>
           <View className="flex-1">
-            <Button block label={t('verein.applications.approve')} onPress={() => void decide('approve')} loading={busy} />
+            <Button write block label={t('verein.applications.approve')} onPress={() => void decide('approve')} loading={busy} />
           </View>
         </View>
       )

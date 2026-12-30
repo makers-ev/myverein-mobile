@@ -31,6 +31,7 @@ import { ColorChip } from './ColorChip';
 import RecurrenceEditor from './RecurrenceEditor';
 import AvailabilityHints from './AvailabilityHints';
 import SeriesScopePicker from './SeriesScopePicker';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 // The caller's own sign-up comes from the backend (`myRsvp` on every event), the sheet refetches after rsvp()/cancelRsvp().
 export type RsvpState = 'angemeldet' | 'warteliste' | null;
@@ -75,11 +76,11 @@ export function RsvpControl({ state, pending, onRsvp, onCancel }: RsvpProps) {
         <Badge tone={state === 'angemeldet' ? 'success' : 'warning'} icon={state === 'angemeldet' ? Check : Clock}>
           {state === 'angemeldet' ? t('termine.rsvp.confirmed') : t('termine.rsvp.waitlist')}
         </Badge>
-        <Button variant="tertiary" size="M" label={t('termine.cancel')} onPress={onCancel} disabled={pending} loading={pending} />
+        <Button write variant="tertiary" size="M" label={t('termine.cancel')} onPress={onCancel} disabled={pending} loading={pending} />
       </View>
     );
   }
-  return <Button size="M" label={t('termine.rsvp')} onPress={onRsvp} loading={pending} />;
+  return <Button write size="M" label={t('termine.rsvp')} onPress={onRsvp} loading={pending} />;
 }
 
 export { ColorChip };
@@ -518,14 +519,14 @@ export default function EventSheet({ target, event, onClose, calendars, colorFor
         <>
           {detail}
           {canWrite && event && !event.cancelled ? (
-            <TouchableOpacity
+            <WriteTouchable
               onPress={() => openAction('cancel')}
               className="self-start justify-center mt-3"
               style={{ minHeight: 44 }}
               accessibilityRole="button"
             >
               <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('termine.cancel.open')}</Text>
-            </TouchableOpacity>
+            </WriteTouchable>
           ) : null}
         </>
       ) : (

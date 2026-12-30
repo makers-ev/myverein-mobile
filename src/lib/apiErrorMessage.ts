@@ -45,6 +45,8 @@ interface ErrorLike {
 const CODE_KEYS: Record<string, string> = {
   club_suspended: 'api.error.club-suspended',
   CLUB_SUSPENDED: 'api.error.club-suspended',
+  club_deletion_pending: 'api.error.club-deletion-pending',
+  CLUB_DELETION_PENDING: 'api.error.club-deletion-pending',
   query_too_short: 'api.error.query-too-short',
   QUERY_TOO_SHORT: 'api.error.query-too-short',
   INVALID_EMAIL_OR_PASSWORD: 'auth.error.invalid-credentials',
@@ -79,6 +81,7 @@ export function apiErrorKey(err: unknown, fallbackKey = 'alert.general-error-des
   // Machine-readable conflicts carry `details.code`; it wins over the generic status text.
   const detailsCode = (err.details as { code?: unknown } | undefined)?.code;
   if (detailsCode === 'club_suspended') return 'api.error.club-suspended';
+  if (detailsCode === 'club_deletion_pending') return 'api.error.club-deletion-pending';
   if (detailsCode === 'external_role_restricted') return 'api.error.external-restricted';
   if (detailsCode === 'default_calendar_required') return 'kalender.error.default-required';
   if (detailsCode === 'no_rate') return 'time.err.no-rate';

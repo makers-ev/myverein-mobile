@@ -9,6 +9,7 @@ import { useAbsences, type Absence, type AbsenceInput, type AbsenceSubject } fro
 import AbsenceSheet from './AbsenceSheet';
 import Button from '@/components/ui/Button';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   subject: AbsenceSubject;
@@ -76,7 +77,7 @@ export default function AbsenceSection({ subject, wardName = null, canReport = t
         {t('absence.title')}
       </Text>
       {canReport ? (
-        <Button block label={wardName ? t('absence.button-ward', { name: wardName }) : t('absence.button')} onPress={() => {
+        <Button write block label={wardName ? t('absence.button-ward', { name: wardName }) : t('absence.button')} onPress={() => {
             setNotice(null);
             setSheetError(null);
             setSheetOpen(true);
@@ -112,9 +113,9 @@ export default function AbsenceSection({ subject, wardName = null, canReport = t
               {a.note ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs mt-0.5">{a.note}</Text> : null}
             </View>
             {canReport ? (
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel={`${t('absence.withdraw')}: ${t(`absence.kind.${a.kind}`)} - ${period(a)}`} onPress={() => confirmWithdraw(a)} className="justify-center" style={{ minHeight: 44 }}>
+              <WriteTouchable accessibilityRole="button" accessibilityLabel={`${t('absence.withdraw')}: ${t(`absence.kind.${a.kind}`)} - ${period(a)}`} onPress={() => confirmWithdraw(a)} className="justify-center" style={{ minHeight: 44 }}>
                 <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('absence.withdraw')}</Text>
-              </TouchableOpacity>
+              </WriteTouchable>
             ) : null}
           </View>
         ))

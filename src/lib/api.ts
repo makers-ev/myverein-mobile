@@ -1,4 +1,5 @@
 import { authClient, backendUrl } from '@/auth/auth-client';
+import { assertClubWritable } from '@/lib/clubWriteGuard';
 import { RequestTimeoutError } from '@/lib/withTimeout';
 
 /** Mirrors the backend's `AppError`/`ErrorCode` shape (src/lib/errors.ts). */
@@ -51,6 +52,7 @@ export function plainJsonParse(text: string): unknown {
  * own `/api/auth` base, not the backend root.
  */
 export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
+  assertClubWritable(options.method ?? 'GET', path);
   let result;
   try {
     result = await authClient.$fetch<T>(`${backendUrl}${path}`, {

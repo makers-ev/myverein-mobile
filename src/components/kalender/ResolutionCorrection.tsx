@@ -6,6 +6,7 @@ import { useThemeColors } from '@/theme/colors';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { buildResolutionCorrection, validateResolutionDraft, type ResolutionCorrectionBody } from '@/lib/resolutionCorrection';
 import type { MeetingResolution } from '@/hooks/useMeetingDetail';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 const inputClass =
   'bg-muted dark:bg-muted-dark rounded-control p-2.5 text-sm text-foreground dark:text-foreground-dark border border-border dark:border-border-dark';
@@ -95,7 +96,7 @@ export default function ResolutionCorrection({
       ) : null}
       {error ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3">{error}</Text> : null}
       <View className="flex-row items-center" style={{ gap: 16 }}>
-        <TouchableOpacity
+        <WriteTouchable
           className={`flex-1 bg-primary dark:bg-primary-dark rounded-control py-2.5 items-center ${canSubmit ? '' : 'opacity-60'}`}
           onPress={() => void submit()}
           disabled={!canSubmit}
@@ -106,7 +107,7 @@ export default function ResolutionCorrection({
           ) : (
             <Text className="text-primary-foreground dark:text-primary-foreground-dark text-xs font-semibold">{t('treffen.resolutions.correct.submit')}</Text>
           )}
-        </TouchableOpacity>
+        </WriteTouchable>
         <TouchableOpacity onPress={onClose} disabled={saving} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs font-semibold">{t('treffen.resolutions.correct.cancel')}</Text>
         </TouchableOpacity>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
 import { useThemeColors } from '@/theme/colors';
@@ -9,10 +10,13 @@ import { useWardEvents, type WardAnswer, type WardEvent } from '@/hooks/useWardT
 import type { Ward } from '@/lib/ward';
 import Surface from '@/components/ui/Surface';
 
-function Button({ label, active, disabled, onPress }: { label: string; active: boolean; disabled: boolean; onPress: () => void }) {
+function Button({ label, active, disabled: disabledProp, onPress }: { label: string; active: boolean; disabled: boolean; onPress: () => void }) {
+  const ro = useClubReadOnly();
+  const disabled = disabledProp || ro.readOnly;
   return (
     <TouchableOpacity
       accessibilityRole="button"
+      accessibilityHint={ro.hint ?? undefined}
       accessibilityState={{ selected: active, disabled }}
       disabled={disabled}
       onPress={onPress}

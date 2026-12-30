@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import type { LucideIcon } from 'lucide-react-native';
 
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import { useThemeColors } from '@/theme/colors';
 import PressScale from './PressScale';
 
@@ -27,6 +28,8 @@ interface Props {
   /** Shows a spinner next to the label and blocks taps while saving. */
   loading?: boolean;
   accessibilityHint?: string;
+  /** A write action of the active club: disabled with the read-only hint while the club is scheduled for deletion. Leave unset for exempt actions (cancel deletion, own data, exit request, logout). */
+  write?: boolean;
   /** Longer spoken name when several buttons share a visible label ("Prüfen" per application). */
   accessibilityLabel?: string;
 }
@@ -54,8 +57,12 @@ const TEXT = {
  * AA-readable label on the sunken surface instead of fading to 50 % -- people must still be able to read what they
  * cannot do yet (and the screen should say why). Busy and disabled states are announced; a press scales it by 2 %.
  */
-export default function Button({ label, onPress, variant = 'primary', size = 'L', icon: Icon, block, disabled, loading, accessibilityHint, accessibilityLabel }: Props) {
+export default function Button({ label, onPress, variant = 'primary', size = 'L', icon: Icon, block, disabled: disabledProp, loading, accessibilityHint: hintProp, accessibilityLabel, write }: Props) {
   const colors = useThemeColors();
+  const ro = useClubReadOnly();
+  const locked = !!write && ro.readOnly;
+  const disabled = !!disabledProp || locked;
+  const accessibilityHint = locked ? ro.hint ?? hintProp : hintProp;
   const v: ButtonVariant = variant === 'danger' ? 'destructive' : variant;
   const blocked = !!disabled || !!loading;
   const height = size === 'L' ? 48 : 40;

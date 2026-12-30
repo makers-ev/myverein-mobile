@@ -14,7 +14,7 @@ export const TAB_ROUTES: Record<TabKey, readonly (keyof RootStackParamList)[]> =
   heute: ['Home', 'Dashboard', 'Heute', 'Suche', 'Partner', 'Einsatz'],
   kalender: ['Kalender'],
   mitteilungen: ['Mitteilungen'],
-  verein: ['Verein', 'ClubApplications', 'ProfileModules', 'Abstimmungen', 'Versammlung', 'Archiv', 'Bestaetigungen', 'AusweisKontrolle', 'JoinClub', 'CreateClub', 'Sponsoren'],
+  verein: ['Verein', 'ClubApplications', 'ProfileModules', 'Abstimmungen', 'Versammlung', 'Archiv', 'Bestaetigungen', 'ClubDeletion', 'AusweisKontrolle', 'JoinClub', 'CreateClub', 'Sponsoren'],
   mehr: ['Mehr', 'Standorte', 'MeineDokumente', 'Mitgliedsausweis', 'PrivacyCenter', 'Notifications', 'Settings'],
 };
 
@@ -82,7 +82,7 @@ export function externalRoutes(roles: readonly ExternalRole[]): readonly (keyof 
 }
 
 /** Routes a guardian-only account (no club) cannot use: the hidden tabs' roots. */
-const CLUB_ONLY_ROUTES: readonly (keyof RootStackParamList)[] = ['Kalender', 'Mitteilungen', 'Verein', 'Standorte', 'ClubApplications', 'ProfileModules', 'Abstimmungen', 'Versammlung', 'Archiv', 'Bestaetigungen', 'AusweisKontrolle'];
+const CLUB_ONLY_ROUTES: readonly (keyof RootStackParamList)[] = ['Kalender', 'Mitteilungen', 'Verein', 'Standorte', 'ClubApplications', 'ProfileModules', 'Abstimmungen', 'Versammlung', 'Archiv', 'Bestaetigungen', 'ClubDeletion', 'AusweisKontrolle'];
 
 /** Where to go after sign-in: `returnTo` only when the account can reach it, otherwise the account's own Heute. */
 export function resolveReturnTo(returnTo: keyof RootStackParamList | undefined, ctx: TabContext): keyof RootStackParamList {

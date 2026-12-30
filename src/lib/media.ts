@@ -2,6 +2,7 @@ import { Directory, File, Paths, UploadType } from 'expo-file-system';
 
 import { authClient, backendUrl } from '@/auth/auth-client';
 import { ApiError, apiErrorFromResponse } from '@/lib/api';
+import { assertClubWritable } from '@/lib/clubWriteGuard';
 import { isReviewFilePath } from '@/lib/applicationReview';
 import { isDocumentDownloadPath, localDocumentFilename } from '@/lib/documents';
 import { progressPercent } from '@/lib/formSchema';
@@ -110,6 +111,11 @@ export async function uploadMedia(
   clubId: string,
   asset: { uri: string; name: string; type: string; fileSize?: number | null },
 ): Promise<{ media: UploadedMedia } | { error: unknown }> {
+  try {
+    assertClubWritable('POST', `/media?clubId=${encodeURIComponent(clubId)}`);
+  } catch (err) {
+    return { error: err };
+  }
   if (asset.fileSize != null && asset.fileSize > MAX_MEDIA_IMAGE_BYTES) {
     return { error: new ApiError(422, 'VALIDATION_ERROR', 'File too large') };
   }
@@ -446,6 +452,11 @@ export async function uploadMemberPhoto<TMember>(
   target: 'me' | string,
   asset: { uri: string; name: string; type: string; fileSize?: number | null },
 ): Promise<{ member: TMember } | { error: unknown }> {
+  try {
+    assertClubWritable('POST', `/club-members/${encodeURIComponent(target)}/photo?clubId=${encodeURIComponent(clubId)}`);
+  } catch (err) {
+    return { error: err };
+  }
   if (asset.fileSize != null && asset.fileSize > MAX_MEMBER_PHOTO_BYTES) {
     return { error: new ApiError(422, 'VALIDATION_ERROR', 'File too large') };
   }
