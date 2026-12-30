@@ -153,7 +153,7 @@ export default function CalendarFeedsSheet({ visible, onClose, clubId, calendars
         />
       </Field>
       <View className="mb-4">
-        <Button block label={t('feeds.create')} onPress={() => void create()} loading={busy === 'create'} disabled={!!busy} />
+        <Button write block label={t('feeds.create')} onPress={() => void create()} loading={busy === 'create'} disabled={!!busy} />
       </View>
 
       <Text className="text-foreground dark:text-foreground-dark font-semibold text-sm mb-2">{t('feeds.list.title')}</Text>

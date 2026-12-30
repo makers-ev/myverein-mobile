@@ -168,7 +168,7 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
 
       {memberIds.length > 0 ? (
         <View className="mt-3">
-          <Button block label={t('treffen.attendance.save')} onPress={() => void handleSave()} loading={saving} disabled={!dirty} />
+          <Button write block label={t('treffen.attendance.save')} onPress={() => void handleSave()} loading={saving} disabled={!dirty} />
         </View>
       ) : null}
     </Surface>

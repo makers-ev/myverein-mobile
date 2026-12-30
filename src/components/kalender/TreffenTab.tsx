@@ -106,7 +106,7 @@ function MeetingList({ clubId, canWrite, onSelect }: { clubId: string; canWrite:
     <>
       {canWrite && !showCreate ? (
         <View className="mb-5">
-          <Button block icon={Plus} label={t('treffen.create')} onPress={() => setShowCreate(true)} />
+          <Button write block icon={Plus} label={t('treffen.create')} onPress={() => setShowCreate(true)} />
         </View>
       ) : null}
 
@@ -150,7 +150,7 @@ function MeetingList({ clubId, canWrite, onSelect }: { clubId: string; canWrite:
               <Banner tone="danger" body={error} />
             </View>
           ) : null}
-          <Button block label={t('treffen.submit')} onPress={() => void handleCreate()} loading={saving} disabled={!title.trim() || !type} />
+          <Button write block label={t('treffen.submit')} onPress={() => void handleCreate()} loading={saving} disabled={!title.trim() || !type} />
         </Surface>
       ) : null}
     </>
@@ -228,7 +228,7 @@ function AgendaMinutes({
         numberOfLines={3}
       />
       {error ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3">{error}</Text> : null}
-      <Button block label={t('treffen.agenda-minutes.save')} onPress={() => void handleSave()} loading={saving} />
+      <Button write block label={t('treffen.agenda-minutes.save')} onPress={() => void handleSave()} loading={saving} />
     </SectionCard>
   );
 }

@@ -285,6 +285,7 @@ export default function ExitRequestSection({ clubId }: { clubId: string }) {
       ) : null}
 
       <FormSheet
+        allowWhenReadOnly
         visible={sheetOpen}
         title={t('exit.sheet.title')}
         onClose={closeSheet}

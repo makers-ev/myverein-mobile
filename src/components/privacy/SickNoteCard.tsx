@@ -38,7 +38,7 @@ export default function SickNoteCard({ clubId }: { clubId: string }) {
     <>
       <Card variant="action" icon={Thermometer} title={t('absence.button')} body={t('absence.card.body')}>
         <View className="self-start">
-          <Button
+          <Button write
             variant="secondary"
             label={t('absence.card.action')}
             onPress={() => {

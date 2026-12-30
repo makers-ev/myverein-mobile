@@ -253,7 +253,7 @@ export default function RidesSheet({ visible, onClose, clubId, event }: Props) {
                 rides.data.rides.map(renderRide)
               )}
               <View className="mt-2">
-                <Button block label={t('ride.offer')} onPress={() => setOffering(true)} />
+                <Button write block label={t('ride.offer')} onPress={() => setOffering(true)} />
               </View>
             </View>
           )}

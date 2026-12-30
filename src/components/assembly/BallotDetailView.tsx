@@ -242,7 +242,7 @@ export default function BallotDetailView({ clubId, ballotId, onBack }: Props) {
           {ballot.options.map((o) => (
             <OptionRow key={o.id} option={o} multi={multi} selected={selected.includes(o.id)} onPress={() => setSelected((s) => toggleOption(s, o, ballot.options, ballot.maxChoices))} />
           ))}
-          <Button label={t('assembly.vote.next')} disabled={!canSubmitSelection(selected, ballot.maxChoices)} onPress={() => setConfirming(true)} />
+          <Button write label={t('assembly.vote.next')} disabled={!canSubmitSelection(selected, ballot.maxChoices)} onPress={() => setConfirming(true)} />
         </Card>
       ) : null}
 
@@ -251,7 +251,7 @@ export default function BallotDetailView({ clubId, ballotId, onBack }: Props) {
           {targetName ? <Body muted>{t('assembly.confirm.for-proxy', { name: targetName })}</Body> : null}
           <Body>{labels.join(', ')}</Body>
           <Body muted>{ballot.secret ? t('assembly.confirm.secret') : t('assembly.confirm.open')}</Body>
-          <Button label={t('assembly.confirm.submit')} busy={voting} onPress={() => void submit()} accessibilityHint={t('assembly.confirm.hint')} />
+          <Button write label={t('assembly.confirm.submit')} busy={voting} onPress={() => void submit()} accessibilityHint={t('assembly.confirm.hint')} />
           <Button secondary label={t('assembly.confirm.change')} disabled={voting} onPress={() => setConfirming(false)} />
         </Card>
       ) : null}

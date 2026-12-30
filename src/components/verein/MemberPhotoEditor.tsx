@@ -32,9 +32,9 @@ export default function MemberPhotoEditor({ clubId, target, name, photoUrl, hint
         <MemberAvatar name={name} photoUrl={photoUrl} size={72} onExpired={onPhotoExpired} />
         {readOnly ? null : (
           <View className="flex-1 flex-row flex-wrap items-center" style={{ gap: 4 }}>
-            <Button variant="secondary" size="M" label={photoUrl ? t('member-photo.change') : t('member-photo.add')} onPress={choose} loading={busy} />
+            <Button write variant="secondary" size="M" label={photoUrl ? t('member-photo.change') : t('member-photo.add')} onPress={choose} loading={busy} />
             {/* Removing is reversible (a new photo can be taken), so it is a quiet text action that asks first. */}
-            {photoUrl ? <Button variant="tertiary" size="M" label={t('member-photo.remove')} onPress={remove} disabled={busy} /> : null}
+            {photoUrl ? <Button write variant="tertiary" size="M" label={t('member-photo.remove')} onPress={remove} disabled={busy} /> : null}
           </View>
         )}
       </View>

@@ -270,7 +270,7 @@ export default function MemberCustomFields({ clubId, target, readOnlyView = fals
               {result.text}
             </Text>
           ) : null}
-          <Button block label={t('forms.cf.values.save')} onPress={() => void handleSave()} loading={busy} disabled={!dirty} />
+          <Button write block label={t('forms.cf.values.save')} onPress={() => void handleSave()} loading={busy} disabled={!dirty} />
         </View>
       ) : null}
     </Wrap>

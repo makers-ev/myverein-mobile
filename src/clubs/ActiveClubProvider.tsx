@@ -7,6 +7,7 @@ import { loadOffline, pruneOfflineClubs, saveOffline } from '@/lib/offlineCache'
 import { parseDeletionScheduledFor } from '@/lib/clubDeletion';
 import { parseSuspension, type ClubSuspension } from '@/lib/outreach';
 import { isOwnClub } from '@/lib/ward';
+import { ClubDeletionScheduledContext } from './clubReadOnlyContext';
 import { clearStoredActiveClubId, getStoredActiveClubId, setStoredActiveClubId } from './activeClubStorage';
 
 export interface MyClub {
@@ -128,6 +129,11 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     void setStoredActiveClubId(clubId).catch(() => undefined);
   }, []);
 
+  const deletionScheduledFor = useMemo(
+    () => (clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null)?.deletionScheduledFor ?? null,
+    [clubs, selectedId],
+  );
+
   const value = useMemo<ActiveClubContextValue>(() => {
     const activeClub = clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null;
     return {
@@ -141,7 +147,11 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     };
   }, [clubs, selectedId, loading, error, fetched, isAuthenticated, selectionLoaded, refetch, setActiveClubId]);
 
-  return <ActiveClubContext.Provider value={value}>{children}</ActiveClubContext.Provider>;
+  return (
+    <ActiveClubContext.Provider value={value}>
+      <ClubDeletionScheduledContext.Provider value={deletionScheduledFor}>{children}</ClubDeletionScheduledContext.Provider>
+    </ActiveClubContext.Provider>
+  );
 }
 
 export function useActiveClub(): ActiveClubContextValue {

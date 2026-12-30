@@ -125,13 +125,13 @@ export default function AssemblyDetailView({ clubId, meetingId, onBack, onOpenBa
           {grantedByMe ? (
             <>
               <Body>{t('assembly.proxy.given', { name: grantedByMe.holderName ?? t('assembly.unknown-person') })}</Body>
-              <Button secondary label={t('assembly.proxy.revoke')} busy={a.acting} onPress={() => void run(() => a.revokeProxy(me!))} />
+              <Button write secondary label={t('assembly.proxy.revoke')} busy={a.acting} onPress={() => void run(() => a.revokeProxy(me!))} />
             </>
           ) : chosen ? (
             <>
               <Body>{t('assembly.proxy.confirm', { name: chosen.name })}</Body>
               <Body muted>{t('assembly.proxy.confirm-hint')}</Body>
-              <Button
+              <Button write
                 label={t('assembly.proxy.confirm-submit')}
                 busy={a.acting}
                 onPress={async () => {
@@ -162,7 +162,7 @@ export default function AssemblyDetailView({ clubId, meetingId, onBack, onOpenBa
               <Button secondary label={t('assembly.cancel')} onPress={() => setPicking(false)} />
             </>
           ) : (
-            <Button secondary label={t('assembly.proxy.give')} disabled={!me || a.roll?.eligible === false} onPress={() => setPicking(true)} />
+            <Button write secondary label={t('assembly.proxy.give')} disabled={!me || a.roll?.eligible === false} onPress={() => setPicking(true)} />
           )}
           {heldByMe.length > 0 ? <Body>{t('assembly.proxy.held', { names: heldByMe.map((p) => p.grantorName ?? t('assembly.unknown-person')).join(', ') })}</Body> : null}
         </Card>
@@ -171,8 +171,8 @@ export default function AssemblyDetailView({ clubId, meetingId, onBack, onOpenBa
       {online && !over ? (
         <Card title={t('assembly.online.title')}>
           <Body muted>{t('assembly.online.hint')}</Body>
-          <Button label={t('assembly.online.join')} busy={a.acting} onPress={() => void joinOnline()} />
-          <Button secondary label={t('assembly.online.leave')} busy={a.acting} onPress={() => void run(a.leaveOnline)} />
+          <Button write label={t('assembly.online.join')} busy={a.acting} onPress={() => void joinOnline()} />
+          <Button write secondary label={t('assembly.online.leave')} busy={a.acting} onPress={() => void run(a.leaveOnline)} />
         </Card>
       ) : null}
 

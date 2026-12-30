@@ -76,7 +76,7 @@ export default function AbsenceSection({ subject, wardName = null, canReport = t
         {t('absence.title')}
       </Text>
       {canReport ? (
-        <Button block label={wardName ? t('absence.button-ward', { name: wardName }) : t('absence.button')} onPress={() => {
+        <Button write block label={wardName ? t('absence.button-ward', { name: wardName }) : t('absence.button')} onPress={() => {
             setNotice(null);
             setSheetError(null);
             setSheetOpen(true);

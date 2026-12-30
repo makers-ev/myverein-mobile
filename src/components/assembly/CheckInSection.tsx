@@ -57,7 +57,7 @@ export default function CheckInSection({ clubId, meetingId }: { clubId: string; 
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs mb-1">
             {`${r.state === 'present' ? '✓' : r.state === 'left' ? '↩' : '○'} ${t(`assembly.checkin.state.${r.state}`)}${r.proxyCount > 0 ? ` · ${t('assembly.checkin.proxies', { count: r.proxyCount })}` : ''}`}
           </Text>
-          <Button
+          <Button write
             secondary={r.state === 'present'}
             label={r.state === 'present' ? t('assembly.checkin.leave', { name: r.displayName }) : r.state === 'left' ? t('assembly.checkin.return', { name: r.displayName }) : t('assembly.checkin.in', { name: r.displayName })}
             busy={c.pending === r.clubMemberId}

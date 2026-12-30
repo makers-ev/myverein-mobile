@@ -168,7 +168,7 @@ export default function ApplicationForm({ registerFlush, ...options }: Props) {
         </Text>
       ) : null}
       <View className="mt-4">
-        <Button block label={t('forms.apply.submit')} onPress={() => void submit()} loading={form.submitting} disabled={busy || waitingForUpload} />
+        <Button write block label={t('forms.apply.submit')} onPress={() => void submit()} loading={form.submitting} disabled={busy || waitingForUpload} />
       </View>
       {form.hasDraft ? (
         <TouchableOpacity

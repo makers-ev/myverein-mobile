@@ -228,7 +228,7 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
             </View>
           ) : (
             <View className="mb-3">
-              <Button block icon={CheckCheck} label={t('att.all-present')} onPress={att.markAllPresent} disabled={view.summary.offen === 0} />
+              <Button write block icon={CheckCheck} label={t('att.all-present')} onPress={att.markAllPresent} disabled={view.summary.offen === 0} />
             </View>
           )}
 

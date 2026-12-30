@@ -94,7 +94,7 @@ export default function CalendarManageSheet({ visible, onClose, clubId, calendar
             <DepartmentPicker departments={departments} value={departmentId} onChange={setDepartmentId} />
           </Field>
         ) : null}
-        <Button block label={t('kalender.manage.create')} onPress={() => void handleCreate()} loading={creating} disabled={!name.trim()} />
+        <Button write block label={t('kalender.manage.create')} onPress={() => void handleCreate()} loading={creating} disabled={!name.trim()} />
       </Surface>
     </FormSheet>
   );
@@ -221,7 +221,7 @@ function CalendarCard({
                 maxLength={200}
                 placeholderTextColor={themeColors.mutedForeground}
               />
-              <Button size="M" label={t('ui.save')} onPress={() => void run(() => updateCalendar(calendar.id, { name: name.trim() }))} disabled={busy || !name.trim() || name.trim() === calendar.name} />
+              <Button write size="M" label={t('ui.save')} onPress={() => void run(() => updateCalendar(calendar.id, { name: name.trim() }))} disabled={busy || !name.trim() || name.trim() === calendar.name} />
             </View>
           </Field>
 

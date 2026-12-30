@@ -116,8 +116,8 @@ export default function AcknowledgementDetailView({ clubId, item, onChanged, onB
               />
             </>
           ) : null}
-          <Button label={t('ack.confirm')} busy={busy} disabled={busy} onPress={() => ask('bestaetigt')} />
-          <Button secondary label={t('ack.decline')} disabled={busy} onPress={() => ask('abgelehnt')} />
+          <Button write label={t('ack.confirm')} busy={busy} disabled={busy} onPress={() => ask('bestaetigt')} />
+          <Button write secondary label={t('ack.decline')} disabled={busy} onPress={() => ask('abgelehnt')} />
           {message ? (
             <Text accessibilityRole="alert" accessibilityLiveRegion="polite" className="text-destructive dark:text-destructive-dark text-sm">
               {message}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Alert, Linking, Text, TouchableOpacity, View } from 'react-native';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import { ChevronDown, ChevronUp, Cloud, Globe, Link2, MessageCircle, Share2, ShoppingBag, Video, type LucideIcon } from 'lucide-react-native';
 
 import ListRow from '@/components/ui/ListRow';
@@ -39,13 +40,16 @@ function SectionHeader({ title, action }: { title: string; action?: React.ReactN
   );
 }
 
-function MoveButton({ direction, label, disabled, onPress }: { direction: 'up' | 'down'; label: string; disabled: boolean; onPress: () => void }) {
+function MoveButton({ direction, label, disabled: disabledProp, onPress }: { direction: 'up' | 'down'; label: string; disabled: boolean; onPress: () => void }) {
+  const ro = useClubReadOnly();
+  const disabled = disabledProp || ro.readOnly;
   const colors = useThemeColors();
   const Icon = direction === 'up' ? ChevronUp : ChevronDown;
   return (
     <TouchableOpacity
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityHint={ro.hint ?? undefined}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
