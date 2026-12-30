@@ -18,7 +18,9 @@ import { useOwnMembership } from '@/hooks/useOwnMembership';
 import NoClubChoices from '@/components/onboarding/NoClubChoices';
 import TabChips from '@/components/ui/TabChips';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
+import ClubDeletionEntry from '@/components/verein/ClubDeletionEntry';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
+import ClubDeletionBanner from '@/components/verein/ClubDeletionBanner';
 import ClubsLoadError from '@/components/verein/ClubsLoadError';
 import ClubLinksSection from '@/components/verein/ClubLinksSection';
 import ClubDocumentReader from '@/components/documents/ClubDocumentReader';
@@ -35,6 +37,7 @@ import Button from '@/components/ui/Button';
 import Surface from '@/components/ui/Surface';
 import DocsLink from '@/components/ui/DocsLink';
 import { DOCS_PATHS } from '@/lib/docsUrl';
+import { isClubOwner } from '@/lib/clubDeletion';
 
 type Tab = 'info' | 'mitglieder' | 'profil' | 'verwaltung';
 
@@ -109,8 +112,21 @@ function VereinsinfoTab({ clubId, clubName }: { clubId: string; clubName: string
         <ListRow key="ballots" icon={Vote} title={t('assembly.dashboard.Abstimmungen')} onPress={() => navigate('Abstimmungen')} />
         <ListRow key="assembly" icon={Landmark} title={t('assembly.dashboard.Versammlung')} onPress={() => navigate('Versammlung')} />
       </ListSection>
+      <ClubDeletionSection />
       <ClubDocumentReader clubId={clubId} slug={reading?.slug ?? null} title={reading?.title ?? ''} onClose={() => setReading(null)} />
     </>
+  );
+}
+
+/** Wave 18 M2: the deletion status, a section of its own so the row (owner, or a scheduled deletion) never leaves an empty header. */
+function ClubDeletionSection() {
+  const { t } = useLanguage();
+  const { activeClub } = useMyClubs();
+  if (!activeClub || (!isClubOwner(activeClub.orgRole) && !activeClub.deletionScheduledFor)) return null;
+  return (
+    <ListSection title={t('club-deletion.title')} inset={60}>
+      <ClubDeletionEntry key="deletion" />
+    </ListSection>
   );
 }
 
@@ -236,6 +252,7 @@ export default function VereinScreen() {
     <SafeAreaView edges={['top']} className="flex-1 bg-background dark:bg-background-dark">
       <ScreenHeader title={t('nav.verein')} context={<ClubSwitcher onBeforeSwitch={guardClubSwitch} />} />
       <SuspendedBanner />
+      <ClubDeletionBanner />
 
       {clubsLoading ? (
         <View className="flex-1 items-center justify-center">

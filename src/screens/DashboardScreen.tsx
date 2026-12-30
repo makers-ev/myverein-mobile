@@ -13,6 +13,7 @@ import { useRsvpActions } from '@/hooks/useEventRegistration';
 import { useMyClubs } from '@/hooks/useMyClubs';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
+import ClubDeletionBanner from '@/components/verein/ClubDeletionBanner';
 import { useOwnMembership } from '@/hooks/useOwnMembership';
 import type { CalendarEvent } from '@/hooks/useEvents';
 import SickNoteCard from '@/components/privacy/SickNoteCard';
@@ -291,6 +292,7 @@ export default function DashboardScreen({ navigation }: Props) {
           actions={activeClub ? <IconButton icon={Search} label={t('search.open')} onPress={() => navigation.navigate('Suche')} /> : undefined}
         />
         <SuspendedBanner />
+        <ClubDeletionBanner />
         <View className="px-4 pt-1">{main}</View>
       </ScrollView>
     </SafeAreaView>

@@ -21,6 +21,7 @@ import { ContactList } from '@/components/outreach/ContactLines';
 import { navigate } from '@/navigation/navigationRef';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
+import ClubDeletionBanner from '@/components/verein/ClubDeletionBanner';
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
 
@@ -67,6 +68,7 @@ export default function PartnerScreen() {
       <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} />} contentContainerStyle={{ paddingBottom: 120 }}>
         <ScreenHeader title={t(me ? 'partner.title' : 'nav.heute')} context={me ? <ClubSwitcher /> : undefined} />
         <SuspendedBanner />
+        <ClubDeletionBanner />
         <View className="px-4">
           {error && !me ? (
             <ErrorState error={error} fallbackKey="partner.error" onRetry={() => void reload()} />

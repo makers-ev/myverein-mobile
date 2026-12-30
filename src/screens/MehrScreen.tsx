@@ -43,6 +43,7 @@ import ScreenHeader from '@/components/ui/ScreenHeader';
 import ActionSheet from '@/components/ui/ActionSheet';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
+import ClubDeletionBanner from '@/components/verein/ClubDeletionBanner';
 import { MyCardEntry, MyDocumentsEntry } from '@/components/documents/DocumentsEntry';
 import TimeSheet from '@/components/kalender/TimeSheet';
 import MyHoursSheet from '@/components/kalender/MyHoursSheet';
@@ -129,6 +130,7 @@ export default function MehrScreen({ navigation }: Props) {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 120 }}>
         <ScreenHeader title={t('mehr.title')} context={clubId || externalRole ? <ClubSwitcher /> : undefined} />
         <SuspendedBanner />
+        <ClubDeletionBanner />
         <View className="px-4">
           {clubId ? (
             // Looks like the search field of the Suche screen and opens it (one tap, keyboard comes up there).
