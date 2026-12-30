@@ -8,6 +8,7 @@ import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { LIVE_MEMBER_STATUSES, type ClubMember } from '@/hooks/useClubMembers';
 import type { MeetingInvitee } from '@/hooks/useMeetingDetail';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   invitees: MeetingInvitee[];
@@ -65,7 +66,7 @@ export default function MeetingInvitees({ invitees, directory, nameFor, onAdd, o
               <Text className="text-foreground dark:text-foreground-dark text-sm font-medium">{nameFor(inv.memberId)}</Text>
               <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{t(`treffen.rsvp.response.${inv.response}`)}</Text>
             </View>
-            <TouchableOpacity
+            <WriteTouchable
               onPress={() => void run(inv.memberId, () => onRemove(inv.memberId))}
               disabled={busyId !== null}
               className="px-2 justify-center"
@@ -78,7 +79,7 @@ export default function MeetingInvitees({ invitees, directory, nameFor, onAdd, o
               ) : (
                 <Text className="text-destructive dark:text-destructive-dark text-xs font-semibold">{t('treffen.invitees.remove')}</Text>
               )}
-            </TouchableOpacity>
+            </WriteTouchable>
           </View>
         ))
       )}
@@ -90,14 +91,14 @@ export default function MeetingInvitees({ invitees, directory, nameFor, onAdd, o
       ) : null}
 
       {!adding ? (
-        <TouchableOpacity
+        <WriteTouchable
           className="self-start justify-center mt-2"
           style={{ minHeight: 44 }}
           onPress={() => setAdding(true)}
           accessibilityRole="button"
         >
           <Text className="text-primary dark:text-primary-dark text-sm font-semibold">{t('treffen.invitees.add')}</Text>
-        </TouchableOpacity>
+        </WriteTouchable>
       ) : (
         <View className="mt-3 pt-3 border-t border-divider dark:border-divider-dark">
           <NotifySwitch label={t('treffen.notify')} hint={t('treffen.notify.hint-invite')} value={notify} onChange={setNotify} disabled={busyId !== null} />
@@ -105,7 +106,7 @@ export default function MeetingInvitees({ invitees, directory, nameFor, onAdd, o
             <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{t('treffen.invitees.none-left')}</Text>
           ) : (
             visible.map((m) => (
-              <TouchableOpacity
+              <WriteTouchable
                 key={m.id}
                 onPress={() => void run(m.memberId!, () => onAdd(m.memberId!, notify))}
                 disabled={busyId !== null}
@@ -120,7 +121,7 @@ export default function MeetingInvitees({ invitees, directory, nameFor, onAdd, o
                 ) : (
                   <Text className="text-primary dark:text-primary-dark text-xs font-semibold">{t('treffen.invitees.invite')}</Text>
                 )}
-              </TouchableOpacity>
+              </WriteTouchable>
             ))
           )}
           {!showAll && candidates.length > SUGGESTION_LIMIT ? (

@@ -21,6 +21,7 @@ import {
 import { wardsOfClub } from '@/lib/eventRegistration';
 import FormSheet from '@/components/ui/FormSheet';
 import SubjectChips from './SubjectChips';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   visible: boolean;
@@ -35,9 +36,10 @@ const TONE: Record<ShiftTone, { dot: string; label: string }> = {
   full: { dot: '#43A047', label: 'help.tone.full' },
 };
 
-function LinkButton({ label, onPress, disabled, danger }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean }) {
+function LinkButton({ label, onPress, disabled, danger, write }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean; write?: boolean }) {
+  const Touch = write ? WriteTouchable : TouchableOpacity;
   return (
-    <TouchableOpacity
+    <Touch
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -46,7 +48,7 @@ function LinkButton({ label, onPress, disabled, danger }: { label: string; onPre
       style={{ minHeight: 44 }}
     >
       <Text className={`text-sm font-semibold ${danger ? 'text-destructive dark:text-destructive-dark' : 'text-primary dark:text-primary-dark'}`}>{label}</Text>
-    </TouchableOpacity>
+    </Touch>
   );
 }
 
@@ -129,7 +131,7 @@ export default function HelpersSheet({ visible, onClose, clubId, event }: Props)
             <Text className="text-warning dark:text-warning-dark text-xs font-semibold flex-1">
               {offer.toClubMemberId ? t('help.swap.offered-to') : t('help.swap.offered')}
             </Text>
-            <LinkButton label={t('help.swap.withdraw')} disabled={busy} onPress={() => void act(shift.id, () => helpers.withdrawSwap(offer.id))} />
+            <LinkButton write label={t('help.swap.withdraw')} disabled={busy} onPress={() => void act(shift.id, () => helpers.withdrawSwap(offer.id))} />
           </View>
         ) : null}
 
@@ -139,8 +141,8 @@ export default function HelpersSheet({ visible, onClose, clubId, event }: Props)
               {w.toClubMemberId ? t('help.swap.for-you', { name: w.fromName ?? '—' }) : t('help.swap.open-from', { name: w.fromName ?? '—' })}
             </Text>
             <View className="flex-row flex-wrap">
-              <LinkButton label={t('help.swap.accept')} disabled={busy} onPress={() => void act(shift.id, () => helpers.acceptSwap(w.id, subject))} />
-              {w.toClubMemberId ? <LinkButton label={t('help.swap.decline')} disabled={busy} danger onPress={() => void act(shift.id, () => helpers.declineSwap(w.id, subject))} /> : null}
+              <LinkButton write label={t('help.swap.accept')} disabled={busy} onPress={() => void act(shift.id, () => helpers.acceptSwap(w.id, subject))} />
+              {w.toClubMemberId ? <LinkButton write label={t('help.swap.decline')} disabled={busy} danger onPress={() => void act(shift.id, () => helpers.declineSwap(w.id, subject))} /> : null}
             </View>
           </View>
         ))}
@@ -149,11 +151,11 @@ export default function HelpersSheet({ visible, onClose, clubId, event }: Props)
           {busy ? <ActivityIndicator size="small" color={themeColors.primaryText} /> : null}
           {on ? (
             <>
-              <LinkButton label={t('help.withdraw')} danger disabled={busy} onPress={() => void act(shift.id, () => helpers.withdraw(shift.id, subject))} />
-              {!offer ? <LinkButton label={t('help.swap.start')} disabled={busy} onPress={() => setSwapFor(swapFor === shift.id ? null : shift.id)} /> : null}
+              <LinkButton write label={t('help.withdraw')} danger disabled={busy} onPress={() => void act(shift.id, () => helpers.withdraw(shift.id, subject))} />
+              {!offer ? <LinkButton write label={t('help.swap.start')} disabled={busy} onPress={() => setSwapFor(swapFor === shift.id ? null : shift.id)} /> : null}
             </>
           ) : (
-            <LinkButton
+            <LinkButton write
               label={subject ? t('help.signup-ward') : t('help.signup')}
               disabled={busy || shift.full}
               onPress={() => void act(shift.id, () => helpers.signUp(shift.id, subject))}
@@ -163,10 +165,10 @@ export default function HelpersSheet({ visible, onClose, clubId, event }: Props)
 
         {swapFor === shift.id ? (
           <View className="mt-1">
-            <LinkButton label={t('help.swap.give-away')} disabled={busy} onPress={() => void act(shift.id, () => helpers.offerSwap(shift.id, subject, null))} />
+            <LinkButton write label={t('help.swap.give-away')} disabled={busy} onPress={() => void act(shift.id, () => helpers.offerSwap(shift.id, subject, null))} />
             {candidates.length > 0 ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs px-3">{t('help.swap.with')}</Text> : null}
             {candidates.map((c) => (
-              <LinkButton key={c.clubMemberId} label={c.displayName} disabled={busy} onPress={() => void act(shift.id, () => helpers.offerSwap(shift.id, subject, c.clubMemberId))} />
+              <LinkButton write key={c.clubMemberId} label={c.displayName} disabled={busy} onPress={() => void act(shift.id, () => helpers.offerSwap(shift.id, subject, c.clubMemberId))} />
             ))}
           </View>
         ) : null}

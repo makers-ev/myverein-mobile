@@ -99,8 +99,8 @@ export default function AssemblyDetailView({ clubId, meetingId, onBack, onOpenBa
       {!over && mine ? (
         <View className="mb-4">
           <HeroCard eyebrow={labelOr(t, `assembly.rsvp.${mine.response}`, 'assembly.rsvp.other')} title={t('assembly.rsvp.title')}>
-            <UiButton variant={mine.response === 'zugesagt' ? 'inverse' : 'inverseOutline'} label={t('assembly.rsvp.yes')} loading={a.acting} onPress={() => void run(() => a.respond('zugesagt'))} />
-            <UiButton variant={mine.response === 'abgesagt' ? 'inverse' : 'inverseOutline'} label={t('assembly.rsvp.no')} loading={a.acting} onPress={() => void run(() => a.respond('abgesagt'))} />
+            <UiButton write variant={mine.response === 'zugesagt' ? 'inverse' : 'inverseOutline'} label={t('assembly.rsvp.yes')} loading={a.acting} onPress={() => void run(() => a.respond('zugesagt'))} />
+            <UiButton write variant={mine.response === 'abgesagt' ? 'inverse' : 'inverseOutline'} label={t('assembly.rsvp.no')} loading={a.acting} onPress={() => void run(() => a.respond('abgesagt'))} />
           </HeroCard>
         </View>
       ) : null}

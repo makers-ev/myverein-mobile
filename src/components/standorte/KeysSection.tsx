@@ -10,6 +10,7 @@ import { useKeyHistory, useLocationMutations, type KeyHistoryEntry, type Locatio
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { eligibleKeyMembers, holderName, keyErrorKey } from './keys';
 import { EmptyState, IconButton, SectionCard, StatusChip } from './shared';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 const PICKER_LIMIT = 30;
 
@@ -278,7 +279,7 @@ export default function KeysSection({
                 {!!h.keyLabel && <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{h.keyLabel}</Text>}
               </View>
               {canWrite && (
-                <TouchableOpacity
+                <WriteTouchable
                   onPress={() => setReturning(h)}
                   accessibilityRole="button"
                   hitSlop={8}
@@ -288,7 +289,7 @@ export default function KeysSection({
                 >
                   <Undo2 size={14} color={themeColors.foreground} />
                   <Text className="text-foreground dark:text-foreground-dark text-xs font-semibold">{t('standorte.keys.return')}</Text>
-                </TouchableOpacity>
+                </WriteTouchable>
               )}
             </View>
           ))

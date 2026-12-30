@@ -7,6 +7,7 @@ import { loadOffline, pruneOfflineClubs, saveOffline } from '@/lib/offlineCache'
 import { parseDeletionScheduledFor } from '@/lib/clubDeletion';
 import { parseSuspension, type ClubSuspension } from '@/lib/outreach';
 import { isOwnClub } from '@/lib/ward';
+import { setClubWriteLock } from '@/lib/clubWriteGuard';
 import { ClubDeletionScheduledContext } from './clubReadOnlyContext';
 import { clearStoredActiveClubId, getStoredActiveClubId, setStoredActiveClubId } from './activeClubStorage';
 
@@ -133,6 +134,10 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     () => (clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null)?.deletionScheduledFor ?? null,
     [clubs, selectedId],
   );
+
+  const guardClubId = (clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null)?.clubId ?? null;
+  // Central write-lock safety net in `apiFetch`; set during render so a request fired right after the change is covered.
+  setClubWriteLock(guardClubId && deletionScheduledFor ? { clubId: guardClubId, scheduledFor: deletionScheduledFor } : null);
 
   const value = useMemo<ActiveClubContextValue>(() => {
     const activeClub = clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null;

@@ -25,6 +25,7 @@ import { fieldErrorsFromError, validateAnswers, type Answers, type FieldErrorCod
 import FormRenderer from '@/components/forms/FormRenderer';
 import { RsvpControl, type RsvpProps } from './EventSheet';
 import SubjectChips from './SubjectChips';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   clubId: string;
@@ -418,7 +419,7 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
         <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{active ? t('reg.guest.active') : t('reg.guest.inactive')}</Text>
       )}
       <View className="flex-row flex-wrap">
-        <TouchableOpacity
+        <WriteTouchable
           onPress={() => void create()}
           disabled={busy}
           accessibilityRole="button"
@@ -426,9 +427,9 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
           style={{ minHeight: 44 }}
         >
           <Text className="text-primary dark:text-primary-dark text-sm font-semibold">{active ? t('reg.guest.replace') : t('reg.guest.create')}</Text>
-        </TouchableOpacity>
+        </WriteTouchable>
         {active ? (
-          <TouchableOpacity
+          <WriteTouchable
             onPress={() => void revoke()}
             disabled={busy}
             accessibilityRole="button"
@@ -436,7 +437,7 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
             style={{ minHeight: 44 }}
           >
             <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('reg.guest.revoke')}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         ) : null}
       </View>
       {message ? <Text className="text-destructive dark:text-destructive-dark text-xs">{message}</Text> : null}

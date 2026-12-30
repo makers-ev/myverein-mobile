@@ -7,6 +7,7 @@ import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { VISIBILITY_FIELDS, VISIBILITY_LEVELS, type VisibilityField, type VisibilityLevel } from '@/lib/privacyCenter';
 import { useFieldVisibility } from '@/hooks/usePrivacyCenter';
 import PrivacyCard from './PrivacyCard';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 /**
  * Who besides the board sees phone, e-mail, address and photo. Default is "Nur Vorstand" (nothing shared); the person
@@ -44,7 +45,7 @@ export default function VisibilitySection({ clubId, clubMemberId }: { clubId: st
               {VISIBILITY_LEVELS.map((level) => {
                 const selected = levels[field] === level;
                 return (
-                  <TouchableOpacity
+                  <WriteTouchable
                     key={level}
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
@@ -58,7 +59,7 @@ export default function VisibilitySection({ clubId, clubMemberId }: { clubId: st
                     >
                       {t(`datenschutz.visibility.level.${level}`)}
                     </Text>
-                  </TouchableOpacity>
+                  </WriteTouchable>
                 );
               })}
             </View>

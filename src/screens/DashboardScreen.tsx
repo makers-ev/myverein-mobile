@@ -215,7 +215,7 @@ export default function DashboardScreen({ navigation }: Props) {
       <HeroCard eyebrow={`${dayLabel} · ${range}`} title={e.title} meta={rsvpError ?? status ?? undefined}>
         {needsAnswer && !e.cancelled ? (
           <>
-            <Button variant="inverse" label={t('termine.rsvp')} loading={rsvpBusy} onPress={() => void runQuickRsvp(e.id)} />
+            <Button write variant="inverse" label={t('termine.rsvp')} loading={rsvpBusy} onPress={() => void runQuickRsvp(e.id)} />
             <Button variant="inverseOutline" label={t('today.hero.open')} onPress={open} />
           </>
         ) : (

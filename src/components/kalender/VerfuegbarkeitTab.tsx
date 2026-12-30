@@ -15,6 +15,7 @@ import PressScale from '@/components/ui/PressScale';
 import Skeleton from '@/components/ui/Skeleton';
 import DateTimeField, { fromDateString, toDateString } from '@/components/ui/DateTimeField';
 import Surface from '@/components/ui/Surface';
+import { WriteSwitch } from '@/components/ui/WriteTouchable';
 
 interface Props {
   clubId: string;
@@ -181,7 +182,7 @@ export default function VerfuegbarkeitTab({ clubId }: Props) {
                     />
                   </View>
                 ) : null}
-                <Switch
+                <WriteSwitch
                   accessibilityLabel={dayName}
                   value={row.available}
                   onValueChange={(value) => void handleToggle(day, value)}
@@ -245,7 +246,7 @@ export default function VerfuegbarkeitTab({ clubId }: Props) {
             <Text className="text-[17px] text-foreground dark:text-foreground-dark">
               {t(excAvailable ? 'verfuegbarkeit.exceptions.available' : 'verfuegbarkeit.exceptions.unavailable')}
             </Text>
-            <Switch
+            <WriteSwitch
               accessibilityLabel={t(excAvailable ? 'verfuegbarkeit.exceptions.available' : 'verfuegbarkeit.exceptions.unavailable')}
               value={excAvailable}
               onValueChange={setExcAvailable}
@@ -272,7 +273,7 @@ export default function VerfuegbarkeitTab({ clubId }: Props) {
             </View>
           ) : null}
 
-          <Button block label={t('verfuegbarkeit.exceptions.add')} onPress={() => void handleAddException()} loading={excSaving} disabled={!excDate} />
+          <Button write block label={t('verfuegbarkeit.exceptions.add')} onPress={() => void handleAddException()} loading={excSaving} disabled={!excDate} />
         </View>
       </Surface>
     </>
