@@ -26,6 +26,7 @@ import FormSheet, { Field, inputClassName } from '@/components/ui/FormSheet';
 import DateTimeField from '@/components/ui/DateTimeField';
 import SubjectChips from './SubjectChips';
 import Button from '@/components/ui/Button';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   visible: boolean;
@@ -34,9 +35,10 @@ interface Props {
   event: CalendarEvent;
 }
 
-function LinkButton({ label, onPress, disabled, danger }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean }) {
+function LinkButton({ label, onPress, disabled, danger, write }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean; write?: boolean }) {
+  const Touch = write ? WriteTouchable : TouchableOpacity;
   return (
-    <TouchableOpacity
+    <Touch
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -45,7 +47,7 @@ function LinkButton({ label, onPress, disabled, danger }: { label: string; onPre
       style={{ minHeight: 44 }}
     >
       <Text className={`text-sm font-semibold ${danger ? 'text-destructive dark:text-destructive-dark' : 'text-primary dark:text-primary-dark'}`}>{label}</Text>
-    </TouchableOpacity>
+    </Touch>
   );
 }
 
@@ -147,27 +149,28 @@ export default function RidesSheet({ visible, onClose, clubId, event }: Props) {
                   </Text>
                   <View className="flex-row flex-wrap">
                     {r.status !== 'zugesagt' ? (
-                      <LinkButton label={t('ride.accept')} disabled={!!busy} onPress={() => void run(r.requestId, () => rides.decide(ride.id, r.requestId, 'zugesagt'))} />
+                      <LinkButton write label={t('ride.accept')} disabled={!!busy} onPress={() => void run(r.requestId, () => rides.decide(ride.id, r.requestId, 'zugesagt'))} />
                     ) : null}
                     {r.status === 'angefragt' ? (
-                      <LinkButton label={t('ride.decline')} danger disabled={!!busy} onPress={() => void run(r.requestId, () => rides.decide(ride.id, r.requestId, 'abgelehnt'))} />
+                      <LinkButton write label={t('ride.decline')} danger disabled={!!busy} onPress={() => void run(r.requestId, () => rides.decide(ride.id, r.requestId, 'abgelehnt'))} />
                     ) : null}
-                    <LinkButton label={t('ride.remove')} danger disabled={!!busy} onPress={() => void run(r.requestId, () => rides.removeRequest(ride.id, r.requestId))} />
+                    <LinkButton write label={t('ride.remove')} danger disabled={!!busy} onPress={() => void run(r.requestId, () => rides.removeRequest(ride.id, r.requestId))} />
                   </View>
                 </View>
               ))
             )}
-            {ride.mine ? <LinkButton label={t('ride.delete')} danger disabled={!!busy} onPress={() => void run(key, () => rides.removeRide(ride.id))} /> : null}
+            {ride.mine ? <LinkButton write label={t('ride.delete')} danger disabled={!!busy} onPress={() => void run(key, () => rides.removeRide(ride.id))} /> : null}
           </View>
         ) : own ? (
           <View className="flex-row items-center flex-wrap mt-1">
             <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold flex-1" accessibilityLiveRegion="polite">
               {t(`ride.status.${own.status}`)}
             </Text>
-            <LinkButton label={own.status === 'zugesagt' ? t('ride.leave') : t('ride.withdraw')} danger disabled={!!busy} onPress={() => void run(own.requestId, () => rides.removeRequest(ride.id, own.requestId))} />
+            <LinkButton write label={own.status === 'zugesagt' ? t('ride.leave') : t('ride.withdraw')} danger disabled={!!busy} onPress={() => void run(own.requestId, () => rides.removeRequest(ride.id, own.requestId))} />
           </View>
         ) : (
           <LinkButton
+            write
             label={subject ? t('ride.request-ward') : t('ride.request')}
             disabled={!!busy || ride.seatsFree <= 0 || (!subject && !callerId)}
             onPress={() => void run(key, () => rides.requestSeat(ride.id, subject))}
@@ -253,7 +256,7 @@ export default function RidesSheet({ visible, onClose, clubId, event }: Props) {
                 rides.data.rides.map(renderRide)
               )}
               <View className="mt-2">
-                <Button block label={t('ride.offer')} onPress={() => setOffering(true)} />
+                <Button write block label={t('ride.offer')} onPress={() => setOffering(true)} />
               </View>
             </View>
           )}

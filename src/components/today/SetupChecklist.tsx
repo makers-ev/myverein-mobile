@@ -28,6 +28,7 @@ import Button from '@/components/ui/Button';
 import { useThemeColors } from '@/theme/colors';
 import { dismissSetupChecklist, getDismissedSetupClubs } from '@/settings/setupChecklistStorage';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 
 function ProgressBar({ done, total }: { done: number; total: number }) {
@@ -75,7 +76,7 @@ function StepRow({ step, busy, onAck }: StepRowProps) {
       </TouchableOpacity>
       <View className="flex-row items-center flex-wrap" style={{ paddingLeft: 32, columnGap: 8 }}>
         {step.ackable && step.canEdit && step.state !== 'custom' ? (
-          <Button variant="secondary" size="M" label={t('setup.ack')} accessibilityLabel={t('setup.ack.label', { step: label })} disabled={busy} onPress={() => onAck(step)} />
+          <Button write variant="secondary" size="M" label={t('setup.ack')} accessibilityLabel={t('setup.ack.label', { step: label })} disabled={busy} onPress={() => onAck(step)} />
         ) : null}
         <DocsLink path={setupDocsPath(step.key)} accessibilityLabel={`${t('docs.link')}: ${label}`} />
         {setupExtraDocs(step.key).map((extra) => (
@@ -185,9 +186,9 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
               <ProgressBar done={data.progress.done} total={data.progress.total} />
             </View>
           </Pressable>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('setup.dismiss.label')} onPress={hide} className="items-center justify-center" style={{ width: 48, height: 56 }}>
+          <WriteTouchable accessibilityRole="button" accessibilityLabel={t('setup.dismiss.label')} onPress={hide} className="items-center justify-center" style={{ width: 48, height: 56 }}>
             <X size={20} strokeWidth={1.75} color={colors.mutedForeground} />
-          </TouchableOpacity>
+          </WriteTouchable>
         </View>
         {failure ? <View className="px-4 pb-3">{failure}</View> : null}
       </Surface>
@@ -246,7 +247,7 @@ export default function SetupChecklist({ clubId, legacySetup = null, enabled = t
         {shouldCollapse(data.progress) ? (
           <Button variant="tertiary" size="M" icon={ChevronUp} label={t('setup.show-less')} onPress={() => setExpanded(false)} />
         ) : (
-          <Button variant="tertiary" size="M" icon={X} label={t('setup.dismiss')} onPress={hide} />
+          <Button write variant="tertiary" size="M" icon={X} label={t('setup.dismiss')} onPress={hide} />
         )}
       </View>
     </Surface>

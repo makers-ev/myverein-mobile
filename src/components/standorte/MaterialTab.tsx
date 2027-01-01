@@ -39,6 +39,7 @@ import {
 } from './shared';
 import Surface from '@/components/ui/Surface';
 import { useElevation } from '@/theme/elevation';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 const ALL = '__all__';
 const DAMAGE_STATUSES: DamageReportStatus[] = ['gemeldet', 'in_bearbeitung', 'behoben'];
@@ -431,7 +432,7 @@ function MaterialDetail({
         {returnError ? <Text className="text-destructive dark:text-destructive-dark text-sm mt-3">{returnError}</Text> : null}
 
         {ownOpenLoan ? (
-          <TouchableOpacity accessibilityRole="button"
+          <WriteTouchable accessibilityRole="button"
             className={`bg-primary dark:bg-primary-dark rounded-control py-2.5 items-center mt-3 ${returningLoanId ? 'opacity-70' : ''}`}
             onPress={() => void handleReturn(ownOpenLoan.id)}
             disabled={!!returningLoanId}
@@ -443,11 +444,11 @@ function MaterialDetail({
                 {t('material.loans.return')}
               </Text>
             )}
-          </TouchableOpacity>
+          </WriteTouchable>
         ) : !hasOpenLoan && selfLoansOff ? (
           <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs mt-3">{t('material.loans.self-disabled')}</Text>
         ) : !hasOpenLoan ? (
-          <TouchableOpacity accessibilityRole="button"
+          <WriteTouchable accessibilityRole="button"
             className={`bg-primary dark:bg-primary-dark rounded-control py-2.5 items-center mt-3 ${borrowSaving ? 'opacity-70' : ''}`}
             onPress={() => void handleBorrow()}
             disabled={borrowSaving}
@@ -459,7 +460,7 @@ function MaterialDetail({
                 {t('material.loans.borrow')}
               </Text>
             )}
-          </TouchableOpacity>
+          </WriteTouchable>
         ) : null}
       </SectionCard>
 
@@ -494,7 +495,7 @@ function MaterialDetail({
             />
 
             <View className="flex-row items-center mb-3" style={{ gap: 10 }}>
-              <TouchableOpacity accessibilityRole="button"
+              <WriteTouchable accessibilityRole="button"
                 className={`flex-row items-center bg-muted dark:bg-muted-dark rounded-control py-2 px-3 ${photoUploading ? 'opacity-70' : ''}`}
                 style={{ gap: 6 }}
                 onPress={upload.choose}
@@ -504,7 +505,7 @@ function MaterialDetail({
                 <Text className="text-foreground dark:text-foreground-dark text-xs font-semibold">
                   {t('material.damage-reports.attach-photo')}
                 </Text>
-              </TouchableOpacity>
+              </WriteTouchable>
               {photoUploading ? (
                 <View className="flex-row items-center" style={{ gap: 6 }}>
                   <ActivityIndicator size="small" color={themeColors.primaryText} />
@@ -526,7 +527,7 @@ function MaterialDetail({
 
             {damageError ?? upload.error ? <Text className="text-destructive dark:text-destructive-dark text-sm mb-3">{damageError ?? upload.error}</Text> : null}
 
-            <TouchableOpacity accessibilityRole="button"
+            <WriteTouchable accessibilityRole="button"
               className={`bg-primary dark:bg-primary-dark rounded-control py-2.5 items-center ${damageSaving || photoUploading ? 'opacity-70' : ''}`}
               onPress={() => void handleSubmitDamage()}
               disabled={damageSaving || photoUploading}
@@ -538,12 +539,12 @@ function MaterialDetail({
                   {t('material.damage-reports.submit')}
                 </Text>
               )}
-            </TouchableOpacity>
+            </WriteTouchable>
           </View>
         ) : (
-          <TouchableOpacity accessibilityRole="button" className="self-start mt-2" onPress={() => setShowDamageForm(true)}>
+          <WriteTouchable accessibilityRole="button" className="self-start mt-2" onPress={() => setShowDamageForm(true)}>
             <Text className="text-primary dark:text-primary-dark text-xs font-semibold">{t('material.damage-reports.create')}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         )}
       </SectionCard>
 

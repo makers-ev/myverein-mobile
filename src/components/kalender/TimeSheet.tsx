@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { Play, Square, Trash2, TriangleAlert } from 'lucide-react-native';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import { useThemeColors } from '@/theme/colors';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { useTimeTracking } from '@/hooks/useTimeTracking';
@@ -37,12 +38,15 @@ interface Props {
   eventTitle?: string | null;
 }
 
-function LinkButton({ label, onPress, disabled, danger }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean }) {
+function LinkButton({ label, onPress, disabled: disabledProp, danger }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean }) {
+  const ro = useClubReadOnly();
+  const disabled = disabledProp || ro.readOnly;
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
+      accessibilityHint={ro.hint ?? undefined}
       accessibilityState={{ disabled: !!disabled }}
       className={`justify-center px-3 ${disabled ? 'opacity-50' : ''}`}
       style={{ minHeight: 44 }}
@@ -58,6 +62,7 @@ function LinkButton({ label, onPress, disabled, danger }: { label: string; onPre
  */
 export default function TimeSheet({ visible, onClose, clubId, eventId, eventTitle }: Props) {
   const { t, language } = useLanguage();
+  const ro = useClubReadOnly();
   const themeColors = useThemeColors();
   const time = useTimeTracking(clubId, visible);
   const [busy, setBusy] = useState<string | null>(null);
@@ -177,15 +182,15 @@ export default function TimeSheet({ visible, onClose, clubId, eventId, eventTitl
                         {endProblem ? t(END_PROBLEM_KEY[endProblem]) : t('time.end.hint', { from: fmt(new Date(running.startedAt)), to: fmt(endMax!) })}
                       </Text>
                       <LinkButton label={t('time.end.take-latest')} disabled={!!busy} onPress={() => setEndValue(endMax)} />
-                      <Button block label={t('time.end.submit')} onPress={() => void saveEnd()} disabled={!!busy || !endValue || endProblem !== null} loading={busy === 'end'} />
+                      <Button write block label={t('time.end.submit')} onPress={() => void saveEnd()} disabled={!!busy || !endValue || endProblem !== null} loading={busy === 'end'} />
                     </View>
                   ) : (
-                    <Button block label={t('time.end.open')} onPress={() => setEndOpen(true)} disabled={!!busy} />
+                    <Button write block label={t('time.end.open')} onPress={() => setEndOpen(true)} disabled={!!busy} />
                   )
                 ) : (
                   <TouchableOpacity
                     onPress={() => void run('out', () => time.clockOut())}
-                    disabled={!!busy}
+                    disabled={!!busy || ro.readOnly}
                     accessibilityRole="button"
                     className={`flex-row items-center justify-center bg-destructive rounded-control ${busy ? 'opacity-60' : ''}`}
                     style={{ gap: 8, minHeight: 52 }}
@@ -196,8 +201,9 @@ export default function TimeSheet({ visible, onClose, clubId, eventId, eventTitl
                 )}
                 <TouchableOpacity
                   onPress={() => void discard()}
-                  disabled={!!busy}
+                  disabled={!!busy || ro.readOnly}
                   accessibilityRole="button"
+                  accessibilityHint={ro.hint ?? undefined}
                   accessibilityLabel={t('time.discard')}
                   accessibilityState={{ disabled: !!busy }}
                   className={`flex-row items-center justify-center mt-2 ${busy ? 'opacity-50' : ''}`}
@@ -210,7 +216,7 @@ export default function TimeSheet({ visible, onClose, clubId, eventId, eventTitl
             ) : (
               <>
                 <Text className="text-foreground dark:text-foreground-dark text-sm mb-2">{eventTitle ? t('time.start-for', { title: eventTitle }) : t('time.idle')}</Text>
-                <Button block icon={Play} label={t('time.start')} onPress={() => void run('in', () => time.clockIn(eventId ?? null))} disabled={!!busy || time.currentLoading} />
+                <Button write block icon={Play} label={t('time.start')} onPress={() => void run('in', () => time.clockIn(eventId ?? null))} disabled={!!busy || time.currentLoading} />
               </>
             )}
           </View>

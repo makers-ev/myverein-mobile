@@ -3,6 +3,7 @@ import { Alert, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-n
 import { Pencil, Plus } from 'lucide-react-native';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import { useThemeColors } from '@/theme/colors';
 import { ApiError } from '@/lib/api';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
@@ -89,10 +90,14 @@ export function ChipPicker<T extends string>({
   );
 }
 
+/** Add/edit round button of the write surfaces: disabled with the read-only hint while the club is scheduled for deletion. */
 export function IconButton({ kind, onPress, label }: { kind: 'add' | 'edit'; onPress: () => void; label: string }) {
   const themeColors = useThemeColors();
+  const ro = useClubReadOnly();
+  const lock = { disabled: ro.readOnly, accessibilityHint: ro.hint ?? undefined, accessibilityState: { disabled: ro.readOnly }, style: ro.readOnly ? { opacity: 0.4 } : undefined };
   return kind === 'add' ? (
     <TouchableOpacity accessibilityRole="button"
+      {...lock}
       onPress={onPress}
       accessibilityLabel={label}
       hitSlop={4}
@@ -102,6 +107,7 @@ export function IconButton({ kind, onPress, label }: { kind: 'add' | 'edit'; onP
     </TouchableOpacity>
   ) : (
     <TouchableOpacity accessibilityRole="button"
+      {...lock}
       onPress={onPress}
       accessibilityLabel={label}
       hitSlop={8}

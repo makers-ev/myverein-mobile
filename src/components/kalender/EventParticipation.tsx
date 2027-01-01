@@ -4,6 +4,7 @@ import { Minus, Plus } from 'lucide-react-native';
 
 import { websiteUrl } from '@/auth/auth-client';
 import { useLanguage } from '@/contexts/translation/LanguageContext';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import { useThemeColors } from '@/theme/colors';
 import { useWards } from '@/hooks/useWards';
 import { useEventRegistration, useMyRsvp, usePublicLinkActions, useRsvpActions } from '@/hooks/useEventRegistration';
@@ -24,6 +25,7 @@ import { fieldErrorsFromError, validateAnswers, type Answers, type FieldErrorCod
 import FormRenderer from '@/components/forms/FormRenderer';
 import { RsvpControl, type RsvpProps } from './EventSheet';
 import SubjectChips from './SubjectChips';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   clubId: string;
@@ -40,14 +42,19 @@ function Button({
   disabled,
   busy,
   variant = 'primary',
+  free,
 }: {
   label: string;
   onPress: () => void;
   disabled?: boolean;
   busy?: boolean;
   variant?: 'primary' | 'outline' | 'danger';
+  /** Not a club write (e.g. closing the editor): stays enabled while the club is read-only. */
+  free?: boolean;
 }) {
   const themeColors = useThemeColors();
+  const ro = useClubReadOnly();
+  if (!free && ro.readOnly) disabled = true;
   const base = 'rounded-control items-center justify-center px-4';
   const style =
     variant === 'primary'
@@ -66,6 +73,8 @@ function Button({
       onPress={onPress}
       disabled={disabled || busy}
       accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={!free && ro.readOnly ? ro.hint ?? undefined : undefined}
       accessibilityState={{ disabled: !!(disabled || busy), busy: !!busy }}
       className={`${base} ${style} ${disabled || busy ? 'opacity-60' : ''}`}
       style={{ minHeight: 48 }}
@@ -280,6 +289,7 @@ function SubjectRegistration({
           <View className="flex-row mt-3" style={{ gap: 8 }}>
             <View className="flex-1">
               <Button
+                free
                 label={t('ui.cancel')}
                 variant="outline"
                 disabled={busy}
@@ -409,7 +419,7 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
         <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{active ? t('reg.guest.active') : t('reg.guest.inactive')}</Text>
       )}
       <View className="flex-row flex-wrap">
-        <TouchableOpacity
+        <WriteTouchable
           onPress={() => void create()}
           disabled={busy}
           accessibilityRole="button"
@@ -417,9 +427,9 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
           style={{ minHeight: 44 }}
         >
           <Text className="text-primary dark:text-primary-dark text-sm font-semibold">{active ? t('reg.guest.replace') : t('reg.guest.create')}</Text>
-        </TouchableOpacity>
+        </WriteTouchable>
         {active ? (
-          <TouchableOpacity
+          <WriteTouchable
             onPress={() => void revoke()}
             disabled={busy}
             accessibilityRole="button"
@@ -427,7 +437,7 @@ function GuestLinkCard({ clubId, event, info, onChanged }: { clubId: string; eve
             style={{ minHeight: 44 }}
           >
             <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('reg.guest.revoke')}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         ) : null}
       </View>
       {message ? <Text className="text-destructive dark:text-destructive-dark text-xs">{message}</Text> : null}

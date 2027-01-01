@@ -12,6 +12,7 @@ import type { Calendar } from '@/hooks/useCalendars';
 import FormSheet, { Field, inputClassName } from '@/components/ui/FormSheet';
 import { ColorChip } from './ColorChip';
 import Button from '@/components/ui/Button';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   visible: boolean;
@@ -20,9 +21,10 @@ interface Props {
   calendars: Calendar[];
 }
 
-function ActionButton({ label, onPress, disabled, destructive }: { label: string; onPress: () => void; disabled?: boolean; destructive?: boolean }) {
+function ActionButton({ label, onPress, disabled, destructive, write }: { label: string; onPress: () => void; disabled?: boolean; destructive?: boolean; write?: boolean }) {
+  const Touch = write ? WriteTouchable : TouchableOpacity;
   return (
-    <TouchableOpacity
+    <Touch
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -31,7 +33,7 @@ function ActionButton({ label, onPress, disabled, destructive }: { label: string
       style={{ minHeight: 44 }}
     >
       <Text className={`text-sm font-semibold ${destructive ? 'text-destructive dark:text-destructive-dark' : 'text-primary dark:text-primary-dark'}`}>{label}</Text>
-    </TouchableOpacity>
+    </Touch>
   );
 }
 
@@ -153,7 +155,7 @@ export default function CalendarFeedsSheet({ visible, onClose, clubId, calendars
         />
       </Field>
       <View className="mb-4">
-        <Button block label={t('feeds.create')} onPress={() => void create()} loading={busy === 'create'} disabled={!!busy} />
+        <Button write block label={t('feeds.create')} onPress={() => void create()} loading={busy === 'create'} disabled={!!busy} />
       </View>
 
       <Text className="text-foreground dark:text-foreground-dark font-semibold text-sm mb-2">{t('feeds.list.title')}</Text>
@@ -180,14 +182,14 @@ export default function CalendarFeedsSheet({ visible, onClose, clubId, calendars
               <View className="mt-1">
                 <Text className="text-foreground dark:text-foreground-dark text-xs mb-1">{t('feeds.revoke.confirm')}</Text>
                 <View className="flex-row">
-                  <ActionButton label={t('feeds.revoke')} destructive disabled={!!busy} onPress={() => void revoke(feed)} />
+                  <ActionButton write label={t('feeds.revoke')} destructive disabled={!!busy} onPress={() => void revoke(feed)} />
                   <ActionButton label={t('ui.cancel')} disabled={!!busy} onPress={() => setConfirmRevoke(null)} />
                 </View>
               </View>
             ) : (
               <View className="flex-row mt-1">
-                <ActionButton label={t('feeds.rotate')} disabled={!!busy} onPress={() => void rotate(feed)} />
-                <ActionButton label={t('feeds.revoke')} destructive disabled={!!busy} onPress={() => setConfirmRevoke(feed.id)} />
+                <ActionButton write label={t('feeds.rotate')} disabled={!!busy} onPress={() => void rotate(feed)} />
+                <ActionButton write label={t('feeds.revoke')} destructive disabled={!!busy} onPress={() => setConfirmRevoke(feed.id)} />
               </View>
             )}
           </View>

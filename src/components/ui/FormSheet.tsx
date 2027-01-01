@@ -4,6 +4,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useLanguage } from '@/contexts/translation/LanguageContext';
+import { useClubReadOnly } from '@/hooks/useClubReadOnly';
 import Button from './Button';
 
 interface Props {
@@ -18,6 +19,8 @@ interface Props {
   saving?: boolean;
   onDelete?: () => void;
   error?: string | null;
+  /** Exempt from the club read-only lock (own exit request, own data). Default: submit and delete are disabled while the club is scheduled for deletion. */
+  allowWhenReadOnly?: boolean;
   children: React.ReactNode;
 }
 
@@ -33,9 +36,12 @@ export default function FormSheet({
   saving,
   onDelete,
   error,
+  allowWhenReadOnly,
   children,
 }: Props) {
   const { t } = useLanguage();
+  const ro = useClubReadOnly();
+  const locked = ro.readOnly && !allowWhenReadOnly;
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -50,9 +56,10 @@ export default function FormSheet({
             {onDelete ? (
               <TouchableOpacity
                 onPress={onDelete}
-                disabled={saving}
+                disabled={saving || locked}
                 accessibilityRole="button"
                 accessibilityLabel={t('ui.delete')}
+                accessibilityHint={locked ? ro.hint ?? undefined : undefined}
                 style={{ minHeight: 44, justifyContent: 'center' }}
               >
                 <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('ui.delete')}</Text>
@@ -63,6 +70,7 @@ export default function FormSheet({
           <KeyboardAwareScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }} keyboardShouldPersistTaps="handled">
             {children}
             {error ? <Text className="text-destructive dark:text-destructive-dark text-sm mt-2">{error}</Text> : null}
+            {locked && onSubmit ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-sm mt-2">{ro.hint}</Text> : null}
           </KeyboardAwareScrollView>
 
           <View className="flex-row px-5 pb-4 pt-3 border-t border-divider dark:border-divider-dark" style={{ gap: 10 }}>
@@ -71,7 +79,7 @@ export default function FormSheet({
             </View>
             {onSubmit ? (
               <View className="flex-1">
-                <Button block label={submitLabel ?? t('ui.save')} onPress={onSubmit} disabled={submitDisabled} loading={saving} />
+                <Button block label={submitLabel ?? t('ui.save')} onPress={onSubmit} disabled={submitDisabled} loading={saving} write={!allowWhenReadOnly} />
               </View>
             ) : null}
           </View>

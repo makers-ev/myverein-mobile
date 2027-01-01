@@ -20,6 +20,7 @@ import { formatEventRange } from '@/lib/eventDays';
 import type { CalendarEvent } from '@/hooks/useEvents';
 import FormSheet, { Field, inputClassName } from '@/components/ui/FormSheet';
 import Button from '@/components/ui/Button';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   visible: boolean;
@@ -50,7 +51,7 @@ function StatusButtons({
         const selected = entry.status === status;
         const style = STATUS_STYLE[status];
         return (
-          <TouchableOpacity
+          <WriteTouchable
             key={status}
             onPress={() => onChange(toggleStatus(entry.status, status))}
             disabled={disabled}
@@ -63,7 +64,7 @@ function StatusButtons({
             style={{ minHeight: 48 }}
           >
             <Text className={`text-xs font-semibold ${selected ? style.text : 'text-foreground dark:text-foreground-dark'}`}>{t(`att.status.${status}`)}</Text>
-          </TouchableOpacity>
+          </WriteTouchable>
         );
       })}
     </View>
@@ -228,7 +229,7 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
             </View>
           ) : (
             <View className="mb-3">
-              <Button block icon={CheckCheck} label={t('att.all-present')} onPress={att.markAllPresent} disabled={view.summary.offen === 0} />
+              <Button write block icon={CheckCheck} label={t('att.all-present')} onPress={att.markAllPresent} disabled={view.summary.offen === 0} />
             </View>
           )}
 
@@ -263,7 +264,7 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
                     returnKeyType="done"
                     onSubmitEditing={() => void addGuest()}
                   />
-                  <TouchableOpacity
+                  <WriteTouchable
                     onPress={() => void addGuest()}
                     disabled={disabled || att.busy || !guest.trim()}
                     accessibilityRole="button"
@@ -272,7 +273,7 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
                     style={{ minHeight: 44, minWidth: 48 }}
                   >
                     <UserPlus size={18} color={themeColors.primaryForeground} />
-                  </TouchableOpacity>
+                  </WriteTouchable>
                 </View>
               </Field>
               <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{t('att.guest.hint')}</Text>
@@ -307,9 +308,9 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
                   })
                 )}
                 <View className="flex-row" style={{ gap: 12 }}>
-                  <TouchableOpacity onPress={() => void saveSupervisors()} disabled={att.busy} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
+                  <WriteTouchable onPress={() => void saveSupervisors()} disabled={att.busy} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
                     <Text className="text-primary dark:text-primary-dark font-semibold">{t('ui.save')}</Text>
-                  </TouchableOpacity>
+                  </WriteTouchable>
                   <TouchableOpacity onPress={() => setPickingSupervisors(false)} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
                     <Text className="text-muted-foreground dark:text-muted-foreground-dark font-semibold">{t('ui.cancel')}</Text>
                   </TouchableOpacity>
@@ -321,9 +322,9 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
                   {view.supervisors.length > 0 ? view.supervisors.map((s) => s.displayName).join(', ') : t('att.supervisors.empty')}
                 </Text>
                 {canEdit && !lockedByReason ? (
-                  <TouchableOpacity onPress={startSupervisors} accessibilityRole="button" className="self-start justify-center" style={{ minHeight: 44 }}>
+                  <WriteTouchable onPress={startSupervisors} accessibilityRole="button" className="self-start justify-center" style={{ minHeight: 44 }}>
                     <Text className="text-primary dark:text-primary-dark font-semibold">{t('att.supervisors.edit')}</Text>
-                  </TouchableOpacity>
+                  </WriteTouchable>
                 ) : null}
               </View>
             )}
@@ -348,23 +349,23 @@ export default function AttendanceSheet({ visible, onClose, clubId, event }: Pro
                   </TouchableOpacity>
                 ) : null}
                 <View className="flex-row" style={{ gap: 12 }}>
-                  <TouchableOpacity onPress={() => void close()} disabled={att.busy} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
+                  <WriteTouchable onPress={() => void close()} disabled={att.busy} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
                     <Text className="text-primary dark:text-primary-dark font-semibold">{t('att.close.confirm')}</Text>
-                  </TouchableOpacity>
+                  </WriteTouchable>
                   <TouchableOpacity onPress={() => setConfirmClose(false)} accessibilityRole="button" className="justify-center" style={{ minHeight: 44 }}>
                     <Text className="text-muted-foreground dark:text-muted-foreground-dark font-semibold">{t('ui.cancel')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
             ) : (
-              <TouchableOpacity
+              <WriteTouchable
                 onPress={() => setConfirmClose(true)}
                 accessibilityRole="button"
                 className="border border-border dark:border-border-dark rounded-control items-center justify-center mb-3"
                 style={{ minHeight: 48 }}
               >
                 <Text className="text-foreground dark:text-foreground-dark font-semibold">{t('att.close.open')}</Text>
-              </TouchableOpacity>
+              </WriteTouchable>
             )
           ) : null}
 

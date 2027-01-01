@@ -12,6 +12,7 @@ import FormSheet, { Field, inputClassName } from '@/components/ui/FormSheet';
 import { ColorChip } from './EventSheet';
 import Button from '@/components/ui/Button';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 const ROLE_TYPES = [
   'vorsitz',
@@ -94,7 +95,7 @@ export default function CalendarManageSheet({ visible, onClose, clubId, calendar
             <DepartmentPicker departments={departments} value={departmentId} onChange={setDepartmentId} />
           </Field>
         ) : null}
-        <Button block label={t('kalender.manage.create')} onPress={() => void handleCreate()} loading={creating} disabled={!name.trim()} />
+        <Button write block label={t('kalender.manage.create')} onPress={() => void handleCreate()} loading={creating} disabled={!name.trim()} />
       </Surface>
     </FormSheet>
   );
@@ -221,7 +222,7 @@ function CalendarCard({
                 maxLength={200}
                 placeholderTextColor={themeColors.mutedForeground}
               />
-              <Button size="M" label={t('ui.save')} onPress={() => void run(() => updateCalendar(calendar.id, { name: name.trim() }))} disabled={busy || !name.trim() || name.trim() === calendar.name} />
+              <Button write size="M" label={t('ui.save')} onPress={() => void run(() => updateCalendar(calendar.id, { name: name.trim() }))} disabled={busy || !name.trim() || name.trim() === calendar.name} />
             </View>
           </Field>
 
@@ -246,7 +247,7 @@ function CalendarCard({
                 </Text>
                 <View className="flex-row flex-wrap mb-3" style={{ gap: 6 }}>
                   {grants.map((g) => (
-                    <TouchableOpacity accessibilityRole="button"
+                    <WriteTouchable accessibilityRole="button"
                       key={g.id}
                       disabled={busy}
                       onPress={() =>
@@ -261,7 +262,7 @@ function CalendarCard({
                     >
                       <Text className="text-foreground dark:text-foreground-dark text-sm">{grantLabel(g)}</Text>
                       <X size={14} color={themeColors.mutedForeground} />
-                    </TouchableOpacity>
+                    </WriteTouchable>
                   ))}
                 </View>
 
@@ -317,9 +318,9 @@ function CalendarCard({
           {locked ? (
             <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs">{t('kalender.manage.default.locked')}</Text>
           ) : (
-            <TouchableOpacity accessibilityRole="button" onPress={confirmDelete} disabled={busy} className="self-start py-1">
+            <WriteTouchable accessibilityRole="button" onPress={confirmDelete} disabled={busy} className="self-start py-1">
               <Text className="text-destructive dark:text-destructive-dark text-sm font-semibold">{t('kalender.manage.delete')}</Text>
-            </TouchableOpacity>
+            </WriteTouchable>
           )}
         </View>
       ) : null}

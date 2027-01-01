@@ -324,7 +324,7 @@ export default function ProfilTab({ clubId, onDirtyChange }: Props) {
       ) : null}
       {dirty && !error ? <Text className="text-muted-foreground dark:text-muted-foreground-dark text-[13px] leading-[18px] mb-3">{t('profil.unsaved')}</Text> : null}
 
-      <Button block label={t('profil.save')} onPress={() => void handleSave()} disabled={!dirty && !isSaving} loading={isSaving} />
+      <Button write block label={t('profil.save')} onPress={() => void handleSave()} disabled={!dirty && !isSaving} loading={isSaving} />
 
       {dirty && !isSaving ? (
         <View className="mt-2">

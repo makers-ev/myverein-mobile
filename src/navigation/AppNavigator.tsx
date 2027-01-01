@@ -30,6 +30,7 @@ import AbstimmungenScreen from '@/screens/AbstimmungenScreen';
 import VersammlungScreen from '@/screens/VersammlungScreen';
 import MeineDokumenteScreen from '@/screens/MeineDokumenteScreen';
 import ArchivScreen from '@/screens/ArchivScreen';
+import ClubDeletionScreen from '@/screens/ClubDeletionScreen';
 import BestaetigungenScreen from '@/screens/BestaetigungenScreen';
 import AusweisKontrolleScreen from '@/screens/AusweisKontrolleScreen';
 import MitgliedsausweisScreen from '@/screens/MitgliedsausweisScreen';
@@ -88,6 +89,7 @@ export type RootStackParamList = {
   Versammlung: { meetingId?: string } | undefined;
   MeineDokumente: undefined;
   Archiv: undefined;
+  ClubDeletion: undefined;
   Bestaetigungen: undefined;
   Mitgliedsausweis: undefined;
   AusweisKontrolle: undefined;
@@ -396,6 +398,14 @@ function MainNavigator() {
         {() => (
           <RequireAuth>
             <ArchivScreen />
+          </RequireAuth>
+        )}
+      </RootStack.Screen>
+
+      <RootStack.Screen name="ClubDeletion" options={sub('club-deletion.title')}>
+        {() => (
+          <RequireAuth>
+            <ClubDeletionScreen />
           </RequireAuth>
         )}
       </RootStack.Screen>

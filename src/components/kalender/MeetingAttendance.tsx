@@ -14,6 +14,7 @@ import type { ClubMember } from '@/hooks/useClubMembers';
 import type { AttendanceEntry, AttendanceRow, MeetingInvitee } from '@/hooks/useMeetingDetail';
 import Button from '@/components/ui/Button';
 import Surface from '@/components/ui/Surface';
+import { WriteTouchable } from '@/components/ui/WriteTouchable';
 
 interface Props {
   invitees: MeetingInvitee[];
@@ -26,7 +27,7 @@ interface Props {
 
 function Check({ checked, label, onPress, disabled }: { checked: boolean; label: string; onPress: () => void; disabled: boolean }) {
   return (
-    <TouchableOpacity
+    <WriteTouchable
       className="flex-row items-center"
       style={{ gap: 6, minHeight: 44 }}
       onPress={onPress}
@@ -37,7 +38,7 @@ function Check({ checked, label, onPress, disabled }: { checked: boolean; label:
     >
       <View className={`w-5 h-5 rounded ${checked ? 'bg-primary dark:bg-primary-dark' : 'border border-border dark:border-border-dark'}`} />
       <Text className="text-xs text-foreground dark:text-foreground-dark">{label}</Text>
-    </TouchableOpacity>
+    </WriteTouchable>
   );
 }
 
@@ -105,7 +106,7 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
                   onPress={() => edit(memberId, 'hasVotingRight', !row.hasVotingRight)}
                 />
               </View>
-              <TouchableOpacity
+              <WriteTouchable
                 className="self-start justify-center"
                 style={{ minHeight: 44 }}
                 onPress={() => setProxyFor(open ? null : memberId)}
@@ -116,12 +117,12 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
                 <Text className="text-primary dark:text-primary-dark text-xs font-semibold">
                   {proxyName ? t('treffen.attendance.proxy-for', { name: proxyName }) : t('treffen.attendance.proxy-none')}
                 </Text>
-              </TouchableOpacity>
+              </WriteTouchable>
               {open ? (
                 <View className="rounded-control border border-border dark:border-border-dark bg-muted dark:bg-muted-dark p-2 mb-1">
                   <Text className="text-muted-foreground dark:text-muted-foreground-dark text-xs mb-1">{t('treffen.attendance.proxy-hint')}</Text>
                   <ScrollView style={{ maxHeight: 220 }} nestedScrollEnabled keyboardShouldPersistTaps="handled">
-                    <TouchableOpacity
+                    <WriteTouchable
                       style={{ minHeight: 44 }}
                       className="justify-center"
                       onPress={() => {
@@ -131,9 +132,9 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
                       accessibilityRole="button"
                     >
                       <Text className="text-foreground dark:text-foreground-dark text-sm font-semibold">{t('treffen.attendance.proxy-clear')}</Text>
-                    </TouchableOpacity>
+                    </WriteTouchable>
                     {proxyCandidates(memberId).map((m) => (
-                      <TouchableOpacity
+                      <WriteTouchable
                         key={m.id}
                         style={{ minHeight: 44 }}
                         className="justify-center"
@@ -149,7 +150,7 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
                         >
                           {m.name ?? '—'}
                         </Text>
-                      </TouchableOpacity>
+                      </WriteTouchable>
                     ))}
                   </ScrollView>
                 </View>
@@ -168,7 +169,7 @@ export default function MeetingAttendance({ invitees, attendance, directory, nam
 
       {memberIds.length > 0 ? (
         <View className="mt-3">
-          <Button block label={t('treffen.attendance.save')} onPress={() => void handleSave()} loading={saving} disabled={!dirty} />
+          <Button write block label={t('treffen.attendance.save')} onPress={() => void handleSave()} loading={saving} disabled={!dirty} />
         </View>
       ) : null}
     </Surface>

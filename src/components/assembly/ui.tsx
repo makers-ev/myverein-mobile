@@ -25,10 +25,10 @@ export function Body({ children, muted }: { children: React.ReactNode; muted?: b
 }
 
 /** Large touch target (48pt), label always spoken; `secondary` for the non-committing choice. Renders the shared `ui/Button`. */
-export function Button({ label, onPress, busy, disabled, secondary, accessibilityHint }: { label: string; onPress: () => void; busy?: boolean; disabled?: boolean; secondary?: boolean; accessibilityHint?: string }) {
+export function Button({ label, onPress, busy, disabled, secondary, accessibilityHint, write }: { label: string; onPress: () => void; busy?: boolean; disabled?: boolean; secondary?: boolean; accessibilityHint?: string; write?: boolean }) {
   return (
     <View className="mb-2">
-      <UiButton block variant={secondary ? 'secondary' : 'primary'} label={label} onPress={onPress} loading={busy} disabled={disabled} accessibilityHint={accessibilityHint} />
+      <UiButton write={write} block variant={secondary ? 'secondary' : 'primary'} label={label} onPress={onPress} loading={busy} disabled={disabled} accessibilityHint={accessibilityHint} />
     </View>
   );
 }

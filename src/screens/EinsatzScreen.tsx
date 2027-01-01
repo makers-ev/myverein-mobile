@@ -15,6 +15,7 @@ import Skeleton from '@/components/ui/Skeleton';
 import Surface from '@/components/ui/Surface';
 import ClubSwitcher from '@/components/verein/ClubSwitcher';
 import SuspendedBanner from '@/components/verein/SuspendedBanner';
+import ClubDeletionBanner from '@/components/verein/ClubDeletionBanner';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -107,6 +108,7 @@ export default function EinsatzScreen() {
       <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} />} contentContainerStyle={{ paddingBottom: 120 }}>
         <ScreenHeader title={t('einsatz.title')} context={me ? <ClubSwitcher /> : undefined} />
         <SuspendedBanner />
+        <ClubDeletionBanner />
         <View className="px-4">
           {error && !me ? (
             <ErrorState error={error} fallbackKey="einsatz.error" onRetry={() => void reload()} />

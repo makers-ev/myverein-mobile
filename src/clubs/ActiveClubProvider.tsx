@@ -4,8 +4,11 @@ import { useAuth } from '@/auth/AuthProvider';
 import { apiFetch } from '@/lib/api';
 import { isOfflineError } from '@/lib/apiErrorMessage';
 import { loadOffline, pruneOfflineClubs, saveOffline } from '@/lib/offlineCache';
+import { parseDeletionScheduledFor } from '@/lib/clubDeletion';
 import { parseSuspension, type ClubSuspension } from '@/lib/outreach';
 import { isOwnClub } from '@/lib/ward';
+import { setClubWriteLock } from '@/lib/clubWriteGuard';
+import { ClubDeletionScheduledContext } from './clubReadOnlyContext';
 import { clearStoredActiveClubId, getStoredActiveClubId, setStoredActiveClubId } from './activeClubStorage';
 
 export interface MyClub {
@@ -19,6 +22,8 @@ export interface MyClub {
   roleTypes?: string[];
   /** The platform suspended the club (Wave 15 B7): club routes answer 403 CLUB_SUSPENDED. Set from `suspension` / `suspended`; null otherwise. */
   suspension?: ClubSuspension | null;
+  /** The club is scheduled for deletion (Wave 18): ISO date, null otherwise. The club is read-only until cancelled. */
+  deletionScheduledFor?: string | null;
 }
 
 interface ActiveClubContextValue {
@@ -82,7 +87,7 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     try {
       const { data: raw } = await apiFetch<{ data: MyClub[] }>('/my-clubs');
       // Only the whitelisted suspension fields (since, note) are kept; nothing else the server adds enters the state.
-      const data = raw.map((c) => ({ clubId: c.clubId, memberId: c.memberId, clubName: c.clubName, orgRole: c.orgRole, slug: typeof c.slug === 'string' ? c.slug : null, roleTypes: Array.isArray(c.roleTypes) ? c.roleTypes.filter((r): r is string => typeof r === 'string') : [], suspension: parseSuspension(c as { suspension?: unknown; suspended?: unknown }) }));
+      const data = raw.map((c) => ({ clubId: c.clubId, memberId: c.memberId, clubName: c.clubName, orgRole: c.orgRole, slug: typeof c.slug === 'string' ? c.slug : null, roleTypes: Array.isArray(c.roleTypes) ? c.roleTypes.filter((r): r is string => typeof r === 'string') : [], suspension: parseSuspension(c as { suspension?: unknown; suspended?: unknown }), deletionScheduledFor: parseDeletionScheduledFor((c as { deletionScheduledFor?: unknown }).deletionScheduledFor) }));
       if (id === requestId.current) {
         setClubs(data);
         // Offline start: the club list is what lets Kalender and Mitgliederliste show their copies. Copies of clubs
@@ -125,6 +130,15 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     void setStoredActiveClubId(clubId).catch(() => undefined);
   }, []);
 
+  const deletionScheduledFor = useMemo(
+    () => (clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null)?.deletionScheduledFor ?? null,
+    [clubs, selectedId],
+  );
+
+  const guardClubId = (clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null)?.clubId ?? null;
+  // Central write-lock safety net in `apiFetch`; set during render so a request fired right after the change is covered.
+  setClubWriteLock(guardClubId && deletionScheduledFor ? { clubId: guardClubId, scheduledFor: deletionScheduledFor } : null);
+
   const value = useMemo<ActiveClubContextValue>(() => {
     const activeClub = clubs.find((c) => c.clubId === selectedId) ?? clubs.find(isOwnClub) ?? clubs[0] ?? null;
     return {
@@ -138,7 +152,11 @@ export function ActiveClubProvider({ children }: { children: React.ReactNode }) 
     };
   }, [clubs, selectedId, loading, error, fetched, isAuthenticated, selectionLoaded, refetch, setActiveClubId]);
 
-  return <ActiveClubContext.Provider value={value}>{children}</ActiveClubContext.Provider>;
+  return (
+    <ActiveClubContext.Provider value={value}>
+      <ClubDeletionScheduledContext.Provider value={deletionScheduledFor}>{children}</ClubDeletionScheduledContext.Provider>
+    </ActiveClubContext.Provider>
+  );
 }
 
 export function useActiveClub(): ActiveClubContextValue {
